@@ -34,7 +34,7 @@ const questions = [
 	},
 	{
 		q: 'How long does a project take?',
-		a: 'Typically: site visit and layout assessment in days 2 to 5 after your inquiry, quotation and contract in days 5 to 7, site preparation in weeks 2 to 3, then delivery, installation and testing in 3 to 5 days. Optional utility additions can add 1 to 3 weeks. We confirm your timeline after the site visit, because it depends on site readiness, permits and stock.',
+		a: 'Counting from your inquiry, the site visit is usually in days 2 to 5, and your quotation and contract by day 7. We confirm your full timeline after the site visit, because it depends on how ready your site is, permits and stock.',
 	},
 	{
 		q: 'Who looks after the machines after installation?',
@@ -44,7 +44,7 @@ const questions = [
 ---
 
 <Layout
-	title="Laundry for Hotels, BnBs and Inns in Calabarzon | TeamG Venturez"
+	title="Hotel and BnB Laundry in Calabarzon | TeamG Venturez"
 	description="Run your own laundry inside your hotel, BnB or inn. Size it by room count, see the setup and price, and book a free site visit in Calabarzon."
 >
 	<header class="page-head">
@@ -102,9 +102,7 @@ const questions = [
 
 	<section class="band" aria-labelledby="cost-title">
 		<h2 id="cost-title">What it costs</h2>
-		<p>
-			From {peso(perSet)} per set, with basic installation included. If your site needs utility work, add from about {peso(utility)}. You pay in full before delivery, with no reservation fee and no down payment. Bank financing is available through our partner banks, subject to bank approval. Your written quotation confirms the final figures.
-		</p>
+		<p>From {peso(perSet)} per set, with basic installation included. Utility work, if your site needs it, is extra: from about {peso(utility)}. How you pay, and how bank financing works, is on the Costs page.</p>
 		<p class="more">
 			<a href={`${base}/costs`}>See the full cost to open, with a budget tool</a>
 			<a href={`${base}/packages`}>Compare packages</a>

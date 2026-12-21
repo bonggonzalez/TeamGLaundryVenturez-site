@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ClosingActions from '../components/ClosingActions.astro';
 import { Image } from 'astro:assets';
 import stackRow from '../assets/images/stack-row.jpg';
-import { perSet, utility, peso, sizes, oneSet, toolSizes, setsLabel } from '../config/pricing';
+import { perSet, peso, sizes, oneSet, toolSizes, setsLabel } from '../config/pricing';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const contact = `${base}/contact`;
 // Shares of the theoretical dry-cycle ceiling shown in the sales tool. Scenario levels, not claims about any shop.
@@ -21,15 +21,14 @@ const scenarios = [
 	<header class="page-head">
 		<h1>Choose a package that fits your space</h1>
 		<p>
-			Start with one set and add more as your business grows. The site visit and layout assessment are free, with no obligation.
+			Start with one set and add more as your business grows. The site visit and layout check are free, with no obligation.
 		</p>
 	</header>
 
 	<section class="band" aria-labelledby="sets">
 		<h2 id="sets">Equipment packages, starting at {peso(perSet)} per set</h2>
 		<p class="lede">
-			One set is one 18 kg washer and one 14 kg gas dryer. Basic installation is included in every package. Utility
-			work, if your site needs it, is extra: from about {peso(utility)}.
+			One set is one 18 kg washer and one 14 kg gas dryer, with basic installation included.
 		</p>
 		<p class="lede">
 			{`Buying one set? It is ${peso(perSet)}: ${oneSet.wall} of equipment width, and in a 12-hour day ${oneSet.wash} wash and ${oneSet.dry} dry cycles, up to ${oneSet.kg} kg dry.`}{' '}
@@ -64,33 +63,12 @@ const scenarios = [
 			}
 		</div>
 
-		<h3 class="sub">What the price covers</h3>
-		<ul class="cover">
-			<li>
-				<strong>Included:</strong> the Samsung equipment and basic installation: water and drainage connections,
-				electrical connections for the washer and dryer, the gas dryer connection and leak test, dryer exhaust and
-				ducting, and testing, commissioning, basic training and handover.
-			</li>
-			<li>
-				<strong>If your site needs it:</strong> basic utility additions, from about {peso(utility)}, for the
-				electrical, plumbing and ducting work needed to commission the equipment. For example, 2 sets at {
-					peso(2 * perSet)
-				} plus {peso(utility)} comes to about {peso(2 * perSet + utility)}. The site visit tells us whether you need
-				it.
-			</li>
-			<li>
-				<strong>Not included:</strong> civil works and structural changes, major electrical upgrades, building
-				permits and government fees, and the LPG tank, supply and regulator.
-			</li>
-			<li>
-				<strong>How you pay:</strong> you pay in full before delivery, with no reservation fee and no down payment.
-				Your written quotation shows the exact amount. Bank financing is also available, subject to bank approval.
-			</li>
-		</ul>
+		<p class="lede sub">
+			Each set includes basic installation. Utility work, if your site needs it, is extra. <a data-ga-event="select_content" data-ga-label="cta/costs" data-ga-location="packages" href={`${base}/costs`}>See what the price covers, what is not included and how you pay</a>.
+		</p>
 		<p class="note">
 			The figures here are starting points. Your written quotation confirms the final figures after the site visit.
 		</p>
-		<p class="more"><a data-ga-event="select_content" data-ga-label="cta/costs" data-ga-location="packages" href={`${base}/costs`}>Plan your whole budget to open, with a budget tool</a></p>
 		<details class="fine">
 			<summary>How we count capacity</summary>
 			<p>
@@ -183,14 +161,6 @@ const scenarios = [
 			Your own laundry inside your hotel, BnB or inn. Enter your rooms to see how many sets you would need.
 		</p>
 		<p class="more"><a data-ga-event="select_content" data-ga-label="cta/hotels" data-ga-location="packages" href={`${base}/hotels`}>Size your hotel laundry</a></p>
-	</section>
-
-	<section class="band" aria-labelledby="sup">
-		<h2 id="sup">After-sales support</h2>
-		<p class="lede">
-			Your equipment comes with a 2-year warranty and free preventive maintenance, and we stock genuine Samsung spare parts at our showroom. Warranty claims, repairs and service visits all go through us, not several companies. Call, text or message us, or use the form.
-		</p>
-		<p class="more"><a data-ga-event="quote_cta_click" data-ga-label="service" data-ga-location="support" href={`${contact}?for=service`}>Request service</a></p>
 	</section>
 
 	<section class="band" aria-labelledby="upg">

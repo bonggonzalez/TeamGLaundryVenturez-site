@@ -3,7 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
 import showroomHero from '../assets/images/showroom/curated/showroom-hero.jpg';
 import showroomWall from '../assets/images/showroom/curated/showroom-wall-wide.jpg';
-import showroomBags from '../assets/images/showroom/curated/showroom-wall-bags.jpg';
 import { site, chatChannels } from '../config/site';
 import MapLink from '../components/MapLink.astro';
 import TrustStrip from '../components/TrustStrip.astro';
@@ -14,15 +13,15 @@ const provinces = ['Cavite', 'Laguna', 'Batangas', 'Rizal', 'Quezon'];
 const messenger = chatChannels.find((c) => c.key === 'messenger');
 const viber = chatChannels.find((c) => c.key === 'viber');
 const steps = [
-	{ title: 'Tell us your plan', text: 'Send the form, or call, text or message us. Share your space, your plan and your target opening date.' },
-	{ title: 'Free site visit', text: 'We visit your site, assess your layout and check whether you need utility work. There is no obligation.' },
+	{ title: 'Tell us your plan', text: 'Message, call or text us. Share your space, your plan and your target opening date.' },
+	{ title: 'Free site visit', text: 'We visit your site, check your layout and see whether you need utility work. There is no obligation.' },
 	{ title: 'Written quote', text: 'After the visit you receive a written quote with the final figures.' },
-	{ title: 'Contract and build', text: 'Once you are ready, we sign a contract and your scope of work. You pay in full before delivery, with no reservation fee or down payment. Then we build and install.' },
+	{ title: 'Contract and build', text: 'Once you are ready, we sign a contract and your scope of work. Then we build and install.' },
 ];
 const audiences = [
-	{ key: 'start', cta: 'Compare startup packages', href: `${base}/packages`, title: 'Starting a laundry business', text: 'Turn your idea into a laundry negosyo. Start with one set, a washer and a dryer, from ₱240,000. A 5-set package starts at ₱1,200,000.' },
-	{ key: 'upgrade', cta: 'Plan my upgrade', href: `${contact}?for=upgrade`, title: 'Upgrading your laundry', text: 'Replace or add machines. We begin with a layout review of how your laundry runs today.', track: true },
-	{ key: 'hotel', cta: 'Size your hotel laundry', href: `${base}/hotels`, title: 'Hotel or BnB laundry', text: 'Enter your room count to see how much of each package your hotel laundry would use. We also advise on running laundry in-house.' },
+	{ key: 'start', cta: 'See packages and prices', href: `${base}/packages`, title: 'Starting a laundry business', text: 'Turn your idea into a laundry negosyo. Start with one set, a washer and a dryer, from ₱240,000. A 5-set package starts at ₱1,200,000.' },
+	{ key: 'upgrade', cta: 'Ask about upgrading', href: `${contact}?for=upgrade`, title: 'Upgrading your laundry', text: 'Replace or add machines. We begin with a free layout review of how your laundry runs today.', track: true },
+	{ key: 'hotel', cta: 'See how many sets you need', href: `${base}/hotels`, title: 'Hotel or BnB laundry', text: 'Enter your room count to see how many sets your laundry would need. We also advise on running laundry in-house.' },
 ];
 ---
 <Layout
@@ -32,7 +31,7 @@ const audiences = [
 	<section class="hero" aria-labelledby="hero-title">
 		<div class="container hero-grid">
 			<div class="hero-copy">
-				<h1 id="hero-title">One team to plan, build and service your laundry business</h1>
+				<h1 id="hero-title">Start or upgrade your laundry with Samsung machines and one team to call</h1>
 				<p class="lede">
 					We are an authorized Samsung dealer. One team handles your layout, build, machines and service, from first plan to opening day.
 				</p>
@@ -84,8 +83,7 @@ const audiences = [
 					<p class="visit-lead">See the machines in person and talk to us about your plan.</p>
 					<dl class="facts">
 						<div><dt>Address</dt><dd>{site.showroomName}, {site.addressDisplay}</dd></div>
-						<div><dt>Hours</dt><dd>{site.showroomHours}</dd></div>
-						<div><dt>Visiting</dt><dd>Message us first so someone is ready to meet you.</dd></div>
+						<div><dt>Hours</dt><dd>{site.showroomHours}. Message us first so someone is ready to meet you.</dd></div>
 						<div><dt>In stock</dt><dd>Genuine Samsung spare parts</dd></div>
 						<div>
 							<dt>We serve</dt>
@@ -113,16 +111,6 @@ const audiences = [
 						sizes="(min-width: 760px) 45vw, 92vw"
 					/>
 					<figcaption>The Samsung Professional Laundry wall at our showroom.</figcaption>
-				</figure>
-				<figure>
-					<Image
-						class="bottom"
-						src={showroomBags}
-						alt="Black Samsung washers and dryers at our showroom, each with a blue Jumpin Wash tote bag hanging from it"
-						widths={[480, 720, 1000]}
-						sizes="(min-width: 760px) 45vw, 92vw"
-					/>
-					<figcaption>Washers and dryers at our showroom in Alfonso, Cavite.</figcaption>
 				</figure>
 			</div>
 		</div>
@@ -157,10 +145,14 @@ const audiences = [
 	<section class="how" id="how" aria-labelledby="how-title">
 		<div class="container how-grid">
 			<div class="how-head">
-				<h2 id="how-title">How it works</h2>
+				<h2 id="how-title">Four steps from first message to contract. The site visit is free.</h2>
 				<p>Design, construction, installation, maintenance, point-of-sale systems and business consultation, all from one team.</p>
 				<a class="go" href={`${base}/services`}>
 					See all services
+					<span aria-hidden="true"> &rarr;</span>
+				</a>
+				<a class="go" href={`${base}/costs#pay-title`}>
+					See how you pay
 					<span aria-hidden="true"> &rarr;</span>
 				</a>
 			</div>
@@ -655,7 +647,7 @@ const audiences = [
 	}
 	@media (min-width: 760px) {
 		.shots {
-			grid-template-columns: 2fr 1fr;
+			grid-template-columns: 1fr;
 			gap: 2rem;
 		}
 		.shots img {

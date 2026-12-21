@@ -1,6 +1,6 @@
-# Credentials page: what to gather
+# About page proof: what to gather
 
-The page `/credentials` is built but dormant. While `src/config/credentials.mjs` is empty it is hidden from search results, the sitemap and the footer, and the trust strip on Home, About, Costs and Contact stays invisible. Add one real item below and everything switches on at the next build.
+The proof sections of the About page (registrations, people, clients) are built but empty. While `src/config/credentials.mjs` is empty they are not shown, and the trust strip on Home, Costs and Contact stays invisible. Add one real item below and the section and the strip switch on at the next build. The old `/credentials` address now redirects to `/about`.
 
 Send each item to whoever updates the site, or add it to `src/config/credentials.mjs` yourself (the file explains each field). Never add anything that is not real and current.
 
@@ -48,5 +48,5 @@ Write each statement only if it is true today:
 ## After it is filled in
 
 1. Rebuild and deploy.
-2. Check `/credentials`, plus the strip on the Home page, near the form on Contact, and under "How you pay" on Costs.
+2. Check the About page, plus the strip on the Home page, near the form on Contact, and under "How you pay" on Costs.
 3. Ask a friendly buyer: "Do you believe this? What is still missing?"

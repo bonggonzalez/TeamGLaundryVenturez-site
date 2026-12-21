@@ -1,10 +1,10 @@
-// Proof that TeamG Venturez is real, in one place. This is the ONLY file to edit to fill the Credentials page.
+// Proof that TeamG Venturez is real, in one place. This is the ONLY file to edit to fill the proof sections of the About page.
 //
 // How it works
 // - Everything below starts empty. The page only shows what you add, so nothing is ever invented.
-// - While every list is empty, the page is "dormant": it is left out of the sitemap, the footer and the
-//   search results, and the trust strip on the other pages stays hidden. Add one real item and it switches on
-//   everywhere by itself the next time the site is built.
+// - These lists fill the "Registrations", "people" and "clients" sections of the About page. While they are empty
+//   those sections are simply not shown, and the trust strip on the other pages stays hidden. Add one real item
+//   and the section and the strip switch on by themselves the next time the site is built.
 // - Put scans and photos in the folder `public/credentials/` and refer to them as `/credentials/<file name>`.
 //
 // Rules for what you publish
@@ -68,7 +68,7 @@ export const publishableClients = clients.filter((c) => c.consent === true);
 export const publishableVideo = video && https(video.url) ? video : null;
 export const trustBadges = publishableDocuments.map((d) => d.badge).filter(Boolean);
 
-/** True once at least one real item exists. Turns the page, footer link and trust strip on. */
+/** True once at least one real item exists. Turns the trust strip on. */
 export const hasProof =
 	publishableDocuments.length > 0 ||
 	team.length > 0 ||

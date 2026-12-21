@@ -1,35 +1,26 @@
 ---
-import MapLink from '../components/MapLink.astro';
-import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import ClosingActions from '../components/ClosingActions.astro';
-import TrustStrip from '../components/TrustStrip.astro';
-import { site } from '../config/site';
+import ShareBar from '../components/ShareBar.astro';
+import MapLink from '../components/MapLink.astro';
+import { Image } from 'astro:assets';
 import showroomWall from '../assets/images/showroom/curated/showroom-wall-wide.jpg';
+import { site } from '../config/site';
+import { hasProof, publishableDocuments, team, publishableVideo, publishableClients, paymentHandling } from '../config/credentials.mjs';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const contact = `${base}/contact`;
-const audiences = [
-	{
-		title: 'Aspiring laundry entrepreneurs',
-		text: 'If you want to start a laundry negosyo, we bring the equipment and help you plan it.',
-		key: 'start',
-		cta: 'Plan my startup',
-		href: `${contact}?for=start`,
-	},
-	{
-		title: 'Existing laundry owners',
-		text: 'If you already run a laundry, we help you upgrade your equipment and the way you operate.',
-		key: 'upgrade',
-		cta: 'Plan my upgrade',
-		href: `${contact}?for=upgrade`,
-	},
-	{
-		title: 'Hotels, BnBs and other hospitality owners',
-		text: 'If you want laundry inside your own property, we help you set it up, including advice on running it in-house.',
-		key: 'hotel',
-		cta: 'Plan my in-house laundry',
-		href: `${contact}?for=hotel`,
-	},
+// Until a real team page exists, the heading must not promise one.
+const hasTeam = team.length > 0;
+const withBase = (src: string) => (src.startsWith('/') ? `${base}${src}` : src);
+
+// Facts the owner has already confirmed and the site already publishes. Nothing new is claimed here.
+const facts: [string, string][] = [
+	['Business name', site.name],
+	['What we are', 'An authorized Samsung Professional Laundry dealer in Calabarzon'],
+	['Showroom', `${site.showroomName}, ${site.addressDisplay}`],
+	['Showroom hours', `${site.showroomHours}. Message us first so someone is ready to meet you.`],
+	['Showroom opened', '21 November 2026'],
+	['We serve', site.provinces.join(', ')],
 ];
 ---
 
@@ -38,22 +29,36 @@ const audiences = [
 	description="We are TeamG Venturez, an authorized Samsung laundry equipment dealer in Calabarzon, here to help you plan, build and run your laundry."
 >
 	<header class="page-head">
-		<h1>Meet the team behind your laundry, from first plan to service</h1>
-		<p>We help you build a complete laundry business, with the machines as one part of it.</p>
+		<h1>{hasTeam ? 'Meet the team behind your laundry' : 'A Samsung dealer that also designs, builds and services your laundry'}</h1>
+		<p>
+			We help you build a complete laundry business, with the machines as one part of it. Here is who we are and how you can check us.
+		</p>
+		<ShareBar location="about" title="About TeamG Venturez, Samsung laundry dealer in Calabarzon" />
 	</header>
 
-	<section class="band split" aria-labelledby="who">
+	<section class="band split" aria-labelledby="facts-title">
 		<div>
-			<h2 id="who">Who we are</h2>
-			<p>
-				We are TeamG Venturez, an authorized Samsung laundry equipment dealer in Calabarzon,
-				Philippines.
+			<h2 id="facts-title">Who we are and where to find us</h2>
+			<dl class="facts">
+				{
+					facts.map(([k, v]) => (
+						<div>
+							<dt>{k}</dt>
+							<dd>{v}</dd>
+						</div>
+					))
+				}
+				<div>
+					<dt>Reach us</dt>
+					<dd>
+						Call or text <a href={`tel:${site.phoneIntl}`}>{site.phoneDisplay}</a>, email <a href={`mailto:${site.email}`}>{site.email}</a>{site.facebook && <>, or find us on <a href={site.facebook} rel="noopener" target="_blank">Facebook</a></>}.
+					</dd>
+				</div>
+			</dl>
+			<p class="more">
+				<MapLink location="about" />
+				<a data-ga-event="quote_cta_click" data-ga-label="showroom_visit" data-ga-location="showroom" href={`${contact}?for=showroom`}>Message us before you visit</a>
 			</p>
-			<p>
-				We are with you from the first sketch to opening day and beyond: design, construction, installation, maintenance, point-of-sale systems, and business and marketing advice.
-			</p>
-			<TrustStrip />
-			<p class="more"><a href="#how">See what happens when you contact us</a></p>
 		</div>
 		<figure class="photo">
 			<Image
@@ -66,55 +71,102 @@ const audiences = [
 		</figure>
 	</section>
 
-	<section class="band" aria-labelledby="clients">
-		<h2 id="clients">Who we work with</h2>
-		<ul class="rows">
-			{
-				audiences.map((a) => (
-					<li>
-						<h3>{a.title}</h3>
-						<div>
-							<p>{a.text}</p>
-							<a href={a.href} data-ga-event="quote_cta_click" data-ga-label={a.key} data-ga-location="audiences">
-								{a.cta}
-								<span aria-hidden="true"> &rarr;</span>
-							</a>
-						</div>
-					</li>
-				))
-			}
+	<span id="proof" class="anchor"></span>
+
+	{
+		publishableDocuments.length > 0 && (
+			<section class="band" aria-labelledby="docs-title">
+				<h2 id="docs-title">Registrations and documents</h2>
+				<ul class="cards">
+					{publishableDocuments.map((d) => (
+						<li>
+							<h3>{d.label}</h3>
+							<dl class="meta">
+								{d.number && <div><dt>Number</dt><dd>{d.number}</dd></div>}
+								{d.issuer && <div><dt>Issued by</dt><dd>{d.issuer}</dd></div>}
+								{d.validUntil && <div><dt>Valid until</dt><dd>{d.validUntil}</dd></div>}
+							</dl>
+							{d.note && <p>{d.note}</p>}
+							{d.image && (
+								<a class="doc-img" href={withBase(d.image.src)} target="_blank" rel="noopener">
+									<img src={withBase(d.image.src)} alt={d.image.alt} width={d.image.width} height={d.image.height} loading="lazy" />
+									<span>Open the full document</span>
+								</a>
+							)}
+							{d.verifyUrl && <p class="verify"><a href={d.verifyUrl} target="_blank" rel="noopener">Check it yourself on the official site</a></p>}
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+
+	{
+		(team.length > 0 || publishableVideo) && (
+			<section class="band" aria-labelledby="people-title">
+				<h2 id="people-title">The people you will deal with</h2>
+				{team.length > 0 && (
+					<ul class="cards">
+						{team.map((p) => (
+							<li>
+								{p.photo && <img class="portrait" src={withBase(p.photo.src)} alt={p.photo.alt} width={p.photo.width} height={p.photo.height} loading="lazy" />}
+								<h3>{p.name}</h3>
+								<p class="role">{p.role}</p>
+								{p.bio && <p>{p.bio}</p>}
+							</li>
+						))}
+					</ul>
+				)}
+				{publishableVideo && (
+					<p class="more">
+						<a data-ga-event="select_content" data-ga-label="cta/credentials_video" data-ga-location="credentials" href={publishableVideo.url} target="_blank" rel="noopener">
+							Watch: {publishableVideo.title}
+						</a>
+					</p>
+				)}
+			</section>
+		)
+	}
+
+	{
+		publishableClients.length > 0 && (
+			<section class="band" aria-labelledby="clients-title">
+				<h2 id="clients-title">Clients you can ask about</h2>
+				<ul class="cards">
+					{publishableClients.map((c) => (
+						<li>
+							{c.photo && <img class="shot" src={withBase(c.photo.src)} alt={c.photo.alt} width={c.photo.width} height={c.photo.height} loading="lazy" />}
+							<h3>{c.name}</h3>
+							<p class="role">{c.place}{c.when ? `, ${c.when}` : ''}</p>
+							<p>{c.project}</p>
+							{c.quote && <blockquote>{c.quote}</blockquote>}
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+
+	<section class="band" aria-labelledby="writing-title">
+		<h2 id="writing-title">What you get in writing, and how you pay</h2>
+		<ul class="plain">
+			<li>After your free site visit, a <strong>written quotation</strong> with the final figures.</li>
+			<li>A <strong>contract and scope of work</strong> once you are ready, before you pay.</li>
+			<li>You pay in full before delivery, with no reservation fee and no down payment. Your quotation shows the exact amount.</li>
+			<li>Bank financing is available through our partner banks (CHIB, AUB, BDO and BPI), subject to bank approval.</li>
+			<li>The equipment warranty (2 years, with free preventive maintenance) is provided by Samsung under its standard terms and handled through us as the authorized dealer.</li>
+			{paymentHandling.map((s) => <li>{s}</li>)}
 		</ul>
-	</section>
-
-	<section class="band" id="how" aria-labelledby="next">
-		<h2 id="next">What happens when you contact us</h2>
-		<p>
-			Tell us your space and your plan. We arrange a free site visit and layout assessment, with no obligation to buy.
-			After the visit you receive a written quote, and a contract follows once you are ready.
-		</p>
 		<p class="more">
-			<a href={`${base}/services#how`}>See how an inquiry works</a>
-			<a href={`${base}/faq`}>Read the FAQ</a>
-		</p>
-	</section>
-
-	<section class="band area" aria-labelledby="area">
-		<h2 id="area">Where we operate</h2>
-		<p>We serve Calabarzon: Cavite, Laguna, Batangas, Rizal and Quezon.</p>
-		<p>
-			Our showroom opened on 21 November 2026 at {site.showroomName}, {site.addressDisplay}. Showroom hours are {site.showroomHours}. Message us first
-			so we can make sure someone is ready to meet you.
-		</p>
-		<p class="more">
-			<MapLink location="showroom" />
-			<a href={`${contact}?for=showroom`} data-ga-event="quote_cta_click" data-ga-label="showroom_visit" data-ga-location="showroom">Message us before you visit</a>
+			<a href={`${base}/costs`}>See the full cost to open</a>
+			<a href={`${base}/faq#cost`}>Read the cost and payment FAQ</a>
 		</p>
 	</section>
 
 	<Fragment slot="after">
 		<section class="closing" aria-labelledby="about-close">
 			<div class="container">
-				<h2 id="about-close">Tell us your plan and we will help with the next step</h2>
+				<h2 id="about-close">Ask us anything before you decide.</h2>
 				<ClosingActions href={contact} />
 			</div>
 		</section>
@@ -122,36 +174,140 @@ const audiences = [
 </Layout>
 
 <style>
-	.band h2 {
-		font-size: var(--fs-headline);
+	.anchor {
+		display: block;
 	}
-	.photo :global(img) {
-		box-shadow: none;
+	.facts {
+		margin: 0 0 0.75rem;
+		max-width: 52rem;
 	}
-	.rows h3 {
-		text-wrap: balance;
+	.facts > div {
+		display: grid;
+		gap: 0.1rem 1.5rem;
+		padding-block: 0.8rem;
+		border-top: 1px solid var(--border);
 	}
-	.rows p,
-	.band > p {
-		text-wrap: pretty;
+	.facts > div:last-child {
+		border-bottom: 1px solid var(--border);
 	}
-	.rows a,
-	.more a,
-	.area :global(.maplink) {
-		display: inline-flex;
-		align-items: center;
-		min-height: 2.75rem;
+	.facts dt {
+		font-size: var(--fs-label);
+		font-weight: 700;
 	}
-	.rows a {
-		margin-top: 0.25rem;
+	.facts dd {
+		margin: 0;
+		color: var(--muted);
 	}
-	.rows a span {
-		margin-left: 0.35em;
+	@media (min-width: 640px) {
+		.facts > div {
+			grid-template-columns: 10rem 1fr;
+		}
 	}
 	.more {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 1.5rem;
+		gap: 0 1.75rem;
 		margin: 0;
+	}
+	.more a,
+	.more :global(.maplink) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+	.cards {
+		list-style: none;
+		margin: 1.5rem 0 0;
+		padding: 0;
+		display: grid;
+		gap: 2rem;
+	}
+	@media (min-width: 760px) {
+		.cards {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	@media (min-width: 1100px) {
+		.cards {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+	.cards li {
+		border-top: 2px solid var(--text);
+		padding-top: 1.25rem;
+	}
+	.cards h3 {
+		font-family: var(--display);
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		font-size: var(--fs-title-sm);
+		line-height: 1.2;
+		margin: 0 0 0.5rem;
+	}
+	.cards p {
+		margin: 0 0 0.75rem;
+		color: var(--muted);
+	}
+	.cards .role {
+		font-weight: 600;
+		color: var(--text);
+	}
+	.meta {
+		margin: 0 0 0.75rem;
+	}
+	.meta div {
+		display: flex;
+		gap: 0.75rem;
+		padding-block: 0.25rem;
+	}
+	.meta dt {
+		color: var(--muted);
+		min-width: 6rem;
+	}
+	.meta dd {
+		margin: 0;
+		font-weight: 600;
+	}
+	.doc-img {
+		display: block;
+		margin-bottom: 0.75rem;
+	}
+	.doc-img img,
+	.portrait,
+	.shot {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 0.6rem;
+		border: 1px solid var(--border);
+		margin-bottom: 0.75rem;
+	}
+	.portrait {
+		max-width: 14rem;
+		aspect-ratio: 1;
+		object-fit: cover;
+	}
+	.verify {
+		margin: 0;
+	}
+	blockquote {
+		margin: 0;
+		padding-left: 1rem;
+		border-left: 3px solid var(--accent);
+		font-style: italic;
+	}
+	.plain {
+		list-style: none;
+		margin: 0 0 1.25rem;
+		padding: 0;
+		max-width: 65ch;
+	}
+	.plain li {
+		padding-block: 0.65rem;
+		border-top: 1px solid var(--border);
+		text-wrap: pretty;
+	}
+	.plain li:last-child {
+		border-bottom: 1px solid var(--border);
 	}
 </style>

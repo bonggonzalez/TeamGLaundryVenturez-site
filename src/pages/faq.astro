@@ -22,8 +22,8 @@ const groups = [
 				],
 			},
 			{
-				q: 'Do I have to take the optional utility additions?',
-				a: 'No. They are optional, from about ₱60,000, for the basic electrical, plumbing and ducting work needed to commission the equipment. We confirm your price in your signed scope of work after the site visit.',
+				q: 'Do I have to pay for the optional utility work?',
+				a: 'No. They are optional, from about ₱60,000, for the basic electrical, plumbing and vent work needed to set up and test the equipment. We confirm your price in your signed scope of work (the list of what we will do) after the site visit.',
 				links: [{ t: 'See what installation covers', href: `${services}#inst` }],
 			},
 			{
@@ -105,7 +105,7 @@ const groups = [
 			},
 			{
 				q: 'Can I stack the dryer on the washer?',
-				a: 'Yes. Stacking needs two Samsung kits: the top installation kit (SKK-BC) and the display kit (SKK-CC1). We confirm what you need when we plan your layout.',
+				a: 'Yes. Stacking needs two Samsung kits, a top installation kit and a display kit. We confirm what you need when we plan your layout.',
 				links: [{ t: 'See stacking details', href: `${products}#fit` }],
 			},
 			{
@@ -162,7 +162,7 @@ const groups = [
 		items: [
 			{
 				q: 'Is the site visit free?',
-				a: 'Yes. The site visit and layout assessment are free, with no obligation to buy.',
+				a: 'Yes. The site visit and layout check are free, with no obligation to buy.',
 				links: [{ t: 'Request your free site visit', href: contact, track: true }],
 			},
 			{
@@ -172,7 +172,7 @@ const groups = [
 			},
 			{
 				q: 'How long does a project take?',
-				a: 'Typical timeline: inquiry on day 1, site visit and layout assessment in days 2 to 5, quotation and contract in days 5 to 7, site preparation in weeks 2 to 3, delivery, installation and testing in 3 to 5 days, then training and handover in 1 to 2 days. Optional utility additions can add 1 to 3 weeks. We confirm your timeline after the site visit, because it depends on site readiness, permits and stock.',
+				a: 'Counting from your inquiry, the usual order is: site visit and layout check in days 2 to 5, then quotation and contract in days 5 to 7. Site preparation takes weeks 2 to 3. Delivery, installation and testing take 3 to 5 days, and training and handover take 1 to 2 days. Optional utility work can add 1 to 3 weeks. We confirm your timeline after the site visit, because it depends on how ready your site is, permits and stock.',
 				links: [{ t: 'See how an inquiry works', href: `${services}#how` }],
 			},
 		],
@@ -192,7 +192,7 @@ const faqSchema = {
 ---
 
 <Layout
-	title="Laundry Shop FAQ: Price, Warranty, Financing | TeamG Venturez"
+	title="Laundry FAQ: Price, Warranty, Financing | TeamG Venturez"
 	description="Answers about prices, free site visits, financing, warranty, LPG dryers, installation and timelines for Samsung laundry packages in Calabarzon."
 >
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />

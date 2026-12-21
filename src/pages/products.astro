@@ -13,17 +13,19 @@ const why = [
 	{ title: 'Tested to 30,000 cycles', text: 'Main parts are tested for 30,000 cycles. An inverter direct-drive motor drives the drum.' },
 	{ title: 'Know your daily capacity', text: 'An 18 kg washer runs a 36 minute cycle and a 14 kg dryer runs 45 minutes. That lets you estimate how many loads your shop can handle in a day.' },
 ];
+// Five features that decide a purchase stay as headings; the rest sit behind "More features".
 const features = [
-	{ title: 'Powerful, effective cleaning', text: 'Bubble Wash turns detergent into bubbles that soak quickly into fabric, and a strong water shot rinses away stains and residue.' },
 	{ title: 'Save time, wash more', text: 'The 18 kg drum fits a king-size duvet in one load and washes it in 36 minutes*.' },
-	{ title: 'Interior drum light', text: 'A built-in light lets customers see every item in the drum, so nothing is left behind.' },
-	{ title: 'Safe, efficient, durable', text: 'The inverter direct-drive motor attaches straight to the drum, with no belt to wear out. VRT+ vibration control detects and reduces vibration across spin speeds and load sizes*.' },
+	{ title: 'Dryer alerts that help prevent breakdowns', text: 'A lint filter alert reminds you to clear the filter. A vent sensor watches the air duct and tells you when it needs cleaning, so the dryer keeps performing.' },
+	{ title: 'No drive belt to wear out', text: 'The inverter direct-drive motor attaches straight to the drum, with no belt to wear out. VRT+ vibration control detects and reduces vibration across spin speeds and load sizes*.' },
+	{ title: 'Payment ready', text: 'Works with coin, card, RFID, QR code and credit card payment systems. Payment systems and coin exchangers are sold separately.' },
+	{ title: 'Works with your own detergent dosing and software', text: 'You can add a third-party auto-dosing detergent system. If you already use management software, Samsung provides product protocol information to help connect it.' },
+];
+const moreFeatures = [
+	{ title: 'Bubble Wash', text: 'Detergent turns into bubbles that soak quickly into fabric, and a strong water shot rinses away stains and residue.' },
+	{ title: 'Interior drum light', text: 'A built-in light lets customers see every item in the drum.' },
 	{ title: 'Keeps the washer clean', text: 'A detergent-free cleaning cycle soaks, pulses and spins to cut dirt and odor-causing bacteria, and a water jet clears the door frame. The machine tells you when it is due.' },
 	{ title: 'Dryer drum that lasts', text: 'The stainless steel, heat-resistant drum resists chipping, scratching, rust and discoloration, unlike coated or plastic drums.' },
-	{ title: 'Dryer alerts that help prevent breakdowns', text: 'A lint filter alert reminds you to clear the filter. A vent sensor watches the air duct and tells you when it needs cleaning, so the dryer keeps performing.' },
-	{ title: 'Payment ready', text: 'Works with coin, card, RFID, QR code and credit card payment systems. Payment systems and coin exchangers are sold separately.' },
-	{ title: 'Connects to your other systems', text: 'You can add a third-party auto-dosing detergent system. If you already use management software, Samsung provides product protocol information to help connect it.' },
-	{ title: 'Fit more in less space', text: 'Install side by side, or stack a matching dryer on top of the washer to save floor space. Stacking needs Samsung’s top installation kit (SKK-BC) and display kit (SKK-CC1).' },
 ];
 // Rows shown up front; every other row sits under "Full specifications".
 const keySpecs = [
@@ -42,7 +44,7 @@ const machines = [
 		alt: 'Black Samsung 18 kg professional washer, front and angled views',
 		title: '18 kg professional washer',
 		model: 'WF18FG940CGVTC',
-		highlights: ['Super Speed: 18 kg capacity, washes in 36 min*', 'Excellent durability: 30,000-cycle test for main parts', 'Bubble technology: bubble-powered washing'],
+		highlights: ['Super Speed: 18 kg capacity, washes in 36 min*', 'Durability: main parts tested to 30,000 cycles', 'Bubble technology: bubble-powered washing'],
 		spec: [
 			['Capacity', '18 kg'],
 			['Cycle time', '36 min*'],
@@ -58,7 +60,7 @@ const machines = [
 			['Spin speed', '800 to 1,200 RPM'],
 			['Inverter', 'Inverter direct-drive (DD) motor'],
 			['Wi-Fi', 'Embedded'],
-			['Mobile app and software', 'Open API for integration with management software'],
+			['Mobile app and software', 'Connects to your management software (open API)'],
 			['Durability test', '30,000 cycles (main parts)'],
 			['Installation dimensions', 'Depth with door open: 1,480 mm. Allow 150 mm clearance from the rear wall.'],
 		],
@@ -84,7 +86,7 @@ const machines = [
 			['Heating', 'LPG, 22,000 BTU'],
 			['Inverter', 'Inverter direct-drive (DD) motor'],
 			['Wi-Fi', 'Embedded'],
-			['Mobile app and software', 'Open API for integration with management software'],
+			['Mobile app and software', 'Connects to your management software (open API)'],
 			['Durability test', '30,000 cycles (main parts)'],
 			['Installation dimensions', 'Depth with door open: 1,467 mm. Allow 150 mm clearance from the rear wall.'],
 		],
@@ -102,9 +104,9 @@ const machines = [
 >
 	<header class="page-head">
 		<Image class="brandmark" src={samsung} alt="Samsung Professional Laundry" height={80} />
-		<h1>Samsung professional laundry equipment from an authorized dealer in Calabarzon</h1>
+		<h1>Samsung washers and dryers for commercial laundries</h1>
 		<p>
-			When you buy from us, the same team installs and services your machines. See set prices and daily capacity on our{' '}
+			We are an authorized Samsung dealer in Calabarzon. When you buy from us, the same team installs and services your machines. See set prices and daily capacity on our{' '}
 			<a href={`${base}/packages`}>packages</a> page.
 		</p>
 	</header>
@@ -146,7 +148,7 @@ const machines = [
 	<section class="band" aria-labelledby="lpg">
 		<h2 id="lpg">Our dryer runs on LPG, and we plan the setup with you</h2>
 		<p>
-			The 14 kg dryer is a gas dryer that runs on LPG. Our basic installation prepares the gas line and connection, the dryer exhaust and ducting, and the water, drainage and electrical connections. You arrange the LPG tank, supply and regulator with an LPG provider. We confirm every requirement during the free site visit.
+			The 14 kg dryer is a gas dryer that runs on LPG. Our basic installation prepares the gas line and connection, the dryer vent pipe, and the water, drainage and electrical connections. You arrange the LPG tank, supply and regulator with an LPG provider. We confirm every requirement during the free site visit.
 		</p>
 		<a class="btn" href={`${base}/services`}>See what installation covers</a>
 	</section>
@@ -163,6 +165,12 @@ const machines = [
 				))
 			}
 		</ul>
+		<details class="more-features">
+			<summary>More features</summary>
+			<ul class="plain">
+				{moreFeatures.map((f) => <li><strong>{f.title}.</strong> {f.text}</li>)}
+			</ul>
+		</details>
 	</section>
 
 	<section class="band" aria-labelledby="why">
@@ -183,7 +191,7 @@ const machines = [
 		<div>
 			<h2 id="fit">Stack your machines to save floor space</h2>
 			<p>
-				Washers and dryers can be installed side by side or stacked. Stacking saves floor space, which helps in a shop, hotel or BnB. It needs Samsung’s top installation kit (SKK-BC) and display kit (SKK-CC1); we confirm both in your plan and quote.
+				Washers and dryers can be installed side by side or stacked. Stacking saves floor space, which helps in a shop, hotel or BnB. It needs two Samsung kits, a top installation kit and a display kit (part numbers SKK-BC and SKK-CC1). We confirm both in your plan and quote.
 			</p>
 			<a class="btn" href={`${contact}?interest=design`} data-ga-event="quote_cta_click" data-ga-label="design" data-ga-location="layout">Plan your layout with us</a>
 		</div>
@@ -294,6 +302,31 @@ const machines = [
 	.machines dd {
 		margin: 0;
 		color: var(--muted);
+	}
+	.more-features {
+		margin-top: 1.5rem;
+		max-width: 65ch;
+	}
+	.more-features summary {
+		display: flex;
+		align-items: center;
+		min-height: 2.75rem;
+		cursor: pointer;
+		font-weight: 600;
+		color: var(--accent);
+	}
+	.plain {
+		list-style: none;
+		margin: 0.5rem 0 0;
+		padding: 0;
+	}
+	.plain li {
+		padding-block: 0.65rem;
+		border-top: 1px solid var(--border);
+		color: var(--muted);
+	}
+	.plain strong {
+		color: var(--text);
 	}
 	.full {
 		margin-top: 0.5rem;

@@ -1,2 +1,5 @@
 # Permanent redirect from the old hand-written sitemap URL
 /sitemap.xml /sitemap-index.xml 301
+# The credentials page was merged into About
+/credentials /about 301
+/credentials/ /about 301

@@ -10,7 +10,7 @@ const badges = trustBadges.slice(0, 3);
 	hasProof && (
 		<p class="trust">
 			{badges.map((b) => <span class="badge">{b}</span>)}
-			<a href={`${base}/credentials`} data-ga-event="select_content" data-ga-label="cta/credentials" data-ga-location="trust_strip">
+			<a href={`${base}/about#proof`} data-ga-event="select_content" data-ga-label="cta/credentials" data-ga-location="trust_strip">
 				{badges.length ? 'See our credentials' : 'Check who you are dealing with'}
 			</a>
 		</p>
