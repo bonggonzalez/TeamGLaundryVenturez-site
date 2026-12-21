@@ -1,0 +1,20 @@
+{
+  "_note": "Sizes in KB (1 KB = 1024 bytes). Text files are measured gzipped, images and fonts as served. Limits sit about 40-50% above today's numbers, so a real regression fails but normal edits do not. Raise a limit on purpose, in a commit that says why.",
+  "perPage": {
+    "totalKB": 800,
+    "htmlGzipKB": 20,
+    "cssGzipKB": 20,
+    "inlineJsKB": 20,
+    "localJsGzipKB": 50,
+    "fontsKB": 120,
+    "imagesKB": 600,
+    "requests": 30
+  },
+  "perFile": {
+    "imageKB": 250,
+    "fontKB": 60,
+    "cssGzipKB": 20,
+    "jsGzipKB": 30
+  },
+  "thirdPartyOrigins": ["https://www.googletagmanager.com", "https://connect.facebook.net"]
+}

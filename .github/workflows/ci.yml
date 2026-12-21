@@ -37,6 +37,8 @@ jobs:
         run: npm run check:links
       - name: Check headings
         run: npm run check:headings
+      - name: Check performance budget
+        run: npm run check:budget
 
   lighthouse:
     name: lighthouse
