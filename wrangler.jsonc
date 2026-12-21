@@ -1,0 +1,12 @@
+{
+	// Static Astro site: Cloudflare builds with `npm run build`, then uploads ./dist.
+	// Without this file, Cloudflare auto-adds the @astrojs/cloudflare adapter, whose
+	// newest version refuses to build when it finds a Wrangler config.
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "teamglaundryventurez-site",
+	"compatibility_date": "2026-12-20",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "404-page"
+	}
+}
