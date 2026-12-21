@@ -1,0 +1,449 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ClosingActions from '../components/ClosingActions.astro';
+import ShareBar from '../components/ShareBar.astro';
+import '../styles/tools.css';
+import { perSet, utility, peso, toolSizes, setsLabel } from '../config/pricing';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const contact = `${base}/contact`;
+
+// Costs a buyer has to plan for that we have not priced. The visitor enters their own estimate;
+// we never put a number on these, because none has been confirmed.
+const ownItems = [
+	{ id: 'civil', label: 'Civil works and build-out', hint: 'Masonry, concrete, structural changes, fit-out' },
+	{ id: 'permits', label: 'Permits and government fees', hint: '' },
+	{ id: 'lpg', label: 'LPG tank, supply and regulator', hint: 'You arrange these with an LPG provider' },
+	{ id: 'pay', label: 'Payment system and coin exchanger', hint: 'Sold separately' },
+	{ id: 'pos', label: 'Point-of-sale system', hint: '' },
+	{ id: 'space', label: 'Rent deposit and other setup costs', hint: '' },
+	{ id: 'cap', label: 'Working capital for your first months', hint: 'Staff, detergent, LPG refills, water and electricity' },
+];
+const included = [
+	'The Samsung washer and dryer for every set',
+	'Water and drainage connections',
+	'Electrical connections for the washer and dryer',
+	'The gas dryer connection and leak test',
+	'Dryer exhaust and ducting',
+	'Testing, commissioning, basic training and handover',
+];
+const groups = [
+	{
+		title: 'Ask us at your free site visit',
+		note: 'Not in the package price. The visit shows what your site needs.',
+		items: [
+			`Optional utility work: from about ${peso(utility)}`,
+			'Major electrical upgrades',
+			'Civil works and structural changes. We plan the build-out together with your equipment.',
+			'Point-of-sale system. We set it up for you.',
+			'Payment system and coin exchanger. Sold separately.',
+		],
+	},
+	{
+		title: 'You arrange these',
+		note: 'Not in our price.',
+		items: ['Building permits and government fees', 'LPG tank, supply and regulator, from an LPG provider'],
+	},
+	{
+		title: 'These come out of your sales',
+		note: 'Running costs, once you are open.',
+		items: ['Rent', 'Staff', 'Detergent', 'LPG refills', 'Water and electricity'],
+	},
+];
+---
+
+<Layout
+	title="What It Costs to Open a Laundry in Calabarzon | TeamG Venturez"
+	description="See the price of 1 to 5 Samsung washer and dryer sets, what is included, what to budget separately, and plan your total cost to open. From ₱240,000."
+>
+	<header class="page-head">
+		<h1>What it costs to open a laundry with us</h1>
+		<p>
+			Our price for the machines and installation is on this page. So is the list of costs that are not in our price, so you can plan your whole budget before you talk to anyone.
+		</p>
+		<ShareBar location="costs" title="What it costs to open a laundry with TeamG Venturez" />
+	</header>
+
+	<section class="band" aria-labelledby="price-title">
+		<h2 id="price-title">Our price: Samsung machines with basic installation</h2>
+		<p>
+			One set is one 18 kg washer and one 14 kg gas dryer. You can buy a single set, or 2 to 5 sets. Basic installation is included in every package.
+		</p>
+		<div class="table-wrap" role="region" aria-labelledby="price-title" tabindex="0">
+			<table>
+				<caption class="sr">Price by package</caption>
+				<thead>
+					<tr>
+						<th scope="col">Package</th>
+						<th scope="col">Our price</th>
+						<th scope="col">With utility work, if your site needs it</th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						toolSizes.map((p) => (
+							<tr>
+								<th scope="row">{setsLabel(p.sets)}</th>
+								<td>{peso(p.sets * perSet)}</td>
+								<td>about {peso(p.sets * perSet + utility)}</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+		<p class="note">
+			Utility work is optional: from about {peso(utility)} for the electrical, plumbing and ducting needed to commission the equipment. The site visit tells us whether you need it. These are starting figures. Your written quotation confirms the final price.
+		</p>
+		<h3 class="sub">What the price includes</h3>
+		<ul class="plain">
+			{included.map((i) => <li>{i}</li>)}
+		</ul>
+		<p class="note">
+			Your equipment comes with a 2-year warranty and free preventive maintenance during the warranty period. We stock genuine Samsung spare parts at our showroom.
+		</p>
+	</section>
+
+	<section class="band" aria-labelledby="sep-title">
+		<h2 id="sep-title">What to budget for that is not in our price</h2>
+		<p>Most first-time owners only count the machines. These are the other costs to plan for.</p>
+		<div class="groups">
+			{
+				groups.map((g) => (
+					<section class="group" aria-label={g.title}>
+						<h3>{g.title}</h3>
+						<p class="gnote">{g.note}</p>
+						<ul class="plain">
+							{g.items.map((i) => <li>{i}</li>)}
+						</ul>
+					</section>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="band tool" id="budget" aria-labelledby="budget-title">
+		<h2 id="budget-title">Plan your total to open</h2>
+		<p>
+			Pick your package, then add your own estimate for each cost we do not price. Leave blank what you do not know yet. The total updates as you type.
+		</p>
+		<noscript>
+			<p class="note">
+				This tool needs JavaScript. <a href={`${contact}?for=start`}>Message us</a> and we will walk you through your budget.
+			</p>
+		</noscript>
+		<div id="budget-tool" hidden>
+			<form class="calc-form budget-form" novalidate aria-labelledby="budget-title">
+				<div class="field">
+					<label for="b-sets">Package</label>
+					<select id="b-sets">
+						{
+							toolSizes.map((p) => (
+								<option value={p.sets} data-price={p.sets * perSet}>
+									{setsLabel(p.sets)}: {peso(p.sets * perSet)}
+								</option>
+							))
+						}
+					</select>
+				</div>
+				<label class="check" for="b-util">
+					<input id="b-util" type="checkbox" data-amount={utility} />
+					<span>My site needs utility work (from about {peso(utility)})</span>
+				</label>
+				<fieldset>
+					<legend>Your own estimates, in pesos</legend>
+					<div class="own">
+						{
+							ownItems.map((i) => (
+								<div class="field">
+									<label for={`b-${i.id}`}>
+										{i.label}
+										{i.hint && <span class="hint"> ({i.hint})</span>}
+									</label>
+									<input id={`b-${i.id}`} data-own type="number" inputmode="numeric" min="0" step="any" placeholder="Your estimate" />
+								</div>
+							))
+						}
+					</div>
+				</fieldset>
+			</form>
+			<div aria-live="polite" class="out">
+				<dl class="lines">
+					<div>
+						<dt id="o-equip-label">Samsung equipment and basic installation</dt>
+						<dd id="o-equip"></dd>
+					</div>
+					<div>
+						<dt>Utility work</dt>
+						<dd id="o-util"></dd>
+					</div>
+					<div>
+						<dt>Your own estimates</dt>
+						<dd id="o-own"></dd>
+					</div>
+					<div class="total">
+						<dt>Planning total</dt>
+						<dd id="o-total"></dd>
+					</div>
+				</dl>
+				<p class="note" id="o-note"></p>
+			</div>
+			<p class="note">
+				This is a planning figure, not a quote. We have not priced the costs you estimate, and we do not include rent, staff or other running costs in it. Your written quotation, prepared after the free site visit, confirms our part.
+			</p>
+			<p class="more">
+				<a
+					id="b-cta"
+					data-ga-event="calculator_cta_click"
+					data-ga-label="budget"
+					data-ga-location="calculator_result"
+					data-base={`${contact}?for=start&package=`}
+					href={`${contact}?for=start`}
+				>
+					Send us your budget and we will check it at your site visit
+				</a>
+			</p>
+		</div>
+	</section>
+
+	<section class="band" aria-labelledby="pay-title">
+		<h2 id="pay-title">How you pay</h2>
+		<ul class="plain">
+			<li>You pay in full before delivery. There is no reservation fee and no down payment.</li>
+			<li>Your written quotation shows the exact amount.</li>
+			<li>Bank financing is available through our partner banks (CHIB, AUB, BDO and BPI), subject to bank approval. Terms are set by the banks and may change.</li>
+		</ul>
+		<p class="more">
+			<a data-ga-event="quote_cta_click" data-ga-label="financing" data-ga-location="costs" href={`${contact}?for=start`}>Ask us about financing</a>
+			<a href={`${base}/faq#cost`}>Read the cost and payment FAQ</a>
+		</p>
+	</section>
+
+	<Fragment slot="after">
+		<section class="closing" aria-labelledby="costs-close">
+			<div class="container">
+				<h2 id="costs-close">Want a real quote for your site? The visit is free.</h2>
+				<ClosingActions href={`${contact}?for=start`} />
+			</div>
+		</section>
+	</Fragment>
+</Layout>
+
+<style>
+	.sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.table-wrap {
+		max-width: 52rem;
+		overflow-x: auto;
+		margin: 0 0 1.25rem;
+	}
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		border-top: 2px solid var(--text);
+	}
+	th,
+	td {
+		text-align: left;
+		padding: 0.8rem 0.75rem 0.8rem 0;
+		border-bottom: 1px solid var(--border);
+		vertical-align: baseline;
+	}
+	thead th {
+		font-size: var(--fs-label);
+		color: var(--muted);
+		font-weight: 600;
+	}
+	tbody th {
+		font-family: var(--display);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+	}
+	tbody td:nth-child(2) {
+		font-family: var(--display);
+		font-weight: 700;
+		font-size: var(--fs-title-sm);
+		letter-spacing: -0.02em;
+	}
+	td {
+		color: var(--text);
+	}
+	.note {
+		color: var(--muted);
+		font-size: var(--fs-label);
+		max-width: 65ch;
+	}
+	.sub {
+		font-family: var(--display);
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		font-size: var(--fs-title);
+		line-height: 1.2;
+		margin: 2rem 0 0.5rem;
+	}
+	.plain {
+		list-style: none;
+		margin: 0 0 1.25rem;
+		padding: 0;
+		max-width: 65ch;
+	}
+	.plain li {
+		padding-block: 0.65rem;
+		border-top: 1px solid var(--border);
+		text-wrap: pretty;
+	}
+	.plain li:last-child {
+		border-bottom: 1px solid var(--border);
+	}
+	.groups {
+		display: grid;
+		gap: 2rem;
+		margin-top: 1.5rem;
+	}
+	@media (min-width: 900px) {
+		.groups {
+			grid-template-columns: repeat(3, 1fr);
+			gap: 2.5rem;
+		}
+	}
+	.group h3 {
+		font-family: var(--display);
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		font-size: var(--fs-title-sm);
+		line-height: 1.2;
+		margin: 0 0 0.35rem;
+	}
+	.gnote {
+		color: var(--muted);
+		font-size: var(--fs-label);
+		margin: 0 0 0.75rem !important;
+	}
+	.more {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1.75rem;
+		margin: 0;
+	}
+	.more a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+	/* Budget tool */
+	fieldset {
+		border: 0;
+		margin: 0;
+		padding: 0;
+		min-width: 0;
+	}
+	legend {
+		font-family: var(--display);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		font-size: var(--fs-title-sm);
+		padding: 0;
+		margin-bottom: 1rem;
+	}
+	.own {
+		display: grid;
+		gap: 1.25rem;
+	}
+	@media (min-width: 760px) {
+		.own {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+	.budget-form {
+		max-width: 52rem;
+	}
+	.out {
+		max-width: 52rem;
+	}
+	.lines {
+		margin: 0 0 1rem;
+		border-top: 2px solid var(--text);
+	}
+	.lines div {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
+		padding-block: 0.75rem;
+		border-bottom: 1px solid var(--border);
+	}
+	.lines dt {
+		color: var(--muted);
+	}
+	.lines dd {
+		margin: 0;
+		font-family: var(--display);
+		font-weight: 700;
+		font-size: var(--fs-title-sm);
+		letter-spacing: -0.02em;
+		text-align: right;
+	}
+	.lines .total dt {
+		color: var(--text);
+		font-weight: 700;
+	}
+	.lines .total dd {
+		font-size: var(--fs-title-lg);
+		color: var(--accent-strong);
+	}
+</style>
+
+<script>
+	const tool = document.getElementById('budget-tool');
+	if (tool) {
+		const sets = document.getElementById('b-sets') as HTMLSelectElement;
+		const util = document.getElementById('b-util') as HTMLInputElement;
+		const own = [...tool.querySelectorAll<HTMLInputElement>('input[data-own]')];
+		const oEquip = document.getElementById('o-equip')!;
+		const oEquipLabel = document.getElementById('o-equip-label')!;
+		const oUtil = document.getElementById('o-util')!;
+		const oOwn = document.getElementById('o-own')!;
+		const oTotal = document.getElementById('o-total')!;
+		const oNote = document.getElementById('o-note')!;
+		const cta = document.getElementById('b-cta') as HTMLAnchorElement;
+		const peso = (n: number) => `₱${Math.round(n).toLocaleString('en-PH')}`;
+		let tracked = false;
+
+		const update = () => {
+			const equip = Number(sets.selectedOptions[0].dataset.price);
+			const n = Number(sets.value);
+			const utilAmt = util.checked ? Number(util.dataset.amount) : 0;
+			let mine = 0;
+			let blank = 0;
+			own.forEach((el) => {
+				const v = parseFloat(el.value);
+				if (v > 0) mine += v;
+				else blank += 1;
+			});
+			oEquipLabel.textContent = `Samsung equipment, ${n} ${n === 1 ? 'set' : 'sets'}, with basic installation`;
+			oEquip.textContent = peso(equip);
+			oUtil.textContent = util.checked ? `about ${peso(utilAmt)}` : 'Not counted';
+			oOwn.textContent = mine > 0 ? peso(mine) : 'Not entered yet';
+			oTotal.textContent = `${blank > 0 ? 'At least ' : 'About '}${peso(equip + utilAmt + mine)}`;
+			oNote.textContent =
+				blank === 0
+					? 'You entered every item. Your site visit will tell us what is missing.'
+					: `${blank} of ${own.length} items are blank, so this is the least you would need. Message us the ones you are unsure about and we will help you size them.`;
+			cta.href = `${cta.dataset.base}${n}`;
+			if (!tracked && (mine > 0 || util.checked)) {
+				tracked = true;
+				(window as any).tgTrack?.('calculator_use', { tool: 'budget', sets: String(n), location: 'calculator' });
+			}
+		};
+
+		tool.hidden = false;
+		tool.querySelector('form')!.addEventListener('submit', (e) => e.preventDefault());
+		[sets, util, ...own].forEach((el) => el.addEventListener('input', update));
+		update();
+	}
+</script>

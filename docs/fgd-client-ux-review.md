@@ -179,6 +179,8 @@ Site and follow-up fixes alone: roughly **3x to 10x**. Adding real traffic: roug
 14. **Showroom days.** Publish days of the week (still unknown, per `PRODUCT.md`) and add a booking link for a showroom visit or a call. Far provinces (Quezon, Batangas) need a video-call option.
 15. **After-sale proof loop.** Ask each installed client for a photo, a short quote and permission.
 
+**Status (2026-12-21), weeks 2 to 4:** item 9 is built as `/costs` (price table, what to budget separately, and a budget tool where the visitor enters their own estimates for costs we have not priced; payback is still waiting on your running costs). Item 10 is built as `/hotels` (room sizer moved off Packages, forwardable via Share, Copy link and Print or save as PDF; the Costs page has the same bar). Items 7, 8 and 11 still need your facts.
+
 ### Owner decisions this plan is waiting on
 
 Showroom days. Reply time and service response time per province. Running costs and a typical price per load. Whether Samsung allows showing the authorization. Which client may be featured. The smallest hospitality property you serve. Payment-protection wording you can stand behind.

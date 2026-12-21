@@ -458,7 +458,7 @@ const moreChannels = channels.filter((c) => !quickKeys.includes(c.key));
 	const wanted = params.get('for');
 	if (wanted && role && [...role.options].some((o) => o.value === wanted)) role.value = wanted;
 	const pkg = params.get('package');
-	if (pkg && /^[2-5]$/.test(pkg)) {
+	if (pkg && /^[1-5]$/.test(pkg)) {
 		document.getElementById('package').value = `${pkg}-set package`;
 		document.getElementById('d-package').value = `${pkg}-set package`;
 		const note = document.getElementById('pkg-note');
@@ -508,7 +508,7 @@ const moreChannels = channels.filter((c) => !quickKeys.includes(c.key));
 		// The "what do you need" choice lives in the optional second step; it is only set here when a link pre-filled it.
 		const need = document.getElementById('f-need').value;
 		if (Object.hasOwn(INTEREST_IDS, need)) p.interest = INTEREST_IDS[need];
-		if (pkg && /^[2-5]$/.test(pkg)) p.package = `${pkg}_set`;
+		if (pkg && /^[1-5]$/.test(pkg)) p.package = `${pkg}_set`;
 		return p;
 	};
 	form.addEventListener(

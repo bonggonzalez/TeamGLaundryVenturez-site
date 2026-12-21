@@ -1,0 +1,148 @@
+---
+// "Send this to your partner or owner": native share on phones (Viber, Messenger, etc.), copy link, and
+// print or save as PDF. Buyers here often need to show a decision-maker, so the page has to travel.
+// The bar needs JavaScript, so it stays hidden until the script runs. The print rules make the page a clean
+// one-page-ish handout with the company's contact line, and hide the site chrome.
+import { site } from '../config/site';
+interface Props {
+	// Stable placement id sent with the GA4 share event.
+	location: string;
+	// Text shown in the share sheet.
+	title: string;
+}
+const { location, title } = Astro.props;
+---
+
+<div class="share-bar" data-location={location} data-title={title} hidden>
+	<span class="share-label">Send this to your partner or owner:</span>
+	<button type="button" data-share="native" hidden>Share</button>
+	<button type="button" data-share="copy">Copy link</button>
+	<button type="button" data-share="print">Print or save as PDF</button>
+	<span class="share-status" role="status" aria-live="polite"></span>
+</div>
+<p class="print-contact">
+	TeamG Venturez, authorized Samsung Professional Laundry dealer in Calabarzon. Call or text {site.phoneDisplay}. {site.email}. {site.url.replace('https://', '')}
+</p>
+
+<style>
+	.share-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 0.75rem;
+		margin: 1.5rem 0 0;
+	}
+	.share-bar[hidden] {
+		display: none;
+	}
+	.share-label {
+		font-weight: 600;
+		font-size: var(--fs-label);
+		color: var(--muted);
+		margin-right: 0.25rem;
+	}
+	.share-bar button {
+		font: inherit;
+		font-size: var(--fs-label);
+		font-weight: 600;
+		min-height: 2.75rem;
+		padding: 0.5rem 1rem;
+		border: 1.5px solid var(--accent);
+		border-radius: 0.6rem;
+		background: var(--bg);
+		color: var(--accent-strong);
+		cursor: pointer;
+	}
+	.share-bar button[hidden] {
+		display: none;
+	}
+	.share-bar button:hover {
+		background: var(--tint);
+	}
+	.share-status {
+		font-size: var(--fs-label);
+		font-weight: 600;
+		color: var(--success);
+	}
+	.print-contact {
+		display: none;
+	}
+</style>
+
+<style is:global>
+	@media print {
+		.site-header,
+		.site-footer,
+		.contact-bar,
+		.skip-link,
+		.share-bar,
+		.closing,
+		.tool noscript {
+			display: none !important;
+		}
+		body {
+			padding-bottom: 0 !important;
+			font-size: 11pt;
+		}
+		main {
+			padding-block: 0 !important;
+		}
+		.band {
+			padding-block: 1rem !important;
+			break-inside: avoid-page;
+		}
+		.print-contact {
+			display: block !important;
+			margin-top: 1.5rem;
+			padding-top: 0.75rem;
+			border-top: 1px solid #999;
+			font-size: 10pt;
+		}
+		a {
+			color: inherit !important;
+			text-decoration: none !important;
+		}
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.share-bar').forEach((bar) => {
+		const status = bar.querySelector<HTMLElement>('.share-status')!;
+		const location = bar.dataset.location || 'page';
+		const title = bar.dataset.title || document.title;
+		const track = (method: string) => (window as any).tgTrack?.('share', { method, content_type: 'page', location });
+		const say = (msg: string) => {
+			status.textContent = msg;
+			setTimeout(() => (status.textContent = ''), 3000);
+		};
+
+		const nativeBtn = bar.querySelector<HTMLButtonElement>('[data-share="native"]')!;
+		if (typeof navigator.share === 'function') nativeBtn.hidden = false;
+		nativeBtn.addEventListener('click', async () => {
+			try {
+				await navigator.share({ title, url: window.location.href.split('#')[0] });
+				track('native');
+			} catch {
+				/* The person closed the share sheet. Nothing to report. */
+			}
+		});
+
+		bar.querySelector('[data-share="copy"]')!.addEventListener('click', async () => {
+			const url = window.location.href.split('#')[0];
+			try {
+				await navigator.clipboard.writeText(url);
+				say('Link copied.');
+				track('copy');
+			} catch {
+				say('Press and hold the address bar to copy the link.');
+			}
+		});
+
+		bar.querySelector('[data-share="print"]')!.addEventListener('click', () => {
+			track('print');
+			window.print();
+		});
+
+		bar.hidden = false;
+	});
+</script>

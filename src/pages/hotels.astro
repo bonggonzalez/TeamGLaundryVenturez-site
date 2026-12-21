@@ -1,0 +1,190 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ClosingActions from '../components/ClosingActions.astro';
+import ShareBar from '../components/ShareBar.astro';
+import HotelSizer from '../components/HotelSizer.astro';
+import { Image } from 'astro:assets';
+import showroomWall from '../assets/images/showroom/curated/showroom-wall-wide.jpg';
+import { perSet, utility, peso } from '../config/pricing';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const contact = `${base}/contact`;
+const hotelContact = `${contact}?for=hotel`;
+
+// Everything below is already published elsewhere on the site (Services, Products, FAQ). No new claims.
+const doItems = [
+	{ title: 'Laundry layout planned for your property', text: 'We plan the layout around your space and the laundry your rooms produce, before anything is built.' },
+	{ title: 'Construction coordinated with your equipment plan', text: 'We plan the build-out together with the equipment, so the two fit from day one.' },
+	{ title: 'Samsung equipment installed and maintained by our team', text: 'Installed by the team that supplies it, then looked after with ongoing maintenance, service and genuine Samsung spare parts.' },
+	{ title: 'Business consultation for running laundry in-house', text: 'Practical advice on running laundry in-house for hotels, BnBs and inns.' },
+];
+const fit = [
+	'The 18 kg washer fits a king-size duvet in one load and washes it in 36 minutes.*',
+	'The 14 kg gas dryer dries a load in 45 minutes.',
+	'Stack a dryer on top of a washer to save floor space. Stacking needs two Samsung kits, and we confirm what you need when we plan your layout.',
+	'The dryer runs on LPG. Our installation prepares the gas line and connection, and you arrange the LPG tank, supply and regulator with an LPG provider.',
+];
+const questions = [
+	{
+		q: 'Can we start with one set?',
+		a: 'Yes. One set is one 18 kg washer and one 14 kg gas dryer, and you can add more later. Use the room tool above to see how much of a set your laundry would use.',
+	},
+	{
+		q: 'Do we need LPG?',
+		a: 'Yes. Our professional dryer is a gas dryer that runs on LPG. We prepare the gas line and connection as part of installation. You arrange the LPG tank, supply and regulator with an LPG provider.',
+	},
+	{
+		q: 'How long does a project take?',
+		a: 'Typically: site visit and layout assessment in days 2 to 5 after your inquiry, quotation and contract in days 5 to 7, site preparation in weeks 2 to 3, then delivery, installation and testing in 3 to 5 days. Optional utility additions can add 1 to 3 weeks. We confirm your timeline after the site visit, because it depends on site readiness, permits and stock.',
+	},
+	{
+		q: 'Who looks after the machines after installation?',
+		a: 'We do, with ongoing maintenance, service, parts, technical help and training. Our washer and dryer sets come with a 2-year warranty, including free preventive maintenance during the warranty period.',
+	},
+];
+---
+
+<Layout
+	title="Laundry for Hotels, BnBs and Inns in Calabarzon | TeamG Venturez"
+	description="Run your own laundry inside your hotel, BnB or inn. Size it by room count, see the setup and price, and book a free site visit in Calabarzon."
+>
+	<header class="page-head">
+		<h1>Your own laundry inside your hotel, BnB or inn</h1>
+		<p>
+			Best if you own or manage the property. Enter your rooms to see how much laundry equipment you would need, then send the result to your owner or partners.
+		</p>
+		<ShareBar location="hotels" title="In-house laundry for hotels, BnBs and inns, from TeamG Venturez" />
+	</header>
+
+	<section class="band tool" id="size" aria-labelledby="size-title">
+		<h2 id="size-title">Size your laundry by rooms</h2>
+		<p>
+			Enter your rooms, busy-night occupancy and kg of laundry per room, and we will show how much of each package your laundry would use.
+		</p>
+		<HotelSizer />
+		<p class="more">
+			<a data-ga-event="calculator_cta_click" data-ga-label="hotel" data-ga-location="calculator_result" href={hotelContact}>Plan my in-house laundry</a>
+		</p>
+	</section>
+
+	<section class="band" aria-labelledby="do-title">
+		<h2 id="do-title">What we do for your property</h2>
+		<ul class="rows">
+			{
+				doItems.map((i) => (
+					<li>
+						<h3>{i.title}</h3>
+						<p>{i.text}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="band split" aria-labelledby="fit-title">
+		<div>
+			<h2 id="fit-title">Machines that suit a property</h2>
+			<ul class="plain">
+				{fit.map((f) => <li>{f}</li>)}
+			</ul>
+			<p class="note">*Based on Samsung internal testing using a Normal cycle. Individual results may vary with actual load contents.</p>
+			<p class="more"><a href={`${base}/products`}>See the machines and full specifications</a></p>
+		</div>
+		<figure class="photo">
+			<Image
+				src={showroomWall}
+				alt="Rows of black Samsung professional dryers under a Samsung Professional Laundry sign at our showroom in Alfonso, Cavite"
+				widths={[480, 720, 1000]}
+				sizes="(min-width: 900px) 34rem, 92vw"
+			/>
+			<figcaption>The Samsung Professional Laundry wall at our showroom in Alfonso, Cavite.</figcaption>
+		</figure>
+	</section>
+
+	<section class="band" aria-labelledby="cost-title">
+		<h2 id="cost-title">What it costs</h2>
+		<p>
+			From {peso(perSet)} per set, with basic installation included. If your site needs utility work, add from about {peso(utility)}. You pay in full before delivery, with no reservation fee and no down payment. Bank financing is available through our partner banks, subject to bank approval. Your written quotation confirms the final figures.
+		</p>
+		<p class="more">
+			<a href={`${base}/costs`}>See the full cost to open, with a budget tool</a>
+			<a href={`${base}/packages`}>Compare packages</a>
+		</p>
+	</section>
+
+	<section class="band" aria-labelledby="q-title">
+		<h2 id="q-title">Questions hotel owners ask</h2>
+		<div class="faq">
+			{
+				questions.map((f) => (
+					<details>
+						<summary>{f.q}</summary>
+						<p>{f.a}</p>
+					</details>
+				))
+			}
+		</div>
+		<p class="more"><a href={`${base}/faq`}>Read all the questions</a></p>
+	</section>
+
+	<Fragment slot="after">
+		<section class="closing" aria-labelledby="hotels-close">
+			<div class="container">
+				<h2 id="hotels-close">Planning laundry for your property? Tell us about it.</h2>
+				<ClosingActions href={hotelContact} />
+			</div>
+		</section>
+	</Fragment>
+</Layout>
+
+<style>
+	.plain {
+		list-style: none;
+		margin: 0 0 1.25rem;
+		padding: 0;
+		max-width: 65ch;
+	}
+	.plain li {
+		padding-block: 0.65rem;
+		border-top: 1px solid var(--border);
+		text-wrap: pretty;
+	}
+	.plain li:last-child {
+		border-bottom: 1px solid var(--border);
+	}
+	.note {
+		color: var(--muted);
+		font-size: var(--fs-label);
+	}
+	.more {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1.75rem;
+		margin: 0;
+	}
+	.more a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+	.faq {
+		max-width: 52rem;
+		margin-bottom: 1rem;
+		border-bottom: 1px solid var(--border);
+	}
+	.faq details {
+		border-top: 1px solid var(--border);
+	}
+	.faq summary {
+		display: flex;
+		align-items: center;
+		min-height: 3.25rem;
+		padding-block: 0.5rem;
+		cursor: pointer;
+		font-weight: 600;
+	}
+	.faq details p {
+		margin: 0 0 1rem;
+		color: var(--muted);
+		max-width: 60ch;
+	}
+</style>

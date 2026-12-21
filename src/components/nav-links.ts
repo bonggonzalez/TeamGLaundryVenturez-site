@@ -3,6 +3,8 @@ export const navLinks = [
 	{ href: '/', label: 'Home' },
 	{ href: '/about', label: 'About' },
 	{ href: '/packages', label: 'Packages' },
+	{ href: '/costs', label: 'Costs' },
+	{ href: '/hotels', label: 'Hotels' },
 	{ href: '/services', label: 'Services' },
 	{ href: '/products', label: 'Products' },
 	{ href: '/faq', label: 'FAQ' },

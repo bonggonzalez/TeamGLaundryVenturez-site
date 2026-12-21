@@ -3,37 +3,15 @@ import Layout from '../layouts/Layout.astro';
 import ClosingActions from '../components/ClosingActions.astro';
 import { Image } from 'astro:assets';
 import stackRow from '../assets/images/stack-row.jpg';
+import { perSet, utility, peso, sizes, oneSet, toolSizes, setsLabel } from '../config/pricing';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const contact = `${base}/contact`;
-const perSet = 240000;
-const utility = 60000;
-const peso = (n: number) => `₱${n.toLocaleString('en-PH')}`;
-const sizes = [
-	{ sets: 2, wall: '1.52 m', wash: 40, dry: 32, kg: 448 },
-	{ sets: 3, wall: '2.29 m', wash: 60, dry: 48, kg: 672 },
-	{ sets: 4, wall: '3.05 m', wash: 80, dry: 64, kg: 896 },
-	{ sets: 5, wall: '3.81 m', wash: 100, dry: 80, kg: 1120 },
-];
-// A single set, sold on its own (confirmed by the owner 2026-11-27). Width and capacity follow the same
-// per-set maths as the columns above: 762 mm per set, 12 h / 36 min washes, 12 h / 45 min dries, 14 kg per dry load.
-const oneSet = { sets: 1, wall: '0.76 m', wash: 20, dry: 16, kg: 224 };
-const toolSizes = [oneSet, ...sizes];
-const setsLabel = (n: number) => (n === 1 ? '1 set' : `${n} sets`);
 // Shares of the theoretical dry-cycle ceiling shown in the sales tool. Scenario levels, not claims about any shop.
 const scenarios = [
 	{ name: 'A quiet day', note: 'a quarter of your dry cycles', share: 0.25 },
 	{ name: 'A steady day', note: 'half of your dry cycles', share: 0.5 },
 	{ name: 'A busy day', note: 'three quarters of your dry cycles', share: 0.75 },
 ];
-const hospitality = {
-	promise: 'Your own laundry inside your hotel, BnB or inn. Best if you own or manage one.',
-	items: [
-		'Laundry layout planned for your property',
-		'Construction coordinated with your equipment plan',
-		'Samsung equipment installed and maintained by our team',
-		'Business consultation for running laundry in-house',
-	],
-};
 ---
 
 <Layout
@@ -112,6 +90,7 @@ const hospitality = {
 		<p class="note">
 			The figures here are starting points. Your written quotation confirms the final figures after the site visit.
 		</p>
+		<p class="more"><a data-ga-event="select_content" data-ga-label="cta/costs" data-ga-location="packages" href={`${base}/costs`}>Plan your whole budget to open, with a budget tool</a></p>
 		<details class="fine">
 			<summary>How we count capacity</summary>
 			<p>
@@ -200,76 +179,10 @@ const hospitality = {
 
 	<section class="band" aria-labelledby="hosp">
 		<h2 id="hosp">For hotels, BnBs and inns</h2>
-		<p class="lede">{hospitality.promise}</p>
-		<ul class="cover">
-			{hospitality.items.map((i) => <li>{i}</li>)}
-		</ul>
-
-		<h3 class="sub" id="hotel-size-title">Size your laundry by rooms</h3>
 		<p class="lede">
-			Enter your rooms, busy-night occupancy and kg of laundry per room, and we will show how much of each package your laundry would use.
+			Your own laundry inside your hotel, BnB or inn. Enter your rooms to see how many sets you would need.
 		</p>
-		<noscript>
-			<p class="note">
-				This tool needs JavaScript. <a href={`${contact}?for=hotel`}>Message us</a> and we will walk you through your
-				numbers.
-			</p>
-		</noscript>
-		<div class="calc" id="hotel-tool" hidden>
-			<form class="calc-form" novalidate aria-labelledby="hotel-size-title">
-				<div class="field">
-					<label for="h-rooms">Number of rooms</label>
-					<input id="h-rooms" type="number" inputmode="numeric" min="1" step="1" placeholder="Your number of rooms" />
-				</div>
-				<div class="field">
-					<label for="h-occ">Occupancy on a busy night (%)</label>
-					<input id="h-occ" type="number" inputmode="numeric" min="1" max="100" step="1" placeholder="Your busy-night occupancy" />
-				</div>
-				<div class="field">
-					<label for="h-kg">Kg of laundry per occupied room per day</label>
-					<input id="h-kg" type="number" inputmode="decimal" min="0" step="any" placeholder="Your kg per room" />
-				</div>
-			</form>
-			<details class="fine">
-				<summary>Not sure of your kg per room?</summary>
-				<p>
-					Weigh the dry sheets, pillowcases and towels from one typical occupied room on a bathroom or luggage scale. Need help? Message us and we will walk you through it.
-				</p>
-			</details>
-			<div aria-live="polite">
-				<p class="calc-hint" id="hotel-hint">Enter your rooms, busy-night occupancy and kg per room to see the figures.</p>
-				<div id="hotel-out" hidden>
-					<p class="calc-pkg">
-						<strong id="hotel-sum"></strong>
-					</p>
-					<ul class="scen">
-						{
-							toolSizes.map((p) => (
-								<li data-dry={p.dry}>
-									<p class="scen-name">
-										{setsLabel(p.sets)} <span>up to {p.kg} kg dry in a 12-hour day</span>
-									</p>
-									<dl class="scen-nums two">
-										<div>
-											<dt>Dry loads you would run</dt>
-											<dd data-out="loads" />
-										</div>
-										<div>
-											<dt>Share of its dry cycles</dt>
-											<dd data-out="share" />
-										</div>
-									</dl>
-								</li>
-							))
-						}
-					</ul>
-				</div>
-			</div>
-			<p class="note">
-				How we work this out: your daily laundry is rooms × busy-night occupancy × kg per room, and we count each dry load as a full 14 kg. Loads that are not full need more cycles, so real use will run higher than these shares. Your site visit confirms the number of sets, the layout and the utilities.
-			</p>
-		</div>
-		<p class="more"><a data-ga-event="calculator_cta_click" data-ga-label="hotel" data-ga-location="calculator_result" href={`${contact}?for=hotel`}>Plan my in-house laundry</a></p>
+		<p class="more"><a data-ga-event="select_content" data-ga-label="cta/hotels" data-ga-location="packages" href={`${base}/hotels`}>Size your hotel laundry</a></p>
 	</section>
 
 	<section class="band" aria-labelledby="sup">
@@ -587,54 +500,5 @@ const hospitality = {
 		tool.querySelector('form')!.addEventListener('submit', (e) => e.preventDefault());
 		[sets, price, days].forEach((el) => el.addEventListener('input', update));
 		update();
-	}
-
-	// Hotel sizing: rooms x busy-night occupancy x kg per room, compared with each package's dry cycles.
-	const hotel = document.getElementById('hotel-tool');
-	if (hotel) {
-		const rooms = document.getElementById('h-rooms') as HTMLInputElement;
-		const occ = document.getElementById('h-occ') as HTMLInputElement;
-		const kgRoom = document.getElementById('h-kg') as HTMLInputElement;
-		const hHint = document.getElementById('hotel-hint') as HTMLElement;
-		const hOut = document.getElementById('hotel-out') as HTMLElement;
-		const hSum = document.getElementById('hotel-sum') as HTMLElement;
-		const DRY_KG = 14;
-		let hTracked = false;
-
-		const hide = (msg: string) => {
-			hOut.hidden = true;
-			hHint.hidden = false;
-			hHint.textContent = msg;
-		};
-		const run = () => {
-			const r = parseInt(rooms.value, 10);
-			const o = parseFloat(occ.value);
-			const k = parseFloat(kgRoom.value);
-			if (!(r >= 1) || !(k > 0) || !occ.value) {
-				return hide('Enter your rooms, busy-night occupancy and kg per room to see the figures.');
-			}
-			if (!(o >= 1 && o <= 100)) return hide('Enter your busy-night occupancy as a percentage from 1 to 100.');
-
-			const kg = r * (o / 100) * k;
-			const loads = Math.max(1, Math.ceil(kg / DRY_KG - 1e-9));
-			hHint.hidden = true;
-			hOut.hidden = false;
-			hSum.textContent = `About ${Math.round(kg).toLocaleString('en-PH')} kg of laundry a day, or ${loads} dry ${loads === 1 ? 'load' : 'loads'} of ${DRY_KG} kg.`;
-			hOut.querySelectorAll<HTMLElement>('li[data-dry]').forEach((li) => {
-				const dry = Number(li.dataset.dry);
-				const share = Math.round((loads / dry) * 100);
-				li.querySelector('[data-out="loads"]')!.textContent = `${loads} of ${dry}`;
-				li.querySelector('[data-out="share"]')!.textContent = loads > dry ? `${share}%, over capacity` : `${share}%`;
-			});
-			if (!hTracked) {
-				hTracked = true;
-				(window as any).tgTrack?.('calculator_use', { tool: 'hotel', location: 'calculator' });
-			}
-		};
-
-		hotel.hidden = false;
-		hotel.querySelector('form')!.addEventListener('submit', (e) => e.preventDefault());
-		[rooms, occ, kgRoom].forEach((el) => el.addEventListener('input', run));
-		run();
 	}
 </script>
