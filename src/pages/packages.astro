@@ -408,6 +408,16 @@ const hospitality = {
 	.more {
 		margin: 0;
 	}
+	/* Standalone text links: a 44px target, not just the text height. */
+	.more a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+	/* The one-set link sits inside a sentence; padding grows the target without moving the text. */
+	.lede a {
+		padding-block: 0.7rem;
+	}
 	/* Sales tool */
 	.calc-form {
 		display: grid;
