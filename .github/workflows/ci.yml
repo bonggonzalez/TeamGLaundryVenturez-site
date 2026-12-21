@@ -29,3 +29,5 @@ jobs:
         run: npm run check:sitemap
       - name: Check canonical and meta tags
         run: npm run check:meta
+      - name: Check structured data
+        run: npm run check:structured-data

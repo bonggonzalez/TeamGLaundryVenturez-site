@@ -10,6 +10,7 @@
     "build": "astro build",
     "check:sitemap": "node scripts/check-sitemap.mjs",
     "check:meta": "node scripts/check-meta.mjs",
+    "check:structured-data": "node scripts/check-structured-data.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
