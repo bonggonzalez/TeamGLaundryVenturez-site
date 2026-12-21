@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ClosingActions from '../components/ClosingActions.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const contact = `${base}/contact`;
 const packages = `${base}/packages`;
@@ -238,7 +239,7 @@ const faqSchema = {
 		<section class="closing" aria-labelledby="faq-close">
 			<div class="container">
 				<h2 id="faq-close">Still have a question? Ask us.</h2>
-				<a class="btn" href={contact}>Get a quote</a>
+				<ClosingActions href={contact} />
 			</div>
 		</section>
 	</Fragment>

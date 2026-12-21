@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ClosingActions from '../components/ClosingActions.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const contact = `${base}/contact`;
 const before = [
@@ -178,7 +179,7 @@ const excluded = [
 		<section class="closing" aria-labelledby="svc-start">
 			<div class="container">
 				<h2 id="svc-start">Starting, upgrading or adding laundry to your property? Tell us your plan.</h2>
-				<a class="btn" href={contact}>Get a quote</a>
+				<ClosingActions href={contact} />
 			</div>
 		</section>
 	</Fragment>

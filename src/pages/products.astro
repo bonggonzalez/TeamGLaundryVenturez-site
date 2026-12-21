@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import ClosingActions from '../components/ClosingActions.astro';
 import washer from '../assets/images/washer.jpg';
 import dryer from '../assets/images/dryer.jpg';
 import stackRow from '../assets/images/stack-row.jpg';
@@ -201,7 +202,7 @@ const machines = [
 		<section class="closing" aria-labelledby="prod-close">
 			<div class="container">
 				<h2 id="prod-close">Not sure which machines fit your space and volume?</h2>
-				<a class="btn" href={`${contact}?interest=equipment`} data-track="quote">Get a quote</a>
+				<ClosingActions href={`${contact}?interest=equipment`} track />
 			</div>
 		</section>
 	</Fragment>

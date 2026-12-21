@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ClosingActions from '../components/ClosingActions.astro';
 import { Image } from 'astro:assets';
 import stackRow from '../assets/images/stack-row.jpg';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -292,7 +293,7 @@ const hospitality = {
 		<section class="closing" aria-labelledby="pk-close">
 			<div class="container">
 				<h2 id="pk-close">Not sure which package fits? Tell us your plan.</h2>
-				<a class="btn" href={contact}>Get a quote</a>
+				<ClosingActions href={contact} />
 			</div>
 		</section>
 	</Fragment>

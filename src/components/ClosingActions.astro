@@ -1,0 +1,39 @@
+---
+// The quote button plus a tap-to-call link, shared by the navy closing bands.
+import { site } from '../config/site';
+interface Props {
+	href: string;
+	track?: boolean;
+}
+const { href, track = false } = Astro.props;
+---
+
+<div class="closing-actions">
+	<a class="btn" href={href} data-track={track ? 'quote' : undefined}>Get a quote</a>
+	<a class="closing-call" href={`tel:${site.phoneIntl}`}>Or call {site.phoneDisplay}</a>
+</div>
+
+<style>
+	.closing-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 1.75rem;
+	}
+	.closing-call {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		color: var(--on-accent);
+		font-weight: 600;
+		text-underline-offset: 0.25em;
+	}
+	.closing-call:hover {
+		text-decoration-thickness: 2px;
+	}
+	.closing-call:focus-visible {
+		outline: 2px solid var(--on-accent);
+		outline-offset: 3px;
+		border-radius: 0.5rem;
+	}
+</style>
