@@ -33,7 +33,13 @@ const files = walk(dist).sort();
 const problems = [];
 const titles = new Map();
 const descriptions = new Map();
-let origin = '';
+// The site's origin, read from the home page's canonical link.
+const homeFile = join(dist, 'index.html');
+const origin = existsSync(homeFile) ? (readFileSync(homeFile, 'utf8').match(/<link[^>]+rel="canonical"[^>]*href="([^"]+)"/i)?.[1] ?? '') : '';
+if (!origin) problems.push('/: could not read the site origin from the home page canonical');
+const siteOrigin = origin ? new URL(origin).origin : '';
+// The 404 page has no URL of its own: it must have no canonical link and no og:url.
+const NO_URL_PAGE = '/404';
 
 for (const file of files) {
 	const path = urlPath(file);
@@ -57,38 +63,43 @@ for (const file of files) {
 	if (description.length > DESC_MAX) bad(`description is ${description.length} characters, over ${DESC_MAX}`);
 	if (description) descriptions.set(description, [...(descriptions.get(description) ?? []), path]);
 
-	// One absolute https canonical on the site's origin. The 404 page has no real URL of its own.
+	// One absolute https canonical on the site's origin, matching the page. The 404 page has none.
 	const canon = find(head, 'link', 'rel', 'canonical');
-	if (canon.length !== 1) bad(`${canon.length} canonical links, expected 1`);
+	const noUrl = path === NO_URL_PAGE;
+	if (noUrl) {
+		if (canon.length) bad('the 404 page should have no canonical link');
+		if (find(head, 'meta', 'property', 'og:url').length) bad('the 404 page should have no og:url');
+	} else if (canon.length !== 1) bad(`${canon.length} canonical links, expected 1`);
 	const canonical = canon[0]?.href ?? '';
 	let canonicalUrl;
-	try {
-		canonicalUrl = new URL(canonical);
-	} catch {
-		bad(`canonical is not an absolute URL: "${canonical}"`);
+	if (!noUrl) {
+		try {
+			canonicalUrl = new URL(canonical);
+		} catch {
+			bad(`canonical is not an absolute URL: "${canonical}"`);
+		}
 	}
 	if (canonicalUrl) {
-		origin ||= canonicalUrl.origin;
 		if (canonicalUrl.protocol !== 'https:') bad(`canonical is not https: ${canonical}`);
-		if (canonicalUrl.origin !== origin) bad(`canonical origin ${canonicalUrl.origin} differs from ${origin}`);
+		if (canonicalUrl.origin !== siteOrigin) bad(`canonical origin ${canonicalUrl.origin} differs from ${siteOrigin}`);
 		if (canonicalUrl.search || canonicalUrl.hash) bad(`canonical has a query or fragment: ${canonical}`);
-		if (path !== '/404' && canonicalUrl.pathname !== path) bad(`canonical path ${canonicalUrl.pathname} does not match this page`);
+		if (canonicalUrl.pathname !== path) bad(`canonical path ${canonicalUrl.pathname} does not match this page`);
 	}
 
 	// Open Graph.
 	const og = (name) => find(head, 'meta', 'property', `og:${name}`);
-	for (const name of ['type', 'title', 'description', 'url', 'image', 'site_name', 'locale']) {
+	for (const name of ['type', 'title', 'description', ...(noUrl ? [] : ['url']), 'image', 'site_name', 'locale']) {
 		const tags = og(name);
 		if (tags.length !== 1 || !tags[0].content) bad(`og:${name} should appear once with a value (found ${tags.length})`);
 	}
 	if (og('title')[0] && decode(og('title')[0].content) !== title) bad('og:title differs from <title>');
 	if (og('description')[0] && decode(og('description')[0].content).trim() !== description) bad('og:description differs from the meta description');
-	if (og('url')[0] && og('url')[0].content !== canonical) bad(`og:url ${og('url')[0].content} differs from the canonical`);
+	if (!noUrl && og('url')[0] && og('url')[0].content !== canonical) bad(`og:url ${og('url')[0].content} differs from the canonical`);
 	const ogImage = og('image')[0]?.content;
 	if (ogImage) {
 		try {
 			const u = new URL(ogImage);
-			if (u.origin !== origin) bad(`og:image is not on ${origin}: ${ogImage}`);
+			if (u.origin !== siteOrigin) bad(`og:image is not on ${siteOrigin}: ${ogImage}`);
 			const local = join(dist, decodeURIComponent(u.pathname));
 			if (!existsSync(local) || !statSync(local).isFile()) bad(`og:image file is missing from the build: ${u.pathname}`);
 		} catch {
