@@ -7,7 +7,6 @@ import showroomWall from '../assets/images/showroom/curated/showroom-wall-wide.j
 import showroomBags from '../assets/images/showroom/curated/showroom-wall-bags.jpg';
 import { site } from '../config/site';
 import MapLink from '../components/MapLink.astro';
-import BannerCarousel from '../components/BannerCarousel.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const contact = `${base}/contact`;
 const provinces = ['Cavite', 'Laguna', 'Batangas', 'Rizal', 'Quezon'];
@@ -18,7 +17,7 @@ const steps = [
 	{ title: 'Contract and build', text: 'Once you are ready, we sign a contract and your scope of work, and we move on to building and installing.' },
 ];
 const audiences = [
-	{ key: 'start', cta: 'Compare startup packages', href: `${base}/packages`, title: 'Starting a laundry business', text: 'Turn your idea into a laundry negosyo. Start with one set from ₱240,000, then add more as you grow.' },
+	{ key: 'start', cta: 'Compare startup packages', href: `${base}/packages`, title: 'Starting a laundry business', text: 'Turn your idea into a laundry negosyo. Start with one set from ₱240,000. A 5-set package starts at ₱1,200,000.' },
 	{ key: 'upgrade', cta: 'Plan my upgrade', href: `${contact}?for=upgrade`, title: 'Upgrading your laundry', text: 'Replace or add machines, and improve how the rest of your laundry runs.', track: true },
 	{ key: 'hotel', cta: 'Size your hotel laundry', href: `${base}/packages#hotel-size-title`, title: 'Hotel or BnB laundry', text: 'Run your own laundry inside your hotel, BnB or inn. Enter your rooms to see how much of each package your laundry would use.' },
 ];
@@ -39,7 +38,7 @@ const audiences = [
 					One 18 kg washer and one 14 kg gas dryer, with basic installation included.
 				</p>
 				<p class="note">
-					Utility work, if your site needs it, adds from about ₱60,000. Your written quote confirms the final price.
+					Utility work, if your site needs it, adds from about ₱60,000.
 				</p>
 				<div class="actions">
 					<a class="btn" href={contact}>Get a quote</a>
@@ -55,26 +54,8 @@ const audiences = [
 					sizes="(min-width: 960px) 40vw, 90vw"
 					loading="eager"
 				/>
-				<figcaption><a href="#showroom">See it in person at our Alfonso, Cavite showroom</a></figcaption>
+				<figcaption><a href="#showroom">See it in person at our Alfonso, Cavite showroom<span aria-hidden="true"> &rarr;</span></a></figcaption>
 			</figure>
-		</div>
-	</section>
-
-	<section class="claim" aria-labelledby="claim-title">
-		<div class="container claim-grid">
-			<h2 id="claim-title">Buy Samsung laundry equipment in Calabarzon directly from us</h2>
-			<div>
-				<Image class="sam" src={samsung} alt="Samsung Professional Laundry" height={80} />
-				<p>
-					Buying direct means one team for your machines and your service. We stock genuine Samsung spare parts at our showroom, and you pay in full before delivery, with no reservation fee or down payment.
-				</p>
-				<p class="claim-spec">
-					Samsung professional machines are built for daily loads: main parts are tested to 30,000 cycles, with an inverter direct-drive motor and a stainless steel drum.
-				</p>
-				<ul class="provinces" aria-label="Provinces covered">
-					{provinces.map((p) => <li>{p}</li>)}
-				</ul>
-			</div>
 		</div>
 	</section>
 
@@ -95,47 +76,6 @@ const audiences = [
 					))
 				}
 			</ul>
-			<p class="five-sets">
-				Planning a bigger laundry? A 5-set package starts at ₱1,200,000.
-				<a href={`${base}/packages#sets`}>See the 5-set package<span aria-hidden="true"> &rarr;</span></a>
-			</p>
-			<div class="existing">
-				<h3>Already our customer?</h3>
-				<div>
-					<p>
-						Warranty claims, repairs and service go through us. Your sets come with a 2-year warranty and free preventive maintenance, under Samsung’s standard terms.
-					</p>
-					<a class="go" href={`${contact}?for=service`} data-track="quote">
-						Request service
-						<span aria-hidden="true"> &rarr;</span>
-					</a>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<BannerCarousel />
-
-	<section class="how" id="how" aria-labelledby="how-title">
-		<div class="container how-grid">
-			<div class="how-head">
-				<h2 id="how-title">How it works</h2>
-				<p>Design, construction, installation, maintenance, point-of-sale systems and business consultation, all from one team.</p>
-				<a class="go" href={`${base}/services`}>
-					See all services
-					<span aria-hidden="true"> &rarr;</span>
-				</a>
-			</div>
-			<ol class="how-list">
-				{
-					steps.map((st) => (
-						<li>
-							<h3>{st.title}</h3>
-							<p>{st.text}</p>
-						</li>
-					))
-				}
-			</ol>
 		</div>
 	</section>
 
@@ -176,6 +116,47 @@ const audiences = [
 					<figcaption>Washers and dryers at our showroom in Alfonso, Cavite.</figcaption>
 				</figure>
 			</div>
+		</div>
+	</section>
+
+	<section class="claim" aria-labelledby="claim-title">
+		<div class="container claim-grid">
+			<h2 id="claim-title">Buy Samsung laundry equipment in Calabarzon directly from us</h2>
+			<div>
+				<Image class="sam" src={samsung} alt="Samsung Professional Laundry" height={80} />
+				<p>
+					Buying direct means one team for your machines and your service. We stock genuine Samsung spare parts at our showroom, and you pay in full before delivery, with no reservation fee or down payment.
+				</p>
+				<p class="claim-spec">
+					Samsung professional machines are built for daily commercial loads, and the same team that sells them services them.
+				</p>
+				<ul class="provinces" aria-label="Provinces covered">
+					{provinces.map((p) => <li>{p}</li>)}
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="how" id="how" aria-labelledby="how-title">
+		<div class="container how-grid">
+			<div class="how-head">
+				<h2 id="how-title">How it works</h2>
+				<p>Design, construction, installation, maintenance, point-of-sale systems and business consultation, all from one team.</p>
+				<a class="go" href={`${base}/services`}>
+					See all services
+					<span aria-hidden="true"> &rarr;</span>
+				</a>
+			</div>
+			<ol class="how-list">
+				{
+					steps.map((st) => (
+						<li>
+							<h3>{st.title}</h3>
+							<p>{st.text}</p>
+						</li>
+					))
+				}
+			</ol>
 		</div>
 	</section>
 
@@ -349,6 +330,9 @@ const audiences = [
 		}
 	}
 	/* Claim */
+	.claim {
+		border-top: 1px solid var(--border);
+	}
 	.claim h2 {
 		font-size: var(--fs-headline-lg);
 		line-height: 1.04;
@@ -488,14 +472,12 @@ const audiences = [
 		border-bottom: 1px solid var(--border);
 	}
 	.aud-list h3,
-	.existing h3,
 	.showroom h3 {
 		font-size: var(--fs-title);
 		font-weight: 700;
 		margin-bottom: 0.6rem;
 	}
 	.aud-list p,
-	.existing p,
 	.showroom p {
 		margin: 0 0 0.75rem;
 		color: var(--muted);
@@ -514,25 +496,6 @@ const audiences = [
 	.go span {
 		margin-left: 0.35em;
 	}
-	.five-sets {
-		margin: 0;
-		padding-top: 1.25rem;
-		color: var(--muted);
-	}
-	.five-sets a {
-		display: inline-flex;
-		align-items: center;
-		min-height: 2.75rem;
-		font-weight: 600;
-		color: var(--accent-strong);
-		text-underline-offset: 0.3em;
-	}
-	/* The carousel carries this offer from 760px up; phones get the line above. */
-	@media (min-width: 760px) {
-		.five-sets {
-			display: none;
-		}
-	}
 	.reassure {
 		margin: 0.75rem 0 0;
 		font-size: var(--fs-label);
@@ -542,24 +505,9 @@ const audiences = [
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
-		color: var(--muted);
-		text-underline-offset: 0.25em;
-	}
-	.machines figcaption a:hover {
+		font-weight: 600;
 		color: var(--accent-strong);
-	}
-	.existing {
-		display: grid;
-		gap: 0.25rem 2rem;
-		padding-top: 1.75rem;
-	}
-	.existing p {
-		max-width: 38rem;
-		font-size: var(--fs-label);
-	}
-	.existing h3 {
-		font-size: var(--fs-title-sm);
-		color: var(--muted);
+		text-underline-offset: 0.25em;
 	}
 	@media (min-width: 860px) {
 		.aud-list {
@@ -572,12 +520,6 @@ const audiences = [
 		.aud-list li + li {
 			padding-left: 2rem;
 			border-left: 1px solid var(--border);
-		}
-		.existing {
-			grid-template-columns: 1fr 2fr;
-			border-top: 1px solid var(--border);
-			margin-top: 0.5rem;
-			padding-top: 1.75rem;
 		}
 	}
 	.showroom {
