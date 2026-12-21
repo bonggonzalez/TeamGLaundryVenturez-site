@@ -34,15 +34,18 @@ const audiences = [
 			<div class="hero-copy">
 				<h1 id="hero-title">One team to plan, build and service your Samsung laundry in Calabarzon.</h1>
 				<p class="lede">
-					We are an authorized Samsung dealer: one team for your layout, build, machines and service, from your first plan to your opening day. Your site visit and layout assessment are free, with no obligation.
+					We are an authorized Samsung dealer. One team handles your layout, build, machines and service, from first plan to opening day.
 				</p>
 				<p class="price">
-					Our packages start at ₱240,000 per set of one 18 kg washer and one 14 kg gas dryer, with basic installation included. If your site needs utility work, add from about ₱200,000. Your written quote confirms the final price.
+					<strong>From ₱240,000 per set</strong>
+					One 18 kg washer and one 14 kg gas dryer, with basic installation included. The site visit and layout assessment are free, with no obligation.
+				</p>
+				<p class="note">
+					If your site needs electrical, plumbing or ducting work, add from about ₱200,000. Your written quote confirms the final price.
 				</p>
 				<div class="actions">
 					<a class="btn" href={contact}>Get a quote</a>
 					<a class="link" href={`${base}/packages`}>Compare packages</a>
-					<a class="link" href="#paths">Find your path</a>
 				</div>
 			</div>
 			<figure class="machines">
@@ -276,11 +279,25 @@ const audiences = [
 		margin: 0 0 1rem;
 	}
 	.price {
-		font-weight: 600;
 		max-width: 34rem;
-		margin: 0 0 1.5rem;
+		margin: 0 0 0.75rem;
 		padding-top: 1rem;
 		border-top: 1px solid var(--border);
+	}
+	.price strong {
+		display: block;
+		font-family: var(--display);
+		font-size: var(--fs-title-lg);
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		line-height: 1.2;
+		margin-bottom: 0.25rem;
+	}
+	.note {
+		max-width: 34rem;
+		margin: 0 0 1.75rem;
+		font-size: var(--fs-label);
+		color: var(--muted);
 	}
 	@media (max-width: 959px) {
 		.hero-grid {
