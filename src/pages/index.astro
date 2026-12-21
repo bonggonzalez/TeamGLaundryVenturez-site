@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
 import showroomHero from '../assets/images/showroom/curated/showroom-hero.jpg';
-import samsung from '../assets/images/samsung-logo.png';
 import showroomWall from '../assets/images/showroom/curated/showroom-wall-wide.jpg';
 import showroomBags from '../assets/images/showroom/curated/showroom-wall-bags.jpg';
 import { site } from '../config/site';
@@ -14,12 +13,12 @@ const steps = [
 	{ title: 'Tell us your plan', text: 'Send the form, or call, text or message us. Share your space, your plan and your target opening date.' },
 	{ title: 'Free site visit', text: 'We visit your site, assess your layout and check whether you need utility work. There is no obligation.' },
 	{ title: 'Written quote', text: 'After the visit you receive a written quote with the final figures.' },
-	{ title: 'Contract and build', text: 'Once you are ready, we sign a contract and your scope of work, and we move on to building and installing.' },
+	{ title: 'Contract and build', text: 'Once you are ready, we sign a contract and your scope of work. You pay in full before delivery, with no reservation fee or down payment. Then we build and install.' },
 ];
 const audiences = [
-	{ key: 'start', cta: 'Compare startup packages', href: `${base}/packages`, title: 'Starting a laundry business', text: 'Turn your idea into a laundry negosyo. Start with one set from ₱240,000. A 5-set package starts at ₱1,200,000.' },
-	{ key: 'upgrade', cta: 'Plan my upgrade', href: `${contact}?for=upgrade`, title: 'Upgrading your laundry', text: 'Replace or add machines, and improve how the rest of your laundry runs.', track: true },
-	{ key: 'hotel', cta: 'Size your hotel laundry', href: `${base}/packages#hotel-size-title`, title: 'Hotel or BnB laundry', text: 'Run your own laundry inside your hotel, BnB or inn. Enter your rooms to see how much of each package your laundry would use.' },
+	{ key: 'start', cta: 'Compare startup packages', href: `${base}/packages`, title: 'Starting a laundry business', text: 'Turn your idea into a laundry negosyo. Start with one set, a washer and a dryer, from ₱240,000. A 5-set package starts at ₱1,200,000.' },
+	{ key: 'upgrade', cta: 'Plan my upgrade', href: `${contact}?for=upgrade`, title: 'Upgrading your laundry', text: 'Replace or add machines. We begin with a layout review of how your laundry runs today.', track: true },
+	{ key: 'hotel', cta: 'Size your hotel laundry', href: `${base}/packages#hotel-size-title`, title: 'Hotel or BnB laundry', text: 'Enter your room count to see how much of each package your hotel laundry would use. We also advise on running laundry in-house.' },
 ];
 ---
 <Layout
@@ -41,10 +40,10 @@ const audiences = [
 					Utility work, if your site needs it, adds from about ₱60,000.
 				</p>
 				<div class="actions">
-					<a class="btn" href={contact}>Get a quote</a>
+					<a class="btn" href={contact}>Book a free site visit</a>
 					<a class="link" href={`${base}/packages`}>Compare packages</a>
 				</div>
-				<p class="reassure">Free site visit, no obligation.</p>
+				<p class="reassure">No obligation. Prefer a price first? <a href={contact}>Get a quote</a></p>
 			</div>
 			<figure class="machines">
 				<Image
@@ -59,34 +58,17 @@ const audiences = [
 		</div>
 	</section>
 
-	<section class="audiences" id="paths" aria-labelledby="aud-title">
-		<div class="container">
-			<h2 id="aud-title">Which of these describes you?</h2>
-			<ul class="aud-list">
-				{
-					audiences.map((a) => (
-						<li>
-							<h3>{a.title}</h3>
-							<p>{a.text}</p>
-							<a class="go" href={a.href} data-track={a.track ? 'quote' : undefined}>
-								{a.cta}
-								<span aria-hidden="true"> &rarr;</span>
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</div>
-	</section>
-
 	<section class="showroom" id="showroom" aria-labelledby="show-title">
 		<div class="container">
 			<div class="visit-grid">
 				<h2 id="show-title">Visit our Samsung showroom in Alfonso, Cavite</h2>
 				<div>
 					<p>
-						See the machines in person and talk to us about your plan. {site.showroomName}, {site.addressDisplay}. Showroom hours are {site.showroomHours}. Message us first so someone is ready to meet you.
+						See the machines in person and talk to us about your plan. {site.showroomName}, {site.addressDisplay}. Showroom hours are {site.showroomHours}. Message us first so someone is ready to meet you. We stock genuine Samsung spare parts here, and we serve:
 					</p>
+					<ul class="provinces" aria-label="Provinces we serve">
+						{provinces.map((p) => <li>{p}</li>)}
+					</ul>
 					<p class="map"><MapLink /></p>
 					<a class="go" href={`${contact}?for=showroom`} data-track="quote">
 						Request a showroom demo
@@ -119,21 +101,23 @@ const audiences = [
 		</div>
 	</section>
 
-	<section class="claim" aria-labelledby="claim-title">
-		<div class="container claim-grid">
-			<h2 id="claim-title">Buy Samsung laundry equipment in Calabarzon directly from us</h2>
-			<div>
-				<Image class="sam" src={samsung} alt="Samsung Professional Laundry" height={80} />
-				<p>
-					Buying direct means one team for your machines and your service. We stock genuine Samsung spare parts at our showroom, and you pay in full before delivery, with no reservation fee or down payment.
-				</p>
-				<p class="claim-spec">
-					Samsung professional machines are built for daily commercial loads, and the same team that sells them services them.
-				</p>
-				<ul class="provinces" aria-label="Provinces covered">
-					{provinces.map((p) => <li>{p}</li>)}
-				</ul>
-			</div>
+	<section class="audiences" id="paths" aria-labelledby="aud-title">
+		<div class="container">
+			<h2 id="aud-title">Which of these describes you?</h2>
+			<ul class="aud-list">
+				{
+					audiences.map((a) => (
+						<li>
+							<h3>{a.title}</h3>
+							<p>{a.text}</p>
+							<a class="go" href={a.href} data-track={a.track ? 'quote' : undefined}>
+								{a.cta}
+								<span aria-hidden="true"> &rarr;</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
 		</div>
 	</section>
 
@@ -329,25 +313,6 @@ const audiences = [
 			gap: 3rem;
 		}
 	}
-	/* Claim */
-	.claim {
-		border-top: 1px solid var(--border);
-	}
-	.claim h2 {
-		font-size: var(--fs-headline-lg);
-		line-height: 1.04;
-		font-weight: 800;
-	}
-	.claim-grid {
-		display: grid;
-		gap: 1.75rem;
-	}
-	.claim p {
-		font-size: var(--fs-lede);
-		max-width: 38rem;
-		margin: 0 0 1.5rem;
-		color: var(--muted);
-	}
 	.provinces {
 		display: flex;
 		flex-wrap: wrap;
@@ -367,15 +332,10 @@ const audiences = [
 			gap: 0.25rem clamp(0.75rem, 1.5vw, 1.5rem);
 			font-size: clamp(var(--fs-label), 1.75vw, var(--fs-title-sm));
 		}
-		.claim-grid {
-			grid-template-columns: 1.1fr 1fr;
-			gap: 4rem;
-			align-items: start;
-		}
 	}
 	/* How it works */
 	.how {
-		background: var(--tint);
+		border-top: 1px solid var(--border);
 	}
 	.how-grid {
 		display: grid;
@@ -496,6 +456,14 @@ const audiences = [
 	.go span {
 		margin-left: 0.35em;
 	}
+	.reassure a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-weight: 600;
+		color: var(--accent-strong);
+		text-underline-offset: 0.25em;
+	}
 	.reassure {
 		margin: 0.75rem 0 0;
 		font-size: var(--fs-label);
@@ -548,6 +516,9 @@ const audiences = [
 		object-fit: cover;
 		border-radius: 0.9rem;
 	}
+	.shots figure:first-child img {
+		object-position: center 30%;
+	}
 	.shots img.top {
 		object-position: left top;
 	}
@@ -561,8 +532,12 @@ const audiences = [
 	}
 	@media (min-width: 760px) {
 		.shots {
-			grid-template-columns: repeat(2, 1fr);
+			grid-template-columns: 2fr 1fr;
 			gap: 2rem;
+		}
+		.shots img {
+			aspect-ratio: auto;
+			height: clamp(18rem, 32vw, 26rem);
 		}
 	}
 	@media (min-width: 960px) {
@@ -620,12 +595,5 @@ const audiences = [
 		outline: 2px solid var(--on-accent);
 		outline-offset: 3px;
 		border-radius: 0.5rem;
-	}
-	.claim :global(.sam) {
-		display: block;
-		height: 2.75rem;
-		width: auto;
-		margin-bottom: 1.25rem;
-		mix-blend-mode: multiply;
 	}
 </style>
