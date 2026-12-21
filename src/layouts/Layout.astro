@@ -111,8 +111,9 @@ const webSiteSchema = {
 		{pixelId && <script is:inline define:vars={{ pixelId }}>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', pixelId);fbq('track', 'PageView');</script>}
 	</head>
 	<body class:list={{ 'no-bar': hideContactBar }}>
+		<a class="skip-link" href="#main">Skip to content</a>
 		<Header />
-		<main class="container">
+		<main id="main" class="container" tabindex="-1">
 			<slot />
 		</main>
 		<slot name="after" />
@@ -216,6 +217,26 @@ const webSiteSchema = {
 		max-width: 100%;
 		height: auto;
 	}
+	.skip-link {
+		position: absolute;
+		inset-block-start: 0.5rem;
+		inset-inline-start: 0.75rem;
+		z-index: 100;
+		padding: 0.75rem 1.1rem;
+		background: var(--accent);
+		color: #fff;
+		font-weight: 600;
+		text-decoration: none;
+		border-radius: 0.5rem;
+		transform: translateY(-200%);
+	}
+	.skip-link:focus-visible {
+		transform: none;
+		outline-color: var(--text);
+	}
+	main:focus {
+		outline: none;
+	}
 	/* Shared inner-page structure */
 	.page-head {
 		padding-block: clamp(2rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 3rem);
@@ -278,7 +299,7 @@ const webSiteSchema = {
 		box-shadow: 0 24px 48px -24px rgba(11, 18, 32, 0.35);
 	}
 	.photo figcaption {
-		font-size: 0.85rem;
+		font-size: 0.95rem;
 		color: var(--muted);
 		margin-top: 0.6rem;
 	}

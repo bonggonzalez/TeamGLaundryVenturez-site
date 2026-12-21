@@ -249,9 +249,13 @@ const audiences = [
 	.hero {
 		background: linear-gradient(#ffffff, var(--tint));
 		padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3rem, 8vw, 6rem);
-		min-height: calc(100svh - 4.5rem);
 		display: grid;
 		align-items: center;
+	}
+	@media (min-width: 960px) {
+		.hero {
+			min-height: calc(100svh - 4.5rem);
+		}
 	}
 	.hero-grid {
 		display: grid;
@@ -260,13 +264,13 @@ const audiences = [
 	}
 	h1 {
 		font-weight: 800;
-		font-size: clamp(2.5rem, 6.5vw, 4.25rem);
+		font-size: clamp(2.25rem, 6.5vw, 4.25rem);
 		line-height: 1;
 		letter-spacing: -0.04em;
-		margin-bottom: 1.5rem;
+		margin-bottom: 1.25rem;
 	}
 	.lede {
-		font-size: clamp(1.1rem, 2vw, 1.35rem);
+		font-size: clamp(1.0625rem, 2vw, 1.35rem);
 		color: var(--muted);
 		max-width: 34rem;
 		margin: 0 0 1rem;
@@ -274,7 +278,17 @@ const audiences = [
 	.price {
 		font-weight: 600;
 		max-width: 34rem;
-		margin: 0 0 1.75rem;
+		margin: 0 0 1.5rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--border);
+	}
+	@media (max-width: 959px) {
+		.hero-grid {
+			gap: 2rem;
+		}
+		.hero {
+			padding-block: 1.5rem 3rem;
+		}
 	}
 	.actions {
 		display: flex;
