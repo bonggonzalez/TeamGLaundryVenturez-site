@@ -11,13 +11,10 @@ const contact = `${base}/contact`;
 // Costs a buyer has to plan for that we have not priced. The visitor enters their own estimate;
 // we never put a number on these, because none has been confirmed.
 const ownItems = [
-	{ id: 'civil', label: 'Civil works and build-out', hint: 'Masonry, concrete, structural changes, fit-out' },
-	{ id: 'permits', label: 'Permits and government fees', hint: '' },
+	{ id: 'civil', label: 'Civil works, build-out and permits', hint: 'Masonry, fit-out, government fees' },
 	{ id: 'lpg', label: 'LPG tank, supply and regulator', hint: 'You arrange these with an LPG provider' },
-	{ id: 'pay', label: 'Payment system and coin exchanger', hint: 'Sold separately' },
-	{ id: 'pos', label: 'Point-of-sale system', hint: '' },
-	{ id: 'space', label: 'Rent deposit and other setup costs', hint: '' },
-	{ id: 'cap', label: 'Working capital for your first months', hint: 'Staff, detergent, LPG refills, water and electricity' },
+	{ id: 'pay', label: 'Payment system, coin exchanger and POS', hint: '' },
+	{ id: 'cap', label: 'Rent deposit and working capital for your first months', hint: 'Staff, detergent, LPG refills, water, electricity' },
 ];
 const included = [
 	'The Samsung washer and dryer for every set',
@@ -32,7 +29,6 @@ const groups = [
 		title: 'Ask us at your free site visit',
 		note: 'Not in the package price. The visit shows what your site needs.',
 		items: [
-			`Optional utility work: from about ${peso(utility)}`,
 			'Major electrical upgrades',
 			'Civil works and structural changes. We plan the build-out together with your equipment.',
 			'Point-of-sale system. We set it up for you.',
@@ -44,11 +40,6 @@ const groups = [
 		note: 'Not in our price.',
 		items: ['Building permits and government fees', 'LPG tank, supply and regulator, from an LPG provider'],
 	},
-	{
-		title: 'These come out of your sales',
-		note: 'Running costs, once you are open.',
-		items: ['Rent', 'Staff', 'Detergent', 'LPG refills', 'Water and electricity'],
-	},
 ];
 ---
 
@@ -59,7 +50,10 @@ const groups = [
 	<header class="page-head">
 		<h1>What it costs to open a laundry with us</h1>
 		<p>
-			Our price for the machines and installation is on this page. So is the list of costs that are not in our price, so you can plan your whole budget before you talk to anyone.
+			Our price for the machines and installation, and the costs that are not in it, so you can plan your whole budget before you talk to anyone.
+		</p>
+		<p class="toollink">
+			<a data-ga-event="select_content" data-ga-label="cta/budget_tool" data-ga-location="costs_top" href="#budget">Jump to the tool: plan your total to open</a>
 		</p>
 		<ShareBar location="costs" title="What it costs to open a laundry with TeamG Venturez" />
 	</header>
@@ -106,7 +100,7 @@ const groups = [
 
 	<section class="band" aria-labelledby="sep-title">
 		<h2 id="sep-title">What to budget for that is not in our price</h2>
-		<p>Most first-time owners only count the machines. These are the other costs to plan for.</p>
+		<p>Most first-time owners only count the machines. Once you are open, rent, staff, detergent, LPG refills, water and electricity also come out of your sales.</p>
 		<div class="groups">
 			{
 				groups.map((g) => (
@@ -125,7 +119,7 @@ const groups = [
 	<section class="band tool" id="budget" aria-labelledby="budget-title">
 		<h2 id="budget-title">Plan your total to open</h2>
 		<p>
-			Pick your package, then add your own estimate for each cost we do not price. Leave blank what you do not know yet. The total updates as you type.
+			Pick your package and add your own estimate for each cost we do not price. Leave blank what you do not know yet.
 		</p>
 		<noscript>
 			<p class="note">
@@ -189,7 +183,7 @@ const groups = [
 				<p class="note" id="o-note"></p>
 			</div>
 			<p class="note">
-				This is a planning figure, not a quote. We have not priced the costs you estimate, and we do not include rent, staff or other running costs in it. Your written quotation, prepared after the free site visit, confirms our part.
+				This is a planning figure, not a quote. Your written quotation, prepared after the free site visit, confirms our part.
 			</p>
 			<p class="more">
 				<a
@@ -211,12 +205,10 @@ const groups = [
 		<TrustStrip />
 		<ul class="plain">
 			<li>You pay in full before delivery. There is no reservation fee and no down payment.</li>
-			<li>Your written quotation shows the exact amount.</li>
 			<li>Bank financing is available through our partner banks (CHIB, AUB, BDO and BPI), subject to bank approval. Terms are set by the banks and may change.</li>
 		</ul>
 		<p class="more">
 			<a data-ga-event="quote_cta_click" data-ga-label="financing" data-ga-location="costs" href={`${contact}?for=start`}>Ask us about financing</a>
-			<a href={`${base}/faq#cost`}>Read the cost and payment FAQ</a>
 		</p>
 	</section>
 
@@ -280,6 +272,17 @@ const groups = [
 		font-size: var(--fs-label);
 		max-width: 65ch;
 	}
+	.toollink {
+		margin: 0;
+	}
+	.toollink a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-weight: 600;
+		color: var(--accent);
+		text-underline-offset: 0.3em;
+	}
 	.sub {
 		font-family: var(--display);
 		font-weight: 700;
@@ -309,7 +312,7 @@ const groups = [
 	}
 	@media (min-width: 900px) {
 		.groups {
-			grid-template-columns: repeat(3, 1fr);
+			grid-template-columns: repeat(2, 1fr);
 			gap: 2.5rem;
 		}
 	}
@@ -398,6 +401,12 @@ const groups = [
 		font-size: var(--fs-title-lg);
 		color: var(--accent-strong);
 	}
+	/* Before anything is entered the total says so, instead of a low "At least" figure in large type. */
+	.lines .total dd.pending {
+		font-size: var(--fs-title-sm);
+		font-weight: 600;
+		color: var(--muted);
+	}
 </style>
 
 <script>
@@ -431,11 +440,15 @@ const groups = [
 			oEquip.textContent = peso(equip);
 			oUtil.textContent = util.checked ? `about ${peso(utilAmt)}` : 'Not counted';
 			oOwn.textContent = mine > 0 ? peso(mine) : 'Not entered yet';
-			oTotal.textContent = `${blank > 0 ? 'At least ' : 'About '}${peso(equip + utilAmt + mine)}`;
-			oNote.textContent =
-				blank === 0
-					? 'You entered every item. Your site visit will tell us what is missing.'
-					: `${blank} of ${own.length} items are blank, so this is the least you would need. Message us the ones you are unsure about and we will help you size them.`;
+			// Until the visitor enters something, a low "At least" figure in large type reads as the cost to open.
+			const empty = mine === 0 && !util.checked;
+			oTotal.classList.toggle('pending', empty);
+			oTotal.textContent = empty ? 'Add your estimates' : `${blank > 0 ? 'At least ' : 'About '}${peso(equip + utilAmt + mine)}`;
+			oNote.textContent = empty
+				? `Our price for this package is ${peso(equip)}. Add your own estimates above, or tick utility work, to see a planning total.`
+				: blank === 0
+					? 'You entered every item. Your site visit will show what is missing.'
+					: `${blank} of ${own.length} items are blank, so this is the least you would need. Message us the ones you are unsure about.`;
 			cta.href = `${cta.dataset.base}${n}`;
 			if (!tracked && (mine > 0 || util.checked)) {
 				tracked = true;

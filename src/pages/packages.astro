@@ -23,6 +23,10 @@ const scenarios = [
 		<p>
 			Start with one set and add more as your business grows. The site visit and layout check are free, with no obligation.
 		</p>
+		<p class="toollink">
+			<a data-ga-event="select_content" data-ga-label="cta/sales_tool" data-ga-location="packages_top" href="#sales">Try the sales calculator</a>
+			<a data-ga-event="select_content" data-ga-label="cta/costs_budget" data-ga-location="packages_top" href={`${base}/costs#budget`}>Plan your total cost</a>
+		</p>
 	</header>
 
 	<section class="band" aria-labelledby="sets">
@@ -104,11 +108,17 @@ const scenarios = [
 				</div>
 				<div class="field">
 					<label for="c-price">Your price per load (₱)</label>
-					<input id="c-price" type="number" inputmode="decimal" min="0" step="any" placeholder="Your price per load" />
+					<input id="c-price" type="number" inputmode="decimal" min="0" step="any" placeholder="Your price per load" aria-describedby="c-price-help" />
+					<p class="help" id="c-price-help">Charge by the kilo? Multiply your price per kilo by the kilos in a typical load.</p>
 				</div>
 				<div class="field">
 					<label for="c-days">Days open per month</label>
 					<input id="c-days" type="number" inputmode="numeric" min="1" max="31" step="1" value="30" />
+				</div>
+				<div class="field">
+					<label for="c-own">Your own loads a day <span class="hint">(optional)</span></label>
+					<input id="c-own" type="number" inputmode="numeric" min="1" step="1" placeholder="Loads you expect" aria-describedby="c-own-help" />
+					<p class="help" id="c-own-help">Already run a shop? Use your real busy-day count.</p>
 				</div>
 			</form>
 			<div aria-live="polite">
@@ -141,12 +151,31 @@ const scenarios = [
 								</li>
 							))
 						}
+					<li data-own hidden>
+						<p class="scen-name">
+							Your own number <span id="own-note"></span>
+						</p>
+						<dl class="scen-nums">
+							<div>
+								<dt>Finished loads a day</dt>
+								<dd data-out="loads" />
+							</div>
+							<div>
+								<dt>Sales a day</dt>
+								<dd data-out="day" />
+							</div>
+							<div>
+								<dt>Sales a month</dt>
+								<dd data-out="month" />
+							</div>
+						</dl>
+					</li>
 					</ul>
-				</div>
-			</div>
-			<p class="note">
-				How we work this out: one finished load counts as one dry cycle, because the dryer is the slower step. We show a quarter, half and three quarters of a package's daily dry cycles. These are sales, not profit: LPG, water, electricity, rent, staff, detergent and permits come out of them, and your real results depend on your customers and site.
-			</p>
+					</div>
+					</div>
+					<p class="note">
+					How we work this out: one finished load counts as one dry cycle, because the dryer is the slower step. We show a quarter, half and three quarters of a package's daily dry cycles, or your own loads a day if you enter them. These are sales, not profit: LPG, water, electricity, rent, staff, detergent and permits come out of them, and your real results depend on your customers and site.
+					</p>
 			<p class="more">
 				<a id="calc-cta" data-ga-event="calculator_cta_click" data-ga-label="sales" data-ga-location="calculator_result" data-base={`${contact}?for=start&package=`} href={`${contact}?for=start`}>
 					Message us and we will walk you through your numbers
@@ -311,8 +340,38 @@ const scenarios = [
 	}
 	@media (min-width: 700px) {
 		.calc-form {
-			grid-template-columns: 1fr 1.4fr 1fr;
+			grid-template-columns: 1fr 1fr;
 		}
+	}
+	@media (min-width: 960px) {
+		.calc-form {
+			grid-template-columns: 1fr 1.4fr 1fr 1fr;
+			max-width: 64rem;
+		}
+	}
+	.help {
+		margin: 0;
+		font-size: 0.9rem;
+		color: var(--muted);
+		max-width: 28ch;
+	}
+	.hint {
+		font-weight: 400;
+		color: var(--muted);
+	}
+	.toollink {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1.75rem;
+		margin: 0;
+	}
+	.toollink a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-weight: 600;
+		color: var(--accent);
+		text-underline-offset: 0.3em;
 	}
 	.field {
 		display: grid;
@@ -424,6 +483,8 @@ const scenarios = [
 		const sets = document.getElementById('c-sets') as HTMLSelectElement;
 		const price = document.getElementById('c-price') as HTMLInputElement;
 		const days = document.getElementById('c-days') as HTMLInputElement;
+		const own = document.getElementById('c-own') as HTMLInputElement;
+		const ownNote = document.getElementById('own-note') as HTMLElement;
 		const hint = document.getElementById('calc-hint') as HTMLElement;
 		const out = document.getElementById('calc-out') as HTMLElement;
 		const pkg = document.getElementById('calc-pkg') as HTMLElement;
@@ -454,12 +515,22 @@ const scenarios = [
 			out.hidden = false;
 			pkg.textContent = `${sets.value} ${sets.value === '1' ? 'set' : 'sets'}:`;
 			pkgPrice.textContent = `Package from ${peso(Number(opt.dataset.price))}, with basic installation`;
-			out.querySelectorAll<HTMLElement>('li[data-share]').forEach((li) => {
-				const loads = Math.round(dry * Number(li.dataset.share));
+			const fill = (li: Element, loads: number) => {
 				li.querySelector('[data-out="loads"]')!.textContent = String(loads);
 				li.querySelector('[data-out="day"]')!.textContent = peso(loads * p);
 				li.querySelector('[data-out="month"]')!.textContent = peso(loads * p * d);
-			});
+			};
+			out.querySelectorAll<HTMLElement>('li[data-share]').forEach((li) => fill(li, Math.round(dry * Number(li.dataset.share))));
+			// Optional: the visitor's own loads a day, for shops that already know their volume.
+			const mine = Math.round(parseFloat(own.value));
+			const ownRow = out.querySelector<HTMLElement>('li[data-own]')!;
+			if (mine >= 1) {
+				ownRow.hidden = false;
+				fill(ownRow, mine);
+				ownNote.textContent = mine > dry ? `above this package's ${dry} dry cycles a day, so you would need a bigger package` : `out of this package's ${dry} dry cycles a day`;
+			} else {
+				ownRow.hidden = true;
+			}
 			if (!tracked) {
 				tracked = true;
 				(window as any).tgTrack?.('calculator_use', { tool: 'sales', sets: sets.value, location: 'calculator' });
@@ -468,7 +539,7 @@ const scenarios = [
 
 		tool.hidden = false;
 		tool.querySelector('form')!.addEventListener('submit', (e) => e.preventDefault());
-		[sets, price, days].forEach((el) => el.addEventListener('input', update));
+		[sets, price, days, own].forEach((el) => el.addEventListener('input', update));
 		update();
 	}
 </script>

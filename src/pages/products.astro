@@ -8,36 +8,21 @@ import stackRow from '../assets/images/stack-row.jpg';
 import samsung from '../assets/images/samsung-logo.png';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const contact = `${base}/contact`;
-const why = [
-	{ title: 'Built for daily loads', text: 'Commercial laundries run machines all day. This equipment is made for that workload.' },
-	{ title: 'Tested to 30,000 cycles', text: 'Main parts are tested for 30,000 cycles. An inverter direct-drive motor drives the drum.' },
-	{ title: 'Know your daily capacity', text: 'An 18 kg washer runs a 36 minute cycle and a 14 kg dryer runs 45 minutes. That lets you estimate how many loads your shop can handle in a day.' },
-];
-// Five features that decide a purchase stay as headings; the rest sit behind "More features".
+// Three features that decide a purchase stay as headings; the rest sit behind "More features".
 const features = [
-	{ title: 'Save time, wash more', text: 'The 18 kg drum fits a king-size duvet in one load and washes it in 36 minutes*.' },
 	{ title: 'Dryer alerts that help prevent breakdowns', text: 'A lint filter alert reminds you to clear the filter. A vent sensor watches the air duct and tells you when it needs cleaning, so the dryer keeps performing.' },
 	{ title: 'No drive belt to wear out', text: 'The inverter direct-drive motor attaches straight to the drum, with no belt to wear out. VRT+ vibration control detects and reduces vibration across spin speeds and load sizes*.' },
-	{ title: 'Payment ready', text: 'Works with coin, card, RFID, QR code and credit card payment systems. Payment systems and coin exchangers are sold separately.' },
-	{ title: 'Works with your own detergent dosing and software', text: 'You can add a third-party auto-dosing detergent system. If you already use management software, Samsung provides product protocol information to help connect it.' },
+	{ title: 'Ready for payment systems and software', text: 'Works with coin, card, RFID and QR code payment, and a third-party auto-dosing detergent system. If you use management software, Samsung provides protocol information to help connect it. Payment systems and coin exchangers are sold separately.' },
 ];
 const moreFeatures = [
+		{ title: 'Big loads', text: 'The 18 kg drum fits a king-size duvet in one load and washes it in 36 minutes*.' },
 	{ title: 'Bubble Wash', text: 'Detergent turns into bubbles that soak quickly into fabric, and a strong water shot rinses away stains and residue.' },
 	{ title: 'Interior drum light', text: 'A built-in light lets customers see every item in the drum.' },
 	{ title: 'Keeps the washer clean', text: 'A detergent-free cleaning cycle soaks, pulses and spins to cut dirt and odor-causing bacteria, and a water jet clears the door frame. The machine tells you when it is due.' },
 	{ title: 'Dryer drum that lasts', text: 'The stainless steel, heat-resistant drum resists chipping, scratching, rust and discoloration, unlike coated or plastic drums.' },
 ];
-// Rows shown up front; every other row sits under "Full specifications".
-const keySpecs = [
-	'Capacity',
-	'Cycle time',
-	'Dimensions (W x H x D)',
-	'Weight',
-	'Power consumption',
-	'Spin speed',
-	'Heating',
-	'Installation dimensions',
-];
+// Rows shown up front (capacity and cycle time are in the highlights); every other row sits under "Full specifications".
+const keySpecs = ['Dimensions (W x H x D)', 'Weight', 'Power consumption', 'Spin speed', 'Heating'];
 const machines = [
 	{
 		img: washer,
@@ -119,7 +104,6 @@ const machines = [
 					<article>
 						<figure class="photo">
 							<Image src={m.img} alt={m.alt} widths={[420, 640, 900]} sizes="(min-width: 900px) 34rem, 92vw" />
-							<figcaption>Image shown for illustration.</figcaption>
 						</figure>
 						<h3>{m.title}</h3>
 						<p class="model">Model {m.model}</p>
@@ -140,7 +124,7 @@ const machines = [
 			}
 		</div>
 		<p class="note">
-			*Based on Samsung internal testing using a Normal cycle. Individual results may vary with actual load contents. Payment systems and coin exchangers are sold separately. Product images are for illustration. Message us to confirm the current models, availability and pricing. See the <a href={`${base}/faq`}>FAQ</a> for more answers.
+			*Based on Samsung internal testing using a Normal cycle. Results vary with load contents. Images are for illustration. Message us to confirm current models, availability and pricing.
 		</p>
 		<a class="btn" href={`${contact}?interest=equipment`} data-ga-event="quote_cta_click" data-ga-label="equipment" data-ga-location="models">Ask about models and availability</a>
 	</section>
@@ -148,7 +132,7 @@ const machines = [
 	<section class="band" aria-labelledby="lpg">
 		<h2 id="lpg">Our dryer runs on LPG, and we plan the setup with you</h2>
 		<p>
-			The 14 kg dryer is a gas dryer that runs on LPG. Our basic installation prepares the gas line and connection, the dryer vent pipe, and the water, drainage and electrical connections. You arrange the LPG tank, supply and regulator with an LPG provider. We confirm every requirement during the free site visit.
+			The 14 kg dryer runs on LPG. Our basic installation covers the gas line and connection and the dryer vent pipe. You arrange the LPG tank, supply and regulator with an LPG provider. We confirm every requirement at the free site visit.
 		</p>
 		<a class="btn" href={`${base}/services`}>See what installation covers</a>
 	</section>
@@ -171,20 +155,6 @@ const machines = [
 				{moreFeatures.map((f) => <li><strong>{f.title}.</strong> {f.text}</li>)}
 			</ul>
 		</details>
-	</section>
-
-	<section class="band" aria-labelledby="why">
-		<h2 id="why">Why we recommend Samsung professional equipment</h2>
-		<ul class="rows">
-			{
-				why.map((w) => (
-					<li>
-						<h3>{w.title}</h3>
-						<p>{w.text}</p>
-					</li>
-				))
-			}
-		</ul>
 	</section>
 
 	<section class="band split" aria-labelledby="fit">
@@ -261,11 +231,6 @@ const machines = [
 		background: var(--bg);
 		box-shadow: none;
 		border: 1px solid var(--border);
-	}
-	.machines .photo figcaption {
-		font-size: 0.95rem;
-		color: var(--muted);
-		margin-top: 0.5rem;
 	}
 	.machines h3 {
 		font-family: var(--display);

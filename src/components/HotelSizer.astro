@@ -1,8 +1,10 @@
 ---
 // Room-based sizing tool: rooms x busy-night occupancy x kg per room, compared with each package's dry cycles.
-// Moved here from the Packages page so Hotels can lead with it. Needs JavaScript; the noscript note links to contact.
+// Suggests the smallest package that stays at or under three quarters of its dry cycles, and optionally sets the
+// package price against what the visitor pays an outside laundry today (their own figure, never ours).
+// Needs JavaScript; the noscript note links to contact.
 import '../styles/tools.css';
-import { toolSizes, setsLabel } from '../config/pricing';
+import { perSet, toolSizes, setsLabel } from '../config/pricing';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
@@ -26,6 +28,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 				<label for="h-kg">Kg of laundry per occupied room per day</label>
 				<input id="h-kg" type="number" inputmode="decimal" min="0" step="any" placeholder="Your kg per room" />
 			</div>
+			<div class="field opt">
+				<label for="h-bill">What you pay an outside laundry now, per month (₱) <span class="hint">(optional)</span></label>
+				<input id="h-bill" type="number" inputmode="numeric" min="0" step="any" placeholder="Your monthly laundry bill" />
+			</div>
 		</form>
 		<details class="fine">
 			<summary>Not sure of your kg per room?</summary>
@@ -39,12 +45,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 				<p class="calc-pkg">
 					<strong id="hotel-sum"></strong>
 				</p>
+				<p class="rec" id="hotel-rec"></p>
 				<ul class="scen">
 					{
 						toolSizes.map((p) => (
-							<li data-dry={p.dry}>
+							<li data-dry={p.dry} data-sets={p.sets} data-price={p.sets * perSet}>
 								<p class="scen-name">
-									{setsLabel(p.sets)} <span>up to {p.kg} kg dry in a 12-hour day</span>
+									{setsLabel(p.sets)} <strong class="sug" hidden>Suggested</strong> <span>up to {p.kg} kg dry in a 12-hour day</span>
 								</p>
 								<dl class="scen-nums two">
 									<div>
@@ -60,10 +67,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 						))
 					}
 				</ul>
+				<p class="rec bill" id="hotel-bill" hidden></p>
 			</div>
 		</div>
 		<p class="note">
-			How we work this out: your daily laundry is rooms × busy-night occupancy × kg per room, and we count each dry load as a full 14 kg. Loads that are not full need more cycles, so real use will run higher than these shares. Your site visit confirms the number of sets, the layout and the utilities.
+			How we work this out: your daily laundry is rooms × busy-night occupancy × kg per room, and we count each dry load as a full 14 kg. Loads that are not full need more cycles, so real use will run higher than these shares. We suggest the smallest package that would use three quarters of its dry cycles or less. We spread your laundry over a 12-hour day, but laundry often piles up after checkout. If most of yours is done in a few hours, you may need more sets than this. Your site visit confirms the number of sets, the layout and the utilities.
 		</p>
 	</div>
 </div>
@@ -75,10 +83,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		const rooms = document.getElementById('h-rooms') as HTMLInputElement;
 		const occ = document.getElementById('h-occ') as HTMLInputElement;
 		const kgRoom = document.getElementById('h-kg') as HTMLInputElement;
+		const bill = document.getElementById('h-bill') as HTMLInputElement;
 		const hHint = document.getElementById('hotel-hint') as HTMLElement;
 		const hOut = document.getElementById('hotel-out') as HTMLElement;
 		const hSum = document.getElementById('hotel-sum') as HTMLElement;
+		const hRec = document.getElementById('hotel-rec') as HTMLElement;
+		const hBill = document.getElementById('hotel-bill') as HTMLElement;
 		const DRY_KG = 14;
+		// A package is "enough" while it would use at most this share of its dry cycles, leaving room for part loads and growth.
+		const COMFORT = 0.75;
+		const peso = (n: number) => `₱${Math.round(n).toLocaleString('en-PH')}`;
 		let hTracked = false;
 
 		const hide = (msg: string) => {
@@ -100,12 +114,39 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 			hHint.hidden = true;
 			hOut.hidden = false;
 			hSum.textContent = `About ${Math.round(kg).toLocaleString('en-PH')} kg of laundry a day, or ${loads} dry ${loads === 1 ? 'load' : 'loads'} of ${DRY_KG} kg.`;
+
+			let pick: HTMLElement | null = null;
 			hOut.querySelectorAll<HTMLElement>('li[data-dry]').forEach((li) => {
 				const dry = Number(li.dataset.dry);
 				const share = Math.round((loads / dry) * 100);
 				li.querySelector('[data-out="loads"]')!.textContent = `${loads} of ${dry}`;
 				li.querySelector('[data-out="share"]')!.textContent = loads > dry ? `${share}%, over capacity` : `${share}%`;
+				li.querySelector<HTMLElement>('.sug')!.hidden = true;
+				if (!pick && loads <= dry * COMFORT) pick = li;
 			});
+
+			if (pick) {
+				const li = pick as HTMLElement;
+				const n = Number(li.dataset.sets);
+				const share = Math.round((loads / Number(li.dataset.dry)) * 100);
+				li.querySelector<HTMLElement>('.sug')!.hidden = false;
+				hRec.textContent = `For your numbers, ${n} ${n === 1 ? 'set looks' : 'sets look'} enough on paper. ${n === 1 ? 'It' : 'They'} would use about ${share}% of the dry cycles, with room to grow.`;
+			} else {
+				hRec.textContent = 'Your numbers are more than 5 sets cover comfortably. Message us and we will size this with you at a site visit.';
+			}
+
+			// Optional: the visitor's own outside laundry bill against the suggested package. Our price only, never a saving claim.
+			const b = parseFloat(bill.value);
+			if (pick && b > 0) {
+				const price = Number((pick as HTMLElement).dataset.price);
+				const n = Number((pick as HTMLElement).dataset.sets);
+				const months = Math.max(1, Math.round(price / b));
+				hBill.hidden = false;
+				hBill.textContent = `A ${n}-set package is ${peso(price)} with basic installation, about ${months} ${months === 1 ? 'month' : 'months'} of the ${peso(b)} you pay outside now. This is not a payback figure: it leaves out utility work and what you would pay to run your own laundry, such as LPG, water, electricity, staff and upkeep.`;
+			} else {
+				hBill.hidden = true;
+			}
+
 			if (!hTracked) {
 				hTracked = true;
 				(window as any).tgTrack?.('calculator_use', { tool: 'hotel', location: 'calculator' });
@@ -114,7 +155,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 		hotel.hidden = false;
 		hotel.querySelector('form')!.addEventListener('submit', (e) => e.preventDefault());
-		[rooms, occ, kgRoom].forEach((el) => el.addEventListener('input', run));
+		[rooms, occ, kgRoom, bill].forEach((el) => el.addEventListener('input', run));
 		run();
 	}
 </script>

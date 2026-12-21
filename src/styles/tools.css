@@ -149,3 +149,29 @@
 .tool .fine p {
 	margin: 0.75rem 0 0;
 }
+/* Hotel sizer: the optional bill field spans the form, the suggestion reads as a sentence, the chosen row is tagged. */
+@media (min-width: 700px) {
+	.tool .calc-form.three .field.opt {
+		grid-column: 1 / -1;
+		max-width: 26rem;
+	}
+}
+.tool .rec {
+	margin: 0 0 1.25rem;
+	font-weight: 600;
+	max-width: 65ch;
+	text-wrap: pretty;
+}
+.tool .rec.bill {
+	margin: -0.75rem 0 1.5rem;
+	font-weight: 400;
+	color: var(--muted);
+}
+.tool .sug {
+	font-family: 'Hanken Grotesk', system-ui, sans-serif;
+	font-weight: 700;
+	font-size: 0.95rem;
+	letter-spacing: 0;
+	color: var(--accent-strong);
+	margin-left: 0.5rem;
+}
