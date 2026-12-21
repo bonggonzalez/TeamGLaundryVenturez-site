@@ -6,6 +6,7 @@ import showroomWall from '../assets/images/showroom/curated/showroom-wall-wide.j
 import showroomBags from '../assets/images/showroom/curated/showroom-wall-bags.jpg';
 import { site, chatChannels } from '../config/site';
 import MapLink from '../components/MapLink.astro';
+import TrustStrip from '../components/TrustStrip.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const contact = `${base}/contact`;
 const provinces = ['Cavite', 'Laguna', 'Batangas', 'Rizal', 'Quezon'];
@@ -46,6 +47,7 @@ const audiences = [
 					<li>2-year warranty, with free preventive maintenance</li>
 					<li>Bank financing, subject to bank approval</li>
 				</ul>
+				<div class="hero-trust"><TrustStrip /></div>
 				<div class="actions">
 					{
 						messenger ? (
@@ -382,6 +384,10 @@ const audiences = [
 		.hero-copy .assure {
 			order: 5;
 			margin: 1rem 0 0;
+		}
+		.hero-copy .hero-trust {
+			order: 6;
+			margin-top: 0.25rem;
 		}
 	}
 	@media (min-width: 960px) {

@@ -12,6 +12,8 @@ interface Props {
 	imageAlt?: string;
 	// Leave out the canonical link and og:url, for a page with no URL of its own (the 404 page).
 	noCanonical?: boolean;
+	// Keep the page out of search results (used while a page has nothing real to show yet).
+	noindex?: boolean;
 }
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -21,6 +23,7 @@ const {
 	image = '/og-default.png',
 	imageAlt = 'TeamG Venturez, authorized Samsung laundry equipment dealer in Calabarzon',
 	noCanonical = false,
+	noindex = false,
 } = Astro.props;
 
 const origin = Astro.site!;
@@ -59,6 +62,7 @@ const webSite = {
 
 <title>{title}</title>
 <meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex, follow" />}
 {!noCanonical && <link rel="canonical" href={canonical} />}
 <meta name="theme-color" content="#1d4ed8" />
 <link rel="sitemap" href={`${base}/sitemap-index.xml`} />

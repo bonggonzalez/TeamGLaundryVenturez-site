@@ -13,9 +13,11 @@ interface Props {
 	noCanonical?: boolean;
 	// The quote page is itself the contact form, so it turns the sticky bottom bar off.
 	hideContactBar?: boolean;
+	// Keep the page out of search results.
+	noindex?: boolean;
 }
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const { title = 'TeamG Venturez', description = 'TeamG Venturez is an authorized Samsung Professional Laundry dealer in Calabarzon, with a showroom in Alfonso, Cavite.', image = '/og-default.png', noCanonical = false, hideContactBar = false } = Astro.props;
+const { title = 'TeamG Venturez', description = 'TeamG Venturez is an authorized Samsung Professional Laundry dealer in Calabarzon, with a showroom in Alfonso, Cavite.', image = '/og-default.png', noCanonical = false, hideContactBar = false, noindex = false } = Astro.props;
 // Only well-formed IDs are injected into inline scripts.
 // Analytics only runs on the live build, not in `astro dev`.
 const gaId = import.meta.env.PROD && /^G-[A-Z0-9]+$/.test(site.gaId) ? site.gaId : '';
@@ -34,7 +36,7 @@ const pixelId = import.meta.env.PROD && /^\d{5,20}$/.test(site.metaPixelId) ? si
 		<link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
 		<link rel="manifest" href={`${base}/site.webmanifest`} />
 		<meta name="generator" content={Astro.generator} />
-		<SEO title={title} description={description} image={image} noCanonical={noCanonical} />
+		<SEO title={title} description={description} image={image} noCanonical={noCanonical} noindex={noindex} />
 		<slot name="head" />
 		<script is:inline>
 			// GA4 event helper. Ads and Meta conversions hang off generate_lead and contact_click.

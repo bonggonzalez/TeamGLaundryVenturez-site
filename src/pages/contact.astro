@@ -1,5 +1,6 @@
 ---
 import MapLink from '../components/MapLink.astro';
+import TrustStrip from '../components/TrustStrip.astro';
 import Layout from '../layouts/Layout.astro';
 import { site, chatChannels } from '../config/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -97,6 +98,7 @@ const moreChannels = channels.filter((c) => !quickKeys.includes(c.key));
 			<div class="form-intro">
 				<h2 id="inquiry">Or leave your number and we will call you</h2>
 				<p>Three quick questions. You can add details about your space afterward.</p>
+				<TrustStrip />
 			</div>
 			<div class="form-col">
 				<form id="inquiry-form" action={FORM_ENDPOINT || undefined} method="post" novalidate>

@@ -3,6 +3,7 @@ import MapLink from '../components/MapLink.astro';
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import ClosingActions from '../components/ClosingActions.astro';
+import TrustStrip from '../components/TrustStrip.astro';
 import { site } from '../config/site';
 import showroomWall from '../assets/images/showroom/curated/showroom-wall-wide.jpg';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -51,6 +52,7 @@ const audiences = [
 			<p>
 				We are with you from the first sketch to opening day and beyond: design, construction, installation, maintenance, point-of-sale systems, and business and marketing advice.
 			</p>
+			<TrustStrip />
 			<p class="more"><a href="#how">See what happens when you contact us</a></p>
 		</div>
 		<figure class="photo">

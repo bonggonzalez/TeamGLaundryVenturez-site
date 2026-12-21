@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ClosingActions from '../components/ClosingActions.astro';
 import ShareBar from '../components/ShareBar.astro';
+import TrustStrip from '../components/TrustStrip.astro';
 import '../styles/tools.css';
 import { perSet, utility, peso, toolSizes, setsLabel } from '../config/pricing';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -207,6 +208,7 @@ const groups = [
 
 	<section class="band" aria-labelledby="pay-title">
 		<h2 id="pay-title">How you pay</h2>
+		<TrustStrip />
 		<ul class="plain">
 			<li>You pay in full before delivery. There is no reservation fee and no down payment.</li>
 			<li>Your written quotation shows the exact amount.</li>

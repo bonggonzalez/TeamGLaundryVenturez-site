@@ -1,0 +1,41 @@
+---
+// A one-line trust cue that links to the Credentials page. It shows only badges the owner has filled in
+// (see src/config/credentials.mjs) and renders nothing at all while the credentials are empty.
+import { hasProof, trustBadges } from '../config/credentials.mjs';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const badges = trustBadges.slice(0, 3);
+---
+
+{
+	hasProof && (
+		<p class="trust">
+			{badges.map((b) => <span class="badge">{b}</span>)}
+			<a href={`${base}/credentials`} data-ga-event="select_content" data-ga-label="cta/credentials" data-ga-location="trust_strip">
+				{badges.length ? 'See our credentials' : 'Check who you are dealing with'}
+			</a>
+		</p>
+	)
+}
+
+<style>
+	.trust {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.15rem 1.25rem;
+		margin: 0 0 1rem;
+		font-size: var(--fs-label);
+		font-weight: 600;
+	}
+	.badge::before {
+		content: '\2713';
+		color: var(--accent-strong);
+		margin-right: 0.4rem;
+	}
+	.trust a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		color: var(--accent-strong);
+	}
+</style>

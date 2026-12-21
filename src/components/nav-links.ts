@@ -1,5 +1,8 @@
+import { hasProof } from '../config/credentials.mjs';
+
 // Single source of truth for site navigation (header + footer).
-export const navLinks = [
+// `footerOnly` entries stay out of the header, which is already full.
+export const navLinks: { href: string; label: string; footerOnly?: boolean }[] = [
 	{ href: '/', label: 'Home' },
 	{ href: '/about', label: 'About' },
 	{ href: '/packages', label: 'Packages' },
@@ -9,6 +12,7 @@ export const navLinks = [
 	{ href: '/products', label: 'Products' },
 	{ href: '/faq', label: 'FAQ' },
 	{ href: '/contact', label: 'Contact' },
+	...(hasProof ? [{ href: '/credentials', label: 'Credentials', footerOnly: true }] : []),
 ];
 
 export const serviceLinks = [

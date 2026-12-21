@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/images/teamg-venturez-logo.png';
 import samsung from '../assets/images/samsung-logo.png';
-import { navLinks as links } from './nav-links';
+import { navLinks } from './nav-links';
+const links = navLinks.filter((l) => !l.footerOnly);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const norm = (p: string) => p.replace(/\/$/, '') || '/';
 const current = norm(Astro.url.pathname);

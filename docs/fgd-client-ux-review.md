@@ -181,6 +181,8 @@ Site and follow-up fixes alone: roughly **3x to 10x**. Adding real traffic: roug
 
 **Status (2026-12-21), weeks 2 to 4:** item 9 is built as `/costs` (price table, what to budget separately, and a budget tool where the visitor enters their own estimates for costs we have not priced; payback is still waiting on your running costs). Item 10 is built as `/hotels` (room sizer moved off Packages, forwardable via Share, Copy link and Print or save as PDF; the Costs page has the same bar). Items 7, 8 and 11 still need your facts.
 
+**Status (2026-12-21), proof wall (item 7):** the `/credentials` page is built but dormant, because nothing real has been supplied yet. It is driven by `src/config/credentials.mjs`; what to gather is in `docs/credentials-checklist.md`.
+
 ### Owner decisions this plan is waiting on
 
 Showroom days. Reply time and service response time per province. Running costs and a typical price per load. Whether Samsung allows showing the authorization. Which client may be featured. The smallest hospitality property you serve. Payment-protection wording you can stand behind.
