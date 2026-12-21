@@ -8,8 +8,12 @@ interface Props {
 	class?: string;
 	// Stable placement id sent as the GA4 `location` parameter.
 	location?: string;
+	// Show only these channels, in this order (keys: call, viber, whatsapp, messenger, email, facebook).
+	only?: string[];
+	// Print the channel name under each icon, so nobody has to guess what a glyph means.
+	labeled?: boolean;
 }
-const { size = 'md', class: className = '', location = 'page' } = Astro.props;
+const { size = 'md', class: className = '', location = 'page', only, labeled = false } = Astro.props;
 
 const items = [
 	{ key: 'call', label: `Call or text ${site.phoneDisplay}`, href: `tel:${site.phoneIntl}` },
@@ -17,11 +21,13 @@ const items = [
 	{ key: 'email', label: `Email ${site.email}`, href: `mailto:${site.email}` },
 	...(site.facebook ? [{ key: 'facebook', label: 'Facebook page', href: site.facebook, external: true }] : []),
 ] as { key: string; label: string; href: string; external?: boolean }[];
+const shortLabel: Record<string, string> = { call: 'Call', viber: 'Viber', whatsapp: 'WhatsApp', messenger: 'Messenger', email: 'Email', facebook: 'Facebook' };
+const shown = only ? (only.map((k) => items.find((i) => i.key === k)).filter(Boolean) as typeof items) : items;
 ---
 
-<ul class={`contact-icons ${size} ${className}`} aria-label="Contact us">
+<ul class:list={['contact-icons', size, className, { labeled }]} aria-label="Contact us">
 	{
-		items.map((i) => (
+		shown.map((i) => (
 			<li>
 				<a
 					class={`ci ci-${i.key}`}
@@ -57,6 +63,7 @@ const items = [
 					{i.key === 'facebook' && (
 						<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" /></svg>
 					)}
+					{labeled && <span class="ci-text">{shortLabel[i.key]}</span>}
 				</a>
 			</li>
 		))
@@ -103,6 +110,29 @@ const items = [
 	.contact-icons a.ci:focus-visible {
 		outline: 3px solid var(--accent);
 		outline-offset: 2px;
+	}
+	/* Labeled variant: a rounded tile with the glyph on top and the channel name under it. */
+	.contact-icons.labeled a.ci {
+		width: auto;
+		min-width: var(--ci-size);
+		height: auto;
+		min-height: var(--ci-size);
+		border-radius: 0.6rem;
+		grid-auto-flow: row;
+		gap: 0.1rem;
+		padding: 0.3rem 0.5rem;
+		place-items: center;
+		align-content: center;
+	}
+	.contact-icons.labeled .ci svg {
+		width: 1.45rem;
+		height: 1.45rem;
+	}
+	.ci-text {
+		font-size: 0.75rem;
+		font-weight: 600;
+		line-height: 1.1;
+		color: var(--text);
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.contact-icons a.ci {

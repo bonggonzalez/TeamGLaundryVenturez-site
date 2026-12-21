@@ -4,11 +4,14 @@ import { Image } from 'astro:assets';
 import showroomHero from '../assets/images/showroom/curated/showroom-hero.jpg';
 import showroomWall from '../assets/images/showroom/curated/showroom-wall-wide.jpg';
 import showroomBags from '../assets/images/showroom/curated/showroom-wall-bags.jpg';
-import { site } from '../config/site';
+import { site, chatChannels } from '../config/site';
 import MapLink from '../components/MapLink.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const contact = `${base}/contact`;
 const provinces = ['Cavite', 'Laguna', 'Batangas', 'Rizal', 'Quezon'];
+// Most Philippine buyers would rather send a message than fill in a form, so chat is the first action.
+const messenger = chatChannels.find((c) => c.key === 'messenger');
+const viber = chatChannels.find((c) => c.key === 'viber');
 const steps = [
 	{ title: 'Tell us your plan', text: 'Send the form, or call, text or message us. Share your space, your plan and your target opening date.' },
 	{ title: 'Free site visit', text: 'We visit your site, assess your layout and check whether you need utility work. There is no obligation.' },
@@ -39,11 +42,24 @@ const audiences = [
 				<p class="note">
 					Utility work, if your site needs it, adds from about ₱60,000.
 				</p>
+				<ul class="assure" aria-label="What comes with every set">
+					<li>2-year warranty, with free preventive maintenance</li>
+					<li>Bank financing, subject to bank approval</li>
+				</ul>
 				<div class="actions">
-					<a class="btn" href={contact} data-ga-event="quote_cta_click" data-ga-label="free_site_visit" data-ga-location="hero">Book a free site visit</a>
-					<a class="link" href={`${base}/packages`}>Compare packages</a>
+					{
+						messenger ? (
+							<a class="btn" href={messenger.href} target="_blank" rel="noopener" data-ga-event="contact_click" data-ga-label="messenger" data-ga-location="hero">Message us on Messenger</a>
+						) : (
+							<a class="btn" href={contact} data-ga-event="quote_cta_click" data-ga-label="get_quote" data-ga-location="hero">Get a quote</a>
+						)
+					}
+					<a class="link" href={`${base}/packages`}>See all packages and prices</a>
 				</div>
-				<p class="reassure">No obligation. Prefer a price first? <a href={contact} data-ga-event="quote_cta_click" data-ga-label="get_quote" data-ga-location="hero">Get a quote</a></p>
+				<p class="reassure">
+					Ready to plan? <a href={contact} data-ga-event="quote_cta_click" data-ga-label="free_site_visit" data-ga-location="hero">Book a free site visit</a>, no obligation.
+					{viber && <> Prefer Viber? <a href={viber.href} target="_blank" rel="noopener" data-ga-event="contact_click" data-ga-label="viber" data-ga-location="hero">Chat on Viber</a></>}
+				</p>
 			</div>
 			<figure class="machines">
 				<Image
@@ -267,9 +283,25 @@ const audiences = [
 		line-height: 1.2;
 		margin-bottom: 0.25rem;
 	}
+	.assure {
+		list-style: none;
+		max-width: 34rem;
+		margin: 0 0 1.5rem;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.15rem 1.25rem;
+		font-size: var(--fs-label);
+		font-weight: 600;
+	}
+	.assure li::before {
+		content: '\2713';
+		color: var(--accent-strong);
+		margin-right: 0.4rem;
+	}
 	.note {
 		max-width: 34rem;
-		margin: 0 0 1.75rem;
+		margin: 0 0 0.75rem;
 		font-size: var(--fs-label);
 		color: var(--muted);
 	}
@@ -326,10 +358,30 @@ const audiences = [
 		.hero-grid {
 			gap: 1.75rem;
 		}
+		/* On a phone the showroom is the first thing you see: a wide strip above the headline, so there is a real place behind the words. */
+		.machines {
+			order: -1;
+		}
 		.machines img {
-			aspect-ratio: 4 / 3;
+			aspect-ratio: 4 / 1;
 			object-fit: cover;
-			object-position: center 8%;
+			object-position: center 16%;
+			max-width: none;
+		}
+		.machines figcaption {
+			display: none;
+		}
+		/* Keep the first screen for the headline, price and the main button; the proof line follows the buttons. */
+		.hero-copy {
+			display: flex;
+			flex-direction: column;
+		}
+		.hero-copy .note {
+			margin-bottom: 1.5rem;
+		}
+		.hero-copy .assure {
+			order: 5;
+			margin: 1rem 0 0;
 		}
 	}
 	@media (min-width: 960px) {

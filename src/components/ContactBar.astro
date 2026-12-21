@@ -4,7 +4,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <div class="contact-bar" role="region" aria-label="Contact us quickly">
-	<ContactIcons size="md" class="bar-icons" location="contact_bar" />
+	<ContactIcons size="md" class="bar-icons" location="contact_bar" only={['messenger', 'viber', 'call']} labeled />
 	<a href={`${base}/contact`} class="quote" data-ga-event="quote_cta_click" data-ga-label="get_quote" data-ga-location="contact_bar">Get a quote</a>
 </div>
 
@@ -33,17 +33,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 			background: var(--bg);
 			--ci-size: 2.75rem;
 		}
-		/* Facebook stays in the footer; the bar keeps room for 44px targets. */
-		.contact-bar :global(.bar-icons li:has(.ci-facebook)) {
-			display: none;
-		}
-		/* On the narrowest phones (320px) five icons plus the button would run
-		   off screen, so email drops out; the form and footer still carry it. */
-		@media (max-width: 349px) {
-			.contact-bar :global(.bar-icons li:has(.ci-email)) {
-				display: none;
-			}
-		}
 		.contact-bar > a {
 			flex: 0 0 auto;
 			padding-inline: 1rem;
@@ -61,7 +50,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 			color: var(--on-accent);
 		}
 		:global(body) {
-			padding-bottom: 3.75rem;
+			padding-bottom: 4.75rem;
 		}
 	}
 </style>

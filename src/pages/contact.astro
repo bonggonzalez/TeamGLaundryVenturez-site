@@ -32,6 +32,10 @@ const channels = [
 	{ key: 'email', label: `Email ${EMAIL}`, href: `mailto:${EMAIL}` },
 	...(site.facebook ? [{ key: 'facebook', label: 'Facebook page', href: site.facebook, external: true }] : []),
 ] as { key: string; label: string; href: string; external?: boolean }[];
+// Chat first: Messenger and Viber are where most buyers here already talk to businesses.
+const quickKeys = ['messenger', 'viber', 'call'];
+const quick = quickKeys.map((k) => channels.find((c) => c.key === k)).filter(Boolean) as typeof channels;
+const moreChannels = channels.filter((c) => !quickKeys.includes(c.key));
 ---
 
 <Layout
@@ -47,12 +51,13 @@ const channels = [
 	</header>
 
 	<section class="band" aria-labelledby="channels">
-		<h2 id="channels">Reach us directly</h2>
-		<ul class="channel-list">
+		<h2 id="channels">Prefer to chat? Message us</h2>
+		<ul class="quick">
 			{
-				channels.map((c) => (
+				quick.map((c, i) => (
 					<li>
 						<a
+							class:list={['qbtn', { primary: i === 0 }]}
 							href={c.href}
 							data-ga-event="contact_click"
 							data-ga-label={c.key}
@@ -66,22 +71,32 @@ const channels = [
 				))
 			}
 		</ul>
-		<p class="area">Visit our showroom at {site.showroomName}, {site.addressDisplay}. Showroom hours are {site.showroomHours}. We serve {provinces.join(', ')}.</p>
-		<p class="map"><MapLink location="contact_page" /></p>
+		<p class="also">
+			<span>Also:</span>
+			{
+				moreChannels.map((c) => (
+					<>
+						<a
+							href={c.href}
+							data-ga-event="contact_click"
+							data-ga-label={c.key}
+							data-ga-location="contact_page"
+							rel={c.external ? 'noopener' : undefined}
+							target={c.external ? '_blank' : undefined}
+						>
+							{c.key === 'email' ? 'Email us' : c.label.replace(/^Chat on /, '')}
+						</a>
+					</>
+				))
+			}
+		</p>
 	</section>
 
 	<section class="band" aria-labelledby="inquiry">
 		<div class="form-wrap">
 			<div class="form-intro">
-				<h2 id="inquiry">Get a quote</h2>
-				<p>Share a few details and we will follow up about your plan.</p>
-				<h3 class="next">What happens next for a new project</h3>
-				<ol class="steps">
-					<li><strong>Free site visit.</strong> We arrange your site visit and layout assessment, with no obligation to buy.</li>
-					<li><strong>Written quote.</strong> After the visit you receive a written quote.</li>
-					<li><strong>Contract.</strong> A contract follows once you are ready.</li>
-					<li><strong>Payment.</strong> You pay in full before delivery, with no reservation fee or down payment. Bank financing is available, subject to bank approval.</li>
-				</ol>
+				<h2 id="inquiry">Or leave your number and we will call you</h2>
+				<p>Three quick questions. You can add details about your space afterward.</p>
 			</div>
 			<div class="form-col">
 				<form id="inquiry-form" action={FORM_ENDPOINT || undefined} method="post" novalidate>
@@ -97,52 +112,17 @@ const channels = [
 							<p class="field-error" id="err-first_name" hidden></p>
 						</div>
 						<div class="field">
-							<label for="f-last">Last name</label>
-							<input id="f-last" name="last_name" autocomplete="family-name" />
-						</div>
-					</div>
-					<div class="row two">
-						<div class="field">
 							<label for="f-mobile">Mobile number <span class="req">(required)</span></label>
 							<input id="f-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="0917 123 4567" required />
 							<p class="field-error" id="err-mobile" hidden></p>
 						</div>
-						<div class="field">
-							<label for="f-email">Email <span class="req">(optional)</span></label>
-							<input id="f-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" />
-							<p class="field-error" id="err-email" hidden></p>
-						</div>
-					</div>
-					<div class="row two">
-						<div class="field">
-							<label for="role">What best describes you?</label>
-							<select id="role" name="role">
-								<option value="">Choose one</option>
-								{roles.map((r) => <option value={r.key}>{r.label}</option>)}
-							</select>
-						</div>
-						<div class="field">
-							<label for="f-province">Province</label>
-							<select id="f-province" name="province">
-								<option value="">Choose your province</option>
-								{provinces.map((p) => <option>{p}</option>)}
-							</select>
-						</div>
 					</div>
 					<div class="field">
-						<label for="f-city">Municipality or city</label>
-						<input id="f-city" name="municipality" autocomplete="address-level2" />
-					</div>
-					<div class="field">
-						<label for="f-need">What do you need?</label>
-						<select id="f-need" name="interest">
+						<label for="role">What are you planning?</label>
+						<select id="role" name="role">
 							<option value="">Choose one</option>
-							{interests.map((i) => <option>{i}</option>)}
+							{roles.map((r) => <option value={r.key}>{r.label}</option>)}
 						</select>
-					</div>
-					<div class="field">
-						<label for="f-message">Your space or plan</label>
-						<textarea id="f-message" name="message" rows="4" placeholder="For example: floor area in square meters, number of machines, target opening date"></textarea>
 					</div>
 					<div id="form-error" class="form-error" role="alert" hidden></div>
 					<button class="btn" type="submit">Send my request</button>
@@ -154,22 +134,123 @@ const channels = [
 					<h3 id="sent-title">Thank you. We have your request.</h3>
 					<p>Salamat po. We will be in touch to talk about your plan and arrange your free site visit.</p>
 					<p>If it is urgent, call or text {PHONE}.</p>
+					<div id="details" class="details">
+						<h4>Help us prepare your site visit <span class="req">(optional)</span></h4>
+						<p>The more we know about your space, the better we can plan. You can skip this: we already have your request.</p>
+						<form id="details-form" novalidate>
+							<input type="hidden" name="_subject" value="More details for a quote request from teamgventurez.com" />
+							<input type="hidden" name="_template" value="table" />
+							<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+							<input type="hidden" name="first_name" id="d-first" />
+							<input type="hidden" name="mobile" id="d-mobile" />
+							<input type="hidden" name="package" id="d-package" />
+							<div class="row two">
+								<div class="field">
+									<label for="f-last">Last name</label>
+									<input id="f-last" name="last_name" autocomplete="family-name" />
+								</div>
+								<div class="field">
+									<label for="f-email">Email <span class="req">(optional)</span></label>
+									<input id="f-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" />
+									<p class="field-error" id="err-email" hidden></p>
+								</div>
+							</div>
+							<div class="row two">
+								<div class="field">
+									<label for="f-province">Which province is your laundry in?</label>
+									<select id="f-province" name="province">
+										<option value="">Choose your province</option>
+										{provinces.map((p) => <option>{p}</option>)}
+										<option>Other area</option>
+									</select>
+								</div>
+								<div class="field">
+									<label for="f-city">Municipality or city</label>
+									<input id="f-city" name="municipality" autocomplete="address-level2" />
+								</div>
+							</div>
+							<div class="field">
+								<label for="f-need">What do you need?</label>
+								<select id="f-need" name="interest">
+									<option value="">Choose one</option>
+									{interests.map((i) => <option>{i}</option>)}
+								</select>
+							</div>
+							<div class="field">
+								<label for="f-message">Your space or plan</label>
+								<textarea id="f-message" name="message" rows="4" placeholder="A rough idea is fine: floor area in square meters, number of machines or rooms, target opening date"></textarea>
+							</div>
+							<div id="details-error" class="form-error" role="alert" hidden></div>
+							<button class="btn" type="submit">Send these details</button>
+						</form>
+						<p id="details-done" class="details-done" role="status" hidden>Thank you. These details will help us plan your visit.</p>
+					</div>
 				</section>
 			</div>
+			<div class="form-next">
+				<h3 class="next">What happens next for a new project</h3>
+				<ol class="steps">
+					<li><strong>Free site visit.</strong> We arrange your site visit and layout assessment, with no obligation to buy.</li>
+					<li><strong>Written quote.</strong> After the visit you receive a written quote.</li>
+					<li><strong>Contract.</strong> A contract follows once you are ready.</li>
+					<li><strong>Payment.</strong> You pay in full before delivery, with no reservation fee or down payment. Bank financing is available, subject to bank approval.</li>
+				</ol>
+			</div>
 		</div>
+	</section>
+
+	<section class="band" aria-labelledby="visit">
+		<h2 id="visit">Visit our showroom</h2>
+		<p class="area">Visit our showroom at {site.showroomName}, {site.addressDisplay}. Showroom hours are {site.showroomHours}. We serve {provinces.join(', ')}.</p>
+		<p class="map"><MapLink location="contact_page" /></p>
 	</section>
 </Layout>
 
 <style>
-	.channel-list {
+	.quick {
 		list-style: none;
 		margin: 1rem 0 0;
 		padding: 0;
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 1.75rem;
+		gap: 0.75rem;
 	}
-	.channel-list a,
+	.qbtn {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		padding: 0.6rem 1.1rem;
+		border: 1.5px solid var(--accent);
+		border-radius: 0.6rem;
+		color: var(--accent-strong);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.qbtn.primary {
+		background: var(--accent);
+		color: var(--on-accent);
+	}
+	.qbtn:hover {
+		background: var(--tint);
+	}
+	.qbtn.primary:hover {
+		background: var(--accent-strong);
+	}
+	.also {
+		margin: 0.5rem 0 0;
+		color: var(--muted);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0 1.25rem;
+	}
+	.also a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		color: var(--accent);
+		font-weight: 600;
+	}
 	.map :global(.maplink) {
 		display: inline-flex;
 		align-items: center;
@@ -190,8 +271,38 @@ const channels = [
 	@media (min-width: 960px) {
 		.form-wrap {
 			grid-template-columns: 1fr 1.4fr;
-			gap: 4rem;
+			column-gap: 4rem;
+			row-gap: 0;
+			align-items: start;
 		}
+		.form-intro,
+		.form-next {
+			grid-column: 1;
+		}
+		.form-col {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+		}
+	}
+	.details {
+		margin-top: 1.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--border);
+	}
+	.details h4 {
+		font-family: var(--display);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		font-size: 1.125rem;
+		margin: 0 0 0.5rem;
+	}
+	.details-done {
+		margin: 0;
+		font-weight: 600;
+		color: var(--success);
+	}
+	.details form[hidden] {
+		display: none;
 	}
 	.area,
 	.form-intro p,
@@ -349,6 +460,7 @@ const channels = [
 	const pkg = params.get('package');
 	if (pkg && /^[2-5]$/.test(pkg)) {
 		document.getElementById('package').value = `${pkg}-set package`;
+		document.getElementById('d-package').value = `${pkg}-set package`;
 		const note = document.getElementById('pkg-note');
 		note.textContent = `You're asking about the ${pkg}-set package.`;
 		note.hidden = false;
@@ -393,7 +505,9 @@ const channels = [
 		const f = form.elements;
 		const p = { method, location: 'quote_form' };
 		if (/^[a-z_]+$/.test(f.role.value)) p.role = f.role.value;
-		if (Object.hasOwn(INTEREST_IDS, f.interest.value)) p.interest = INTEREST_IDS[f.interest.value];
+		// The "what do you need" choice lives in the optional second step; it is only set here when a link pre-filled it.
+		const need = document.getElementById('f-need').value;
+		if (Object.hasOwn(INTEREST_IDS, need)) p.interest = INTEREST_IDS[need];
 		if (pkg && /^[2-5]$/.test(pkg)) p.package = `${pkg}_set`;
 		return p;
 	};
@@ -420,8 +534,10 @@ const channels = [
 			ok: (v) => v === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
 		},
 	};
+	// Fields live in two forms, so look them up by id.
+	const FIELD_IDS = { first_name: 'f-first', mobile: 'f-mobile', email: 'f-email' };
 	const showFieldError = (name, message) => {
-		const el = form.elements[name];
+		const el = document.getElementById(FIELD_IDS[name]);
 		const err = document.getElementById(`err-${name}`);
 		el.setAttribute('aria-invalid', 'true');
 		el.setAttribute('aria-describedby', err.id);
@@ -429,7 +545,7 @@ const channels = [
 		err.hidden = false;
 	};
 	const clearFieldError = (name) => {
-		const el = form.elements[name];
+		const el = document.getElementById(FIELD_IDS[name]);
 		const err = document.getElementById(`err-${name}`);
 		el.removeAttribute('aria-invalid');
 		el.removeAttribute('aria-describedby');
@@ -440,7 +556,7 @@ const channels = [
 		formError.textContent = message;
 		formError.hidden = false;
 	};
-	Object.keys(rules).forEach((name) => form.elements[name].addEventListener('input', () => clearFieldError(name)));
+	Object.keys(rules).forEach((name) => document.getElementById(FIELD_IDS[name]).addEventListener('input', () => clearFieldError(name)));
 
 	let sending = false;
 	form.addEventListener('submit', async (e) => {
@@ -449,7 +565,8 @@ const channels = [
 		formError.hidden = true;
 
 		const bad = [];
-		for (const [name, rule] of Object.entries(rules)) {
+		for (const name of ['first_name', 'mobile']) {
+			const rule = rules[name];
 			if (rule.ok(form.elements[name].value.trim())) {
 				clearFieldError(name);
 			} else {
@@ -471,15 +588,10 @@ const channels = [
 			const f = form.elements;
 			const text = (el) => (el.value ? el.selectedOptions[0].text : 'Not specified');
 			const lines = [
-				`Name: ${f.first_name.value} ${f.last_name.value}`.trim(),
+				`Name: ${f.first_name.value}`.trim(),
 				`Mobile: ${f.mobile.value}`,
-				`Email: ${f.email.value || 'Not given'}`,
-				`Description: ${text(f.role)}`,
+				`Planning: ${text(f.role)}`,
 				`Package: ${f.package.value || 'none selected'}`,
-				`Location: ${[f.municipality.value, f.province.value].filter(Boolean).join(', ')}`,
-				`Need: ${text(f.interest)}`,
-				'',
-				f.message.value,
 			];
 			const href = `mailto:${email}?subject=${encodeURIComponent('Quote request')}&body=${encodeURIComponent(lines.join('\n'))}`;
 			showFormError(`Opening your email app. You can also email ${email} or call or text ${phone}.`);
@@ -505,6 +617,9 @@ const channels = [
 			// Only a clear success counts; anything else keeps the form so the visitor can retry.
 			if (!res.ok || !data || (data.success !== true && data.success !== 'true')) throw new Error('not accepted');
 			if (window.tgTrack) window.tgTrack('generate_lead', leadParams('form'));
+			// Carry the name and number into step 2 so the team can match the two messages.
+			document.getElementById('d-first').value = form.elements.first_name.value;
+			document.getElementById('d-mobile').value = form.elements.mobile.value;
 			form.reset();
 			form.hidden = true;
 			sent.hidden = false;
@@ -518,6 +633,51 @@ const channels = [
 			submit.disabled = false;
 			submit.textContent = submitLabel;
 			form.removeAttribute('aria-busy');
+		}
+	});
+
+	// Step 2 (optional): the details that help us prepare the visit. The request itself is already sent.
+	const detailsForm = document.getElementById('details-form');
+	const detailsError = document.getElementById('details-error');
+	const detailsDone = document.getElementById('details-done');
+	let sendingDetails = false;
+	detailsForm.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		if (sendingDetails) return;
+		detailsError.hidden = true;
+		if (!rules.email.ok(detailsForm.elements.email.value.trim())) {
+			showFieldError('email', rules.email.message);
+			detailsForm.elements.email.focus();
+			return;
+		}
+		clearFieldError('email');
+		const btn = detailsForm.querySelector('button[type="submit"]');
+		const label = btn.textContent;
+		sendingDetails = true;
+		btn.disabled = true;
+		btn.textContent = 'Sending…';
+		const controller = new AbortController();
+		const timer = setTimeout(() => controller.abort(), 15000);
+		try {
+			const res = await fetch(endpoint, {
+				method: 'POST',
+				headers: { Accept: 'application/json' },
+				body: new FormData(detailsForm),
+				signal: controller.signal,
+			});
+			const data = await res.json().catch(() => null);
+			if (!res.ok || !data || (data.success !== true && data.success !== 'true')) throw new Error('not accepted');
+			if (window.tgTrack) window.tgTrack('form_details', { location: 'quote_form' });
+			detailsForm.hidden = true;
+			detailsDone.hidden = false;
+		} catch {
+			detailsError.textContent = `Those details did not send. You can try again, or just message us: your request is already with us. Call or text ${phone}.`;
+			detailsError.hidden = false;
+		} finally {
+			clearTimeout(timer);
+			sendingDetails = false;
+			btn.disabled = false;
+			btn.textContent = label;
 		}
 	});
 </script>
