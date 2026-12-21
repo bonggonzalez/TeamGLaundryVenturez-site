@@ -218,7 +218,7 @@ const audiences = [
 		background: var(--accent);
 		color: var(--on-accent);
 		font-weight: 600;
-		font-size: 1.1rem;
+		font-size: var(--fs-body);
 		text-decoration: none;
 		padding: 1rem 1.75rem;
 		border-radius: 0.6rem;
@@ -264,13 +264,13 @@ const audiences = [
 	}
 	h1 {
 		font-weight: 800;
-		font-size: clamp(2.25rem, 6.5vw, 4.25rem);
+		font-size: var(--fs-display);
 		line-height: 1;
 		letter-spacing: -0.04em;
 		margin-bottom: 1.25rem;
 	}
 	.lede {
-		font-size: clamp(1.0625rem, 2vw, 1.35rem);
+		font-size: var(--fs-lede);
 		color: var(--muted);
 		max-width: 34rem;
 		margin: 0 0 1rem;
@@ -339,7 +339,7 @@ const audiences = [
 	}
 	/* Claim */
 	.claim h2 {
-		font-size: clamp(2rem, 4.5vw, 3.5rem);
+		font-size: var(--fs-headline-lg);
 		line-height: 1.04;
 		font-weight: 800;
 	}
@@ -348,7 +348,7 @@ const audiences = [
 		gap: 1.75rem;
 	}
 	.claim p {
-		font-size: 1.2rem;
+		font-size: var(--fs-lede);
 		max-width: 38rem;
 		margin: 0 0 1.5rem;
 		color: var(--muted);
@@ -362,7 +362,7 @@ const audiences = [
 		padding: 0;
 		font-family: var(--display);
 		font-weight: 700;
-		font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+		font-size: var(--fs-title-lg);
 		letter-spacing: -0.02em;
 	}
 	.provinces li:not(:last-child)::after {
@@ -386,7 +386,7 @@ const audiences = [
 		gap: 2.5rem;
 	}
 	.scope-head h2 {
-		font-size: clamp(1.9rem, 4vw, 3rem);
+		font-size: var(--fs-headline);
 		line-height: 1.05;
 		font-weight: 800;
 		margin-bottom: 1rem;
@@ -411,7 +411,7 @@ const audiences = [
 		border-bottom: 1px solid var(--border);
 	}
 	.scope-list h3 {
-		font-size: 1.4rem;
+		font-size: var(--fs-title);
 		font-weight: 700;
 	}
 	.scope-list p {
@@ -442,7 +442,7 @@ const audiences = [
 	}
 	.audiences h2,
 	.showroom h2 {
-		font-size: clamp(1.9rem, 4vw, 3rem);
+		font-size: var(--fs-headline);
 		line-height: 1.05;
 		font-weight: 800;
 		margin-bottom: 2.5rem;
@@ -464,7 +464,7 @@ const audiences = [
 	.aud-list h3,
 	.existing h3,
 	.showroom h3 {
-		font-size: 1.5rem;
+		font-size: var(--fs-title);
 		font-weight: 700;
 		margin-bottom: 0.6rem;
 	}
@@ -581,7 +581,7 @@ const audiences = [
 		justify-items: start;
 	}
 	.close h2 {
-		font-size: clamp(2rem, 5vw, 3.75rem);
+		font-size: var(--fs-headline-lg);
 		line-height: 1.04;
 		font-weight: 800;
 		max-width: 50rem;

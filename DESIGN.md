@@ -16,15 +16,33 @@ colors:
 typography:
   display:
     fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
-    fontSize: "5.25rem"
+    fontSize: "clamp(2.25rem, 6.5vw, 4.25rem)"
     fontWeight: 800
     lineHeight: 1
     letterSpacing: "-0.04em"
-  headline:
+  headline-lg:
     fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
-    fontSize: "3.5rem"
+    fontSize: "clamp(2rem, 4.5vw, 3.5rem)"
     fontWeight: 800
     lineHeight: 1.04
+    letterSpacing: "-0.03em"
+  headline:
+    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "clamp(1.9rem, 4vw, 3rem)"
+    fontWeight: 800
+    lineHeight: 1.04
+    letterSpacing: "-0.03em"
+  headline-sm:
+    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "clamp(1.75rem, 3.6vw, 2.5rem)"
+    fontWeight: 800
+    lineHeight: 1.1
+    letterSpacing: "-0.03em"
+  title-lg:
+    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "clamp(1.25rem, 2.4vw, 1.75rem)"
+    fontWeight: 700
+    lineHeight: 1.3
     letterSpacing: "-0.03em"
   title:
     fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
@@ -32,6 +50,17 @@ typography:
     fontWeight: 700
     lineHeight: 1.6
     letterSpacing: "-0.03em"
+  title-sm:
+    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.4
+    letterSpacing: "-0.03em"
+  lede:
+    fontFamily: "Hanken Grotesk, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(1.125rem, 2vw, 1.3rem)"
+    fontWeight: 400
+    lineHeight: 1.6
   body:
     fontFamily: "Hanken Grotesk, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "1.0625rem"
@@ -135,12 +164,14 @@ A cool, almost monochrome palette: white and ink, a tint of sky blue, one delibe
 **Character:** Bricolage at weight 800 with tight negative tracking gives the headlines a heavy, poster-like confidence; Hanken Grotesk is a neutral, readable workhorse that keeps the body businesslike.
 
 ### Hierarchy
-- **Display** (800, `clamp(2.5rem, 7.5vw, 5.25rem)`, line-height 1, tracking -0.04em): the hero H1 only.
-- **Headline** (800, `clamp(2rem, 4.5vw, 3.5rem)` for the claim; `clamp(1.9rem, 4vw, 3rem)` for scope and audiences; `clamp(2rem, 5vw, 3.75rem)` for the closing band; line-height 1.04 to 1.05, tracking -0.03em): section H2s, balanced wrap.
-- **Title** (700, 1.4rem to 1.5rem, tracking -0.03em): scope item, audience item and package column H3s, and the section headings on the privacy notice.
-- **Body** (400, 1.0625rem, line-height 1.6): default copy. Prose is capped at 65ch; secondary paragraphs are Cool Slate, capped at 28 to 38rem on the home page.
-- **Lede** (400, `clamp(1.1rem, 2vw, 1.35rem)`, Cool Slate, max 34rem): the sentence under the hero headline.
-- **Label** (600, 0.95rem to 1.1rem, no uppercase, no tracking): buttons, the text link, audience links, captions, province pills (display face at 700).
+- **Display** (800, `--fs-display`: `clamp(2.25rem, 6.5vw, 4.25rem)`, line-height 1, tracking -0.04em): the hero H1 and every page-head H1.
+- **Headline large** (800, `--fs-headline-lg`: `clamp(2rem, 4.5vw, 3.5rem)`, line-height 1.04, tracking -0.03em): the claim band and the closing band H2.
+- **Headline** (800, `--fs-headline`: `clamp(1.9rem, 4vw, 3rem)`): scope, audiences and About section H2s.
+- **Headline small** (800, `--fs-headline-sm`: `clamp(1.75rem, 3.6vw, 2.5rem)`): in-page band H2s on inner pages and the closing band on inner pages.
+- **Title** (700, `--fs-title`: 1.5rem, tracking -0.03em): scope item, audience item, showroom and package column H3s, and privacy, FAQ and contact section headings. **Title large** (`--fs-title-lg`: `clamp(1.25rem, 2.4vw, 1.75rem)`) is the home page province list; **Title small** (`--fs-title-sm`: 1.25rem) is the package scenario figures.
+- **Lede** (400, `--fs-lede`: `clamp(1.125rem, 2vw, 1.3rem)`, Cool Slate, max 34rem): the sentence under a page headline and the claim band paragraph.
+- **Body** (400, `--fs-body`: 1.0625rem, line-height 1.6): default copy and button text. Prose is capped at 65ch; secondary paragraphs are Cool Slate, capped at 28 to 38rem on the home page.
+- **Label** (600, `--fs-label`: 0.95rem, no uppercase, no tracking): header action, footer text, fine print, captions, disclosure summaries, province pills (display face at 700). Nothing in the system is set below 0.95rem.
 
 ### Named Rules
 **The Heavy-Tight Rule.** Display and headline text is always weight 800 with negative tracking and `text-wrap: balance`; titles drop to 700. Body never uses the display face except for pills and the brand name.
