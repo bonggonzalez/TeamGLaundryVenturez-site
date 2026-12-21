@@ -28,6 +28,9 @@ export const site = {
 	formEndpoint: clean(env.PUBLIC_FORM_ENDPOINT) || 'https://formsubmit.co/ajax/info@teamgventurez.com',
 	gaId: clean(env.PUBLIC_GA_ID) || 'G-RRLK12LMQ0', // Google Analytics 4 measurement ID (public); override via env
 	metaPixelId: clean(env.PUBLIC_META_PIXEL_ID),
+	gadsId: clean(env.PUBLIC_GADS_ID), // Google Ads tag ID, e.g. AW-1234567890; empty = Ads conversions off
+	gadsLeadLabel: clean(env.PUBLIC_GADS_LEAD_LABEL), // conversion label for submitted quote requests
+	gadsContactLabel: clean(env.PUBLIC_GADS_CONTACT_LABEL), // optional label for call/chat/email clicks
 	viber: clean(env.PUBLIC_VIBER_NUMBER) || '+639173098138', // defaults to the main number; override via env
 	whatsapp: clean(env.PUBLIC_WHATSAPP_NUMBER) || '+639173098138', // defaults to the main number; override via env
 	messenger: clean(env.PUBLIC_MESSENGER_PAGE) || '61596817145519', // Facebook page ID or username (m.me link); override via env

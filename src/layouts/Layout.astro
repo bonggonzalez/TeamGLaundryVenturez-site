@@ -18,6 +18,8 @@ const ogImage = new URL(`${base}${image}`, site.url).href;
 // Only well-formed IDs are injected into inline scripts.
 // Analytics only runs on the live build, not in `astro dev`.
 const gaId = import.meta.env.PROD && /^G-[A-Z0-9]+$/.test(site.gaId) ? site.gaId : '';
+const gadsId = import.meta.env.PROD && /^AW-\d{6,}$/.test(site.gadsId) ? site.gadsId : '';
+const gadsLabels = { generate_lead: /^[\w-]{6,}$/.test(site.gadsLeadLabel) ? site.gadsLeadLabel : '', contact_click: /^[\w-]{6,}$/.test(site.gadsContactLabel) ? site.gadsContactLabel : '' };
 const pixelId = import.meta.env.PROD && /^\d{5,20}$/.test(site.metaPixelId) ? site.metaPixelId : '';
 const orgSchema = {
 	'@context': 'https://schema.org',
@@ -85,6 +87,8 @@ const webSiteSchema = {
 			window.tgTrack = function (name, params) {
 				try {
 					if (window.gtag) window.gtag('event', name, params || {});
+					var ads = window.tgAds;
+					if (window.gtag && ads && ads.id && ads.labels[name]) window.gtag('event', 'conversion', { send_to: ads.id + '/' + ads.labels[name] });
 					if (window.fbq) {
 						var m = { generate_lead: 'Lead', contact_click: 'Contact' }[name];
 						if (m) window.fbq('track', m, params || {});
@@ -107,7 +111,7 @@ const webSiteSchema = {
 			});
 		</script>
 		{gaId && <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} is:inline />}
-		{gaId && <script is:inline define:vars={{ gaId }}>window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', gaId);</script>}
+		{gaId && <script is:inline define:vars={{ gaId, gadsId, gadsLabels }}>window.tgAds = { id: gadsId, labels: gadsLabels }; window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', gaId); if (gadsId) gtag('config', gadsId);</script>}
 		{pixelId && <script is:inline define:vars={{ pixelId }}>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', pixelId);fbq('track', 'PageView');</script>}
 	</head>
 	<body class:list={{ 'no-bar': hideContactBar }}>
