@@ -37,7 +37,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 			<p>Visit our showroom at {site.showroomName}: {site.addressDisplay}. Open {site.showroomHours}.</p>
 			<p><MapLink /></p>
 			<p>Serving Cavite, Laguna, Batangas, Rizal and Quezon.</p>
-			<p><a href={`${base}/contact`}>Get a quote</a></p>
+			<p class="quote"><a href={`${base}/contact`}>Get a quote</a></p>
 		</div>
 	</div>
 	<div class="container">
@@ -92,6 +92,30 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 	}
 	a {
 		color: var(--muted);
+	}
+	/* Link lists and lone links: 28px tall with a mouse, 44px on a phone. */
+	li a,
+	.copy a,
+	.quote a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 1.75rem;
+	}
+	@media (max-width: 759px) {
+		/* Wrap the lists into rows so 44px targets do not make the footer tall. */
+		ul {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0 1.5rem;
+		}
+		li {
+			margin-bottom: 0;
+		}
+		li a,
+		.copy a,
+		.quote a {
+			min-height: 2.75rem;
+		}
 	}
 	a:hover {
 		color: var(--accent);
