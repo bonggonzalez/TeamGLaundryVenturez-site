@@ -63,7 +63,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 	.grid {
 		display: grid;
 		gap: 2rem;
-		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		margin-bottom: 2.5rem;
+	}
+	/* The contact column needs room for six 44px icons on one row. */
+	@media (min-width: 640px) {
+		.grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	@media (min-width: 1100px) {
+		.grid {
+			grid-template-columns: 1.3fr 0.8fr 1.1fr 1.4fr;
+		}
 	}
 	h2 {
 		font-family: var(--display);
