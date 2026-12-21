@@ -30,7 +30,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 			align-items: center;
 			gap: 0;
 			padding: 0.25rem;
-			background: #fff;
+			background: var(--bg);
 			--ci-size: 2.75rem;
 		}
 		/* Facebook stays in the footer; the bar keeps room for 44px targets. */
@@ -43,7 +43,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 			display: grid;
 			place-items: center;
 			text-align: center;
-			background: #fff;
+			background: var(--bg);
 			color: var(--accent-strong);
 			font-weight: 700;
 			font-size: 0.95rem;
@@ -51,7 +51,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		}
 		.contact-bar > a.quote {
 			background: var(--accent);
-			color: #fff;
+			color: var(--on-accent);
 		}
 		:global(body) {
 			padding-bottom: 3.75rem;

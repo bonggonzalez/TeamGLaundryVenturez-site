@@ -257,7 +257,7 @@ const channels = [
 		font-size: 1.0625rem;
 		font-weight: 400;
 		color: var(--text);
-		background: #fff;
+		background: var(--bg);
 		border: 1px solid var(--muted);
 		border-radius: 0.5rem;
 		padding: 0.75rem 0.9rem;
@@ -275,21 +275,21 @@ const channels = [
 		border-color: var(--accent);
 	}
 	input[aria-invalid='true'] {
-		border-color: #b3261e;
+		border-color: var(--error);
 		border-width: 2px;
 		padding: calc(0.75rem - 1px) calc(0.9rem - 1px);
 	}
 	.field-error {
 		margin: 0;
-		color: #b3261e;
+		color: var(--error);
 		font-size: 0.95rem;
 		font-weight: 600;
 	}
 	.form-error {
 		padding: 0.75rem 1rem;
-		border: 2px solid #b3261e;
+		border: 2px solid var(--error);
 		border-radius: 0.5rem;
-		color: #b3261e;
+		color: var(--error);
 		font-weight: 600;
 	}
 	.privacy {
@@ -321,7 +321,7 @@ const channels = [
 	}
 	.sent {
 		padding: 1.75rem;
-		border: 1px solid #11643a;
+		border: 1px solid var(--success);
 		border-radius: 0.5rem;
 	}
 	.sent h3 {
@@ -331,7 +331,7 @@ const channels = [
 		font-size: 1.5rem;
 		line-height: 1.2;
 		margin: 0 0 0.75rem;
-		color: #11643a;
+		color: var(--success);
 	}
 	.sent p {
 		margin: 0 0 0.75rem;

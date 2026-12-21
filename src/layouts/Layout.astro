@@ -153,6 +153,9 @@ const webSiteSchema = {
 		--accent-strong: #1740b3;
 		--navy: #04101f; /* brand navy from the TG mark; used for dark bands */
 		--tint: #e8f3ff;
+		--on-accent: #ffffff;
+		--error: #b3261e;
+		--success: #11643a;
 		--display: 'Bricolage Grotesque', system-ui, sans-serif;
 	}
 	*,
@@ -210,12 +213,12 @@ const webSiteSchema = {
 	}
 	::selection {
 		background: var(--accent);
-		color: #fff;
+		color: var(--on-accent);
 	}
 	:focus-visible {
 		outline: 3px solid var(--accent);
 		outline-offset: 3px;
-		border-radius: 4px;
+		border-radius: 0.5rem;
 	}
 	img {
 		max-width: 100%;
@@ -228,7 +231,7 @@ const webSiteSchema = {
 		z-index: 100;
 		padding: 0.75rem 1.1rem;
 		background: var(--accent);
-		color: #fff;
+		color: var(--on-accent);
 		font-weight: 600;
 		text-decoration: none;
 		border-radius: 0.5rem;
@@ -355,7 +358,7 @@ const webSiteSchema = {
 	.btn {
 		display: inline-block;
 		background: var(--accent);
-		color: #fff;
+		color: var(--on-accent);
 		font-weight: 600;
 		font-size: 1.05rem;
 		text-decoration: none;
@@ -377,7 +380,7 @@ const webSiteSchema = {
 		position: relative;
 		overflow: hidden;
 		background: var(--navy);
-		color: #fff;
+		color: var(--on-accent);
 		padding-block: clamp(3rem, 8vw, 5.5rem);
 		margin-top: clamp(2.5rem, 6vw, 4.5rem);
 	}
@@ -392,7 +395,7 @@ const webSiteSchema = {
 		margin: 0 0 1.5rem;
 	}
 	.closing .btn {
-		background: #fff;
+		background: var(--bg);
 		color: var(--accent-strong);
 		box-shadow: 0 8px 22px rgba(4, 12, 40, 0.3);
 	}
@@ -400,6 +403,6 @@ const webSiteSchema = {
 		background: var(--tint);
 	}
 	.closing .btn:focus-visible {
-		outline-color: #fff;
+		outline-color: var(--on-accent);
 	}
 </style>
