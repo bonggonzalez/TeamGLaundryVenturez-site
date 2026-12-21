@@ -8,19 +8,16 @@ const before = [
 		key: 'design',
 		title: 'Design',
 		text: 'We plan the layout around your space, your volume and your customers, before anything is built. Already running a laundry? We also review your existing layout.',
-		cta: 'Ask about design',
 	},
 	{
 		key: 'construction',
 		title: 'Construction',
 		text: 'We plan the build-out together with the equipment, so the two fit from day one.',
-		cta: 'Ask about construction',
 	},
 	{
 		key: 'installation',
 		title: 'Equipment installation',
 		text: 'Samsung professional equipment, installed by the team that supplies it.',
-		cta: 'Ask about installation',
 	},
 ];
 const after = [
@@ -28,37 +25,16 @@ const after = [
 		key: 'maintenance',
 		title: 'Maintenance',
 		text: 'Ongoing service after opening day, so your machines keep running.',
-		cta: 'Ask about maintenance',
 	},
 	{
 		key: 'pos',
 		title: 'Point-of-sale systems',
 		text: 'Set up to take payment and track sales the way your laundry runs.',
-		cta: 'Ask about point-of-sale',
 	},
 	{
 		key: 'consultation',
 		title: 'Business and marketing consultation',
 		text: 'Practical advice on running and promoting your laundry, including running laundry in-house for hotels, BnBs and inns.',
-		cta: 'Ask about consultation',
-	},
-];
-const steps = [
-	{
-		title: 'Tell us your plan',
-		text: 'Send the form, or call, text or message us. Share your space, your plan and your target opening date.',
-	},
-	{
-		title: 'Free site visit',
-		text: 'We visit your site, assess your layout and check whether you need utility work. There is no obligation.',
-	},
-	{
-		title: 'Written quote',
-		text: 'After the visit you receive a written quote with the final figures.',
-	},
-	{
-		title: 'Contract and build',
-		text: 'Once you are ready, we sign a contract and your scope of work (the list of what we will do), and we move on to building and installing.',
 	},
 ];
 const included = [
@@ -97,15 +73,14 @@ const excluded = [
 						<h3>{s.title}</h3>
 						<div>
 							<p>{s.text}</p>
-							<a href={`${contact}?interest=${s.key}`} data-ga-event="quote_cta_click" data-ga-label={s.key} data-ga-location="before_opening">
-								{s.cta}
-								<span aria-hidden="true"> &rarr;</span>
-							</a>
 						</div>
 					</li>
 				))
 			}
 		</ul>
+		<p class="group-cta">
+			<a href={`${contact}?interest=design`} data-ga-event="quote_cta_click" data-ga-label="design" data-ga-location="before_opening">Ask us about these<span aria-hidden="true"> &rarr;</span></a>
+		</p>
 	</section>
 
 	<section class="band" aria-labelledby="post">
@@ -117,15 +92,14 @@ const excluded = [
 						<h3>{s.title}</h3>
 						<div>
 							<p>{s.text}</p>
-							<a href={`${contact}?interest=${s.key}`} data-ga-event="quote_cta_click" data-ga-label={s.key} data-ga-location="after_opening">
-								{s.cta}
-								<span aria-hidden="true"> &rarr;</span>
-							</a>
 						</div>
 					</li>
 				))
 			}
 		</ul>
+		<p class="group-cta">
+			<a href={`${contact}?interest=maintenance`} data-ga-event="quote_cta_click" data-ga-label="maintenance" data-ga-location="after_opening">Ask us about these<span aria-hidden="true"> &rarr;</span></a>
+		</p>
 	</section>
 
 	<section class="band" aria-labelledby="inst">
@@ -154,25 +128,8 @@ const excluded = [
 			</li>
 		</ul>
 		<p class="est">
-			The figures here are starting points, and your signed scope of work confirms the final figures. See our{' '}
-			<a href={`${base}/packages`}>packages</a> for set prices or the <a href={`${base}/faq`}>FAQ</a> for more answers.
+			Figures are starting points. Your signed scope of work confirms the final price. Set prices are on <a href={`${base}/packages`}>Packages</a>.
 		</p>
-	</section>
-
-	<section class="band" aria-labelledby="how">
-		<h2 id="how">How an inquiry works</h2>
-		<ol class="rows">
-			{
-				steps.map((s) => (
-					<li>
-						<h3>{s.title}</h3>
-						<div>
-							<p>{s.text}</p>
-						</div>
-					</li>
-				))
-			}
-		</ol>
 	</section>
 
 	<Fragment slot="after">
@@ -193,6 +150,18 @@ const excluded = [
 		margin-top: 0.25rem;
 	}
 	.rows a span {
+		margin-left: 0.35em;
+	}
+	.group-cta {
+		margin: 1.5rem 0 0;
+	}
+	.group-cta a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-weight: 600;
+	}
+	.group-cta a span {
 		margin-left: 0.35em;
 	}
 	.rows p,

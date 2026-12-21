@@ -15,25 +15,19 @@ const groups = [
 		items: [
 			{
 				q: 'How much does it cost?',
-				a: 'Our packages start at ₱240,000 per set of one 18 kg washer and one 14 kg gas dryer, with basic installation included. You can buy a single set or a package of 2 to 5 sets. If your site needs utility work, add from about ₱60,000. Your written quotation, prepared after the free site visit, confirms the final price.',
+				a: 'Our packages start at ₱240,000 per set of one 18 kg washer and one 14 kg gas dryer, with basic installation included. You can buy one set or 2 to 5, and add more later. Utility work, if your site needs it, is optional: from about ₱60,000. Your written quotation, prepared after the free site visit, confirms the final price.',
 				links: [
 					{ t: 'See the packages', href: packages },
 					{ t: 'Get a quote', href: `${contact}?for=start`, track: true },
 				],
 			},
 			{
-				q: 'Do I have to pay for the optional utility work?',
-				a: 'No. They are optional, from about ₱60,000, for the basic electrical, plumbing and vent work needed to set up and test the equipment. We confirm your price in your signed scope of work (the list of what we will do) after the site visit.',
-				links: [{ t: 'See what installation covers', href: `${services}#inst` }],
-			},
-			{
-				q: 'Can I pay through bank financing?',
-				a: 'Yes. Financing is available through our partner banks (CHIB, AUB, BDO and BPI), subject to bank approval. Terms are set by the banks and may change.',
-				links: [{ t: 'Ask us about financing', href: contact, track: true }],
-			},
-			{
-				q: 'How does payment work?',
-				a: 'You pay in full before delivery, with no reservation fee or down payment. Your quotation shows the exact amount. Bank financing is available if you prefer it, subject to bank approval.',
+				q: 'How do I pay?',
+				a: 'You pay in full before delivery, with no reservation fee or down payment. Bank financing is available through our partner banks (CHIB, AUB, BDO and BPI), subject to bank approval. Terms are set by the banks and may change.',
+				links: [
+					{ t: 'See how you pay', href: `${base}/costs#pay-title` },
+					{ t: 'Ask us about financing', href: contact, track: true },
+				],
 			},
 		],
 	},
@@ -42,27 +36,25 @@ const groups = [
 		title: 'Getting started',
 		items: [
 			{
-				q: 'Who is TeamG Venturez?',
-				a: 'We are an authorized Samsung Professional Laundry dealer in Calabarzon. We also design, build, install and maintain laundry operations.',
+				q: 'Who are you, and what do you do?',
+				a: 'We are an authorized Samsung Professional Laundry dealer in Calabarzon. We also design, build, install and maintain laundry operations, set up point-of-sale systems, and offer business and marketing consultation. You can also buy just the equipment: tell us what you need and we will confirm models and availability.',
+				links: [
+					{ t: 'See our services', href: services },
+					{ t: 'Ask about models and availability', href: `${contact}?interest=equipment`, track: true },
+				],
 			},
 			{
-				q: 'Where is your showroom?',
-				a: 'You can visit us at Jumpin Wash, 333 Luksuhin Ibaba, Alfonso, Cavite 4123. Showroom hours are 9AM to 5PM. Message us first so we can make sure someone is ready to meet you.',
+				q: 'Where are you, and where do you work?',
+				a: 'Our showroom is at Jumpin Wash, 333 Luksuhin Ibaba, Alfonso, Cavite 4123, open 9AM to 5PM. Message us first so someone is ready to meet you. We serve Cavite, Laguna, Batangas, Rizal and Quezon.',
 				links: [{ t: 'Message us before you visit', href: `${contact}?for=showroom`, track: true }],
 			},
-			{ q: 'What areas do you cover?', a: 'Calabarzon: Cavite, Laguna, Batangas, Rizal and Quezon.' },
 			{
 				q: 'What do I need to start a laundry business?',
-				a: 'A plan, a space and equipment. We help with all three: layout design, construction, Samsung equipment, point-of-sale and business guidance. Tell us where you are and we will advise on the next step.',
+				a: 'A plan, a space and equipment. We help with all three: layout design, construction, Samsung equipment, point-of-sale and business guidance. You can begin with one set and add more as you grow. Tell us where you are and we will advise on the next step.',
 				links: [
 					{ t: 'See the packages', href: packages },
 					{ t: 'Tell us your plan', href: `${contact}?for=start`, track: true },
 				],
-			},
-			{
-				q: 'Can I start small and expand later?',
-				a: 'Yes. You can begin with a single set and add more as your business grows.',
-				links: [{ t: 'See the packages', href: packages }],
 			},
 			{
 				q: 'How many loads can a package handle in a day?',
@@ -77,11 +69,6 @@ const groups = [
 					{ t: 'Plan hotel laundry with us', href: `${contact}?for=hotel`, track: true },
 				],
 			},
-			{
-				q: 'Do you only sell machines?',
-				a: 'No. We help with design, construction, installation and maintenance. We also set up point-of-sale systems and offer business and marketing consultation.',
-				links: [{ t: 'See our services', href: services }],
-			},
 		],
 	},
 	{
@@ -90,12 +77,12 @@ const groups = [
 		items: [
 			{
 				q: 'What does basic installation cover?',
-				a: 'Included: water supply, drainage, electrical connections, the gas dryer connection and leak test, dryer exhaust and ducting (the vent pipe that carries hot air outside), commissioning (final setup and checks) and basic training. Not included: civil works such as masonry and concrete, major electrical upgrades, permits, the LPG tank, supply and regulator, and structural changes.',
-				links: [{ t: 'See what installation covers', href: `${services}#inst` }],
+				a: 'Water, drainage and electrical connections, the gas dryer connection and leak test, the dryer vent pipe, and final setup with basic training. Civil works, major electrical upgrades, permits and the LPG tank, supply and regulator are not included.',
+				links: [{ t: 'See the full list', href: `${services}#inst` }],
 			},
 			{
 				q: 'Do I need LPG?',
-				a: 'Yes. Our professional dryer is a gas dryer that runs on LPG. We prepare the gas line and connection as part of installation. You arrange the LPG tank, supply and regulator with an LPG provider.',
+				a: 'Yes. Our professional dryer is a gas dryer that runs on LPG. We prepare the gas line and connection. You arrange the tank, supply and regulator with an LPG provider.',
 				links: [{ t: 'Read about the LPG setup', href: `${products}#lpg` }],
 			},
 			{
@@ -109,24 +96,9 @@ const groups = [
 				links: [{ t: 'See stacking details', href: `${products}#fit` }],
 			},
 			{
-				q: 'Can I add my own auto-dosing detergent system?',
-				a: 'Yes. You can connect a third-party auto-dosing detergent system to the washers.',
+				q: 'Can it work with my payment system, detergent dosing and software?',
+				a: 'Yes. It works with coin, card, RFID and QR code payment systems, which are sold separately. You can add a third-party auto-dosing detergent system. For management software, Samsung provides protocol information (the technical details your software needs to connect) and help to integrate. Tell us what you use.',
 				links: [{ t: 'See machine features', href: `${products}#feat` }],
-			},
-			{
-				q: 'Can the machines work with my existing management software?',
-				a: 'Yes. Samsung provides product protocol information (the technical details your software needs to connect) and assistance to integrate with your current software. Tell us what you use and we will help with the next step.',
-				links: [{ t: 'See machine features', href: `${products}#feat` }],
-			},
-			{
-				q: 'What payment systems can I use?',
-				a: 'Coin, card, RFID, QR code and credit card systems. Payment systems and coin exchangers are sold separately.',
-				links: [{ t: 'See machine features', href: `${products}#feat` }],
-			},
-			{
-				q: 'Can I buy just the equipment?',
-				a: 'Yes, you can buy just the equipment from us. Tell us what you need and we will confirm models and availability.',
-				links: [{ t: 'Ask about models and availability', href: `${contact}?interest=equipment`, track: true }],
 			},
 		],
 	},
@@ -140,14 +112,9 @@ const groups = [
 				links: [{ t: 'Ask about service and warranty', href: `${contact}?for=service`, track: true }],
 			},
 			{
-				q: 'Who installs and supports the equipment after the sale?',
-				a: 'We do. We install the equipment we distribute and look after it with ongoing maintenance, service, parts, technical help and training.',
-				links: [{ t: 'Request service', href: `${contact}?for=service`, track: true }],
-			},
-			{
-				q: 'Do you stock spare parts?',
-				a: 'Yes. We stock genuine Samsung spare parts at our showroom in Alfonso, Cavite. Message us with your machine model and the part you need.',
-				links: [{ t: 'Ask about spare parts', href: `${contact}?for=service`, track: true }],
+				q: 'Who supports the equipment after the sale?',
+				a: 'We do. We install the equipment we distribute and look after it with ongoing maintenance, service, technical help and training. We stock genuine Samsung spare parts at our showroom in Alfonso, Cavite. Message us your machine model and the part you need.',
+				links: [{ t: 'Request service or parts', href: `${contact}?for=service`, track: true }],
 			},
 			{
 				q: 'What is Samsung Care+?',
@@ -161,19 +128,14 @@ const groups = [
 		title: 'Site visit, quote and timing',
 		items: [
 			{
-				q: 'Is the site visit free?',
-				a: 'Yes. The site visit and layout check are free, with no obligation to buy.',
+				q: 'Is the site visit free, and how do I get a quote?',
+				a: 'Yes. The site visit and layout check are free, with no obligation to buy. Send us a request with your space, your plan and what you want to run. We arrange the visit, then prepare your written quotation.',
 				links: [{ t: 'Request your free site visit', href: contact, track: true }],
 			},
 			{
-				q: 'How do I get a quote?',
-				a: 'Send us a request. Tell us your space, your plan and what you want to run. We will arrange your free site visit, then prepare your written quotation.',
-				links: [{ t: 'Get a quote', href: contact, track: true }],
-			},
-			{
 				q: 'How long does a project take?',
-				a: 'Counting from your inquiry, the usual order is: site visit and layout check in days 2 to 5, then quotation and contract in days 5 to 7. Site preparation takes weeks 2 to 3. Delivery, installation and testing take 3 to 5 days, and training and handover take 1 to 2 days. Optional utility work can add 1 to 3 weeks. We confirm your timeline after the site visit, because it depends on how ready your site is, permits and stock.',
-				links: [{ t: 'See how an inquiry works', href: `${services}#how` }],
+				a: 'Counting from your inquiry: site visit and layout check in days 2 to 5, quotation and contract in days 5 to 7, and site preparation in weeks 2 to 3. Delivery, installation and testing take 3 to 5 days, and training and handover 1 to 2 days. Optional utility work can add 1 to 3 weeks. We confirm your timeline at the site visit, because it depends on your site, permits and stock.',
+				links: [{ t: 'See the four steps', href: `${base}/#how` }],
 			},
 		],
 	},

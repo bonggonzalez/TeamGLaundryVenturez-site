@@ -10,36 +10,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const contact = `${base}/contact`;
 const hotelContact = `${contact}?for=hotel`;
 
-// Everything below is already published elsewhere on the site (Services, Products, FAQ). No new claims.
-const doItems = [
-	{ title: 'Laundry layout planned for your property', text: 'We plan the layout around your space and the laundry your rooms produce, before anything is built.' },
-	{ title: 'Construction coordinated with your equipment plan', text: 'We plan the build-out together with the equipment, so the two fit from day one.' },
-	{ title: 'Samsung equipment installed and maintained by our team', text: 'Installed by the team that supplies it, then looked after with ongoing maintenance, service and genuine Samsung spare parts.' },
-	{ title: 'Business consultation for running laundry in-house', text: 'Practical advice on running laundry in-house for hotels, BnBs and inns.' },
-];
+// Everything below is already published elsewhere on the site (Services, Products, Costs). No new claims.
+// Hotels keeps the sizer and one line each; the full pages hold the detail.
 const fit = [
 	'The 18 kg washer fits a king-size duvet in one load and washes it in 36 minutes.*',
-	'The 14 kg gas dryer dries a load in 45 minutes.',
-	'Stack a dryer on top of a washer to save floor space. Stacking needs two Samsung kits, and we confirm what you need when we plan your layout.',
-	'The dryer runs on LPG. Our installation prepares the gas line and connection, and you arrange the LPG tank, supply and regulator with an LPG provider.',
-];
-const questions = [
-	{
-		q: 'Can we start with one set?',
-		a: 'Yes. One set is one 18 kg washer and one 14 kg gas dryer, and you can add more later. Use the room tool above to see how much of a set your laundry would use.',
-	},
-	{
-		q: 'Do we need LPG?',
-		a: 'Yes. Our professional dryer is a gas dryer that runs on LPG. We prepare the gas line and connection as part of installation. You arrange the LPG tank, supply and regulator with an LPG provider.',
-	},
-	{
-		q: 'How long does a project take?',
-		a: 'Counting from your inquiry, the site visit is usually in days 2 to 5, and your quotation and contract by day 7. We confirm your full timeline after the site visit, because it depends on how ready your site is, permits and stock.',
-	},
-	{
-		q: 'Who looks after the machines after installation?',
-		a: 'We do, with ongoing maintenance, service, parts, technical help and training. Our washer and dryer sets come with a 2-year warranty, including free preventive maintenance during the warranty period.',
-	},
+	'The 14 kg gas dryer dries a load in 45 minutes, and can be stacked on a washer to save floor space.',
+	'The dryer runs on LPG. We prepare the gas line; you arrange the tank, supply and regulator.',
 ];
 ---
 
@@ -50,16 +26,13 @@ const questions = [
 	<header class="page-head">
 		<h1>Your own laundry inside your hotel, BnB or inn</h1>
 		<p>
-			Best if you own or manage the property. Enter your rooms to see how much laundry equipment you would need, then send the result to your owner or partners.
+			Enter your rooms to see how many sets you need, then send the result to your owner or partners.
 		</p>
 		<ShareBar location="hotels" title="In-house laundry for hotels, BnBs and inns, from TeamG Venturez" />
 	</header>
 
 	<section class="band tool" id="size" aria-labelledby="size-title">
 		<h2 id="size-title">Size your laundry by rooms</h2>
-		<p>
-			Enter your rooms, busy-night occupancy and kg of laundry per room, and we will show how much of each package your laundry would use.
-		</p>
 		<HotelSizer />
 		<p class="more">
 			<a data-ga-event="calculator_cta_click" data-ga-label="hotel" data-ga-location="calculator_result" href={hotelContact}>Plan my in-house laundry</a>
@@ -68,26 +41,20 @@ const questions = [
 
 	<section class="band" aria-labelledby="do-title">
 		<h2 id="do-title">What we do for your property</h2>
-		<ul class="rows">
-			{
-				doItems.map((i) => (
-					<li>
-						<h3>{i.title}</h3>
-						<p>{i.text}</p>
-					</li>
-				))
-			}
-		</ul>
+		<p>
+			We plan the layout and build-out around your equipment, then install and maintain it. We also advise on running laundry in-house. One team, before and after opening day.
+		</p>
+		<p class="more"><a href={`${base}/services`}>See all services</a></p>
 	</section>
 
 	<section class="band split" aria-labelledby="fit-title">
 		<div>
-			<h2 id="fit-title">Machines that suit a property</h2>
+			<h2 id="fit-title">The machines</h2>
 			<ul class="plain">
 				{fit.map((f) => <li>{f}</li>)}
 			</ul>
 			<p class="note">*Based on Samsung internal testing using a Normal cycle. Individual results may vary with actual load contents.</p>
-			<p class="more"><a href={`${base}/products`}>See the machines and full specifications</a></p>
+			<p class="more"><a href={`${base}/products`}>See full specifications</a></p>
 		</div>
 		<figure class="photo">
 			<Image
@@ -102,26 +69,12 @@ const questions = [
 
 	<section class="band" aria-labelledby="cost-title">
 		<h2 id="cost-title">What it costs</h2>
-		<p>From {peso(perSet)} per set, with basic installation included. Utility work, if your site needs it, is extra: from about {peso(utility)}. How you pay, and how bank financing works, is on the Costs page.</p>
+		<p>From {peso(perSet)} per set, with basic installation. Start with one set and add more later. Utility work, if your site needs it, is extra: from about {peso(utility)}.</p>
 		<p class="more">
-			<a href={`${base}/costs`}>See the full cost to open, with a budget tool</a>
+			<a href={`${base}/costs`}>How you pay, and a budget tool</a>
 			<a href={`${base}/packages`}>Compare packages</a>
+			<a href={`${base}/faq`}>Read the FAQ</a>
 		</p>
-	</section>
-
-	<section class="band" aria-labelledby="q-title">
-		<h2 id="q-title">Questions hotel owners ask</h2>
-		<div class="faq">
-			{
-				questions.map((f) => (
-					<details>
-						<summary>{f.q}</summary>
-						<p>{f.a}</p>
-					</details>
-				))
-			}
-		</div>
-		<p class="more"><a href={`${base}/faq`}>Read all the questions</a></p>
 	</section>
 
 	<Fragment slot="after">
@@ -163,26 +116,5 @@ const questions = [
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
-	}
-	.faq {
-		max-width: 52rem;
-		margin-bottom: 1rem;
-		border-bottom: 1px solid var(--border);
-	}
-	.faq details {
-		border-top: 1px solid var(--border);
-	}
-	.faq summary {
-		display: flex;
-		align-items: center;
-		min-height: 3.25rem;
-		padding-block: 0.5rem;
-		cursor: pointer;
-		font-weight: 600;
-	}
-	.faq details p {
-		margin: 0 0 1rem;
-		color: var(--muted);
-		max-width: 60ch;
 	}
 </style>
