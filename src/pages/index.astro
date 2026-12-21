@@ -39,12 +39,13 @@ const audiences = [
 					One 18 kg washer and one 14 kg gas dryer, with basic installation included.
 				</p>
 				<p class="note">
-					Utility work, if your site needs it, adds from about ₱60,000. The site visit is free with no obligation, and your written quote confirms the final price.
+					Utility work, if your site needs it, adds from about ₱60,000. Your written quote confirms the final price.
 				</p>
 				<div class="actions">
 					<a class="btn" href={contact}>Get a quote</a>
 					<a class="link" href={`${base}/packages`}>Compare packages</a>
 				</div>
+				<p class="reassure">Free site visit, no obligation.</p>
 			</div>
 			<figure class="machines">
 				<Image
@@ -54,7 +55,7 @@ const audiences = [
 					sizes="(min-width: 960px) 40vw, 90vw"
 					loading="eager"
 				/>
-				<figcaption>Our showroom in Alfonso, Cavite.</figcaption>
+				<figcaption><a href="#showroom">See it in person at our Alfonso, Cavite showroom</a></figcaption>
 			</figure>
 		</div>
 	</section>
@@ -65,6 +66,9 @@ const audiences = [
 			<div>
 				<Image class="sam" src={samsung} alt="Samsung Professional Laundry" height={80} />
 				<p>
+					Buying direct means one team for your machines and your service. We stock genuine Samsung spare parts at our showroom, and you pay in full before delivery, with no reservation fee or down payment.
+				</p>
+				<p class="claim-spec">
 					Samsung professional machines are built for daily loads: main parts are tested to 30,000 cycles, with an inverter direct-drive motor and a stainless steel drum.
 				</p>
 				<ul class="provinces" aria-label="Provinces covered">
@@ -91,6 +95,10 @@ const audiences = [
 					))
 				}
 			</ul>
+			<p class="five-sets">
+				Planning a bigger laundry? A 5-set package starts at ₱1,200,000.
+				<a href={`${base}/packages#sets`}>See the 5-set package<span aria-hidden="true"> &rarr;</span></a>
+			</p>
 			<div class="existing">
 				<h3>Already our customer?</h3>
 				<div>
@@ -131,7 +139,7 @@ const audiences = [
 		</div>
 	</section>
 
-	<section class="showroom" aria-labelledby="show-title">
+	<section class="showroom" id="showroom" aria-labelledby="show-title">
 		<div class="container">
 			<div class="visit-grid">
 				<h2 id="show-title">Visit our Samsung showroom in Alfonso, Cavite</h2>
@@ -506,6 +514,40 @@ const audiences = [
 	.go span {
 		margin-left: 0.35em;
 	}
+	.five-sets {
+		margin: 0;
+		padding-top: 1.25rem;
+		color: var(--muted);
+	}
+	.five-sets a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-weight: 600;
+		color: var(--accent-strong);
+		text-underline-offset: 0.3em;
+	}
+	/* The carousel carries this offer from 760px up; phones get the line above. */
+	@media (min-width: 760px) {
+		.five-sets {
+			display: none;
+		}
+	}
+	.reassure {
+		margin: 0.75rem 0 0;
+		font-size: var(--fs-label);
+		color: var(--muted);
+	}
+	.machines figcaption a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		color: var(--muted);
+		text-underline-offset: 0.25em;
+	}
+	.machines figcaption a:hover {
+		color: var(--accent-strong);
+	}
 	.existing {
 		display: grid;
 		gap: 0.25rem 2rem;
@@ -513,6 +555,11 @@ const audiences = [
 	}
 	.existing p {
 		max-width: 38rem;
+		font-size: var(--fs-label);
+	}
+	.existing h3 {
+		font-size: var(--fs-title-sm);
+		color: var(--muted);
 	}
 	@media (min-width: 860px) {
 		.aud-list {
