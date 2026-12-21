@@ -116,9 +116,9 @@ const scenarios = [
 					<input id="c-days" type="number" inputmode="numeric" min="1" max="31" step="1" value="30" />
 				</div>
 				<div class="field">
-					<label for="c-own">Your own loads a day <span class="hint">(optional)</span></label>
+					<label for="c-own">Your own loads a day</label>
 					<input id="c-own" type="number" inputmode="numeric" min="1" step="1" placeholder="Loads you expect" aria-describedby="c-own-help" />
-					<p class="help" id="c-own-help">Already run a shop? Use your real busy-day count.</p>
+					<p class="help" id="c-own-help">Optional. Already run a shop? Use your real busy-day count.</p>
 				</div>
 			</form>
 			<div aria-live="polite">
@@ -355,10 +355,6 @@ const scenarios = [
 		color: var(--muted);
 		max-width: 28ch;
 	}
-	.hint {
-		font-weight: 400;
-		color: var(--muted);
-	}
 	.toollink {
 		display: flex;
 		flex-wrap: wrap;
@@ -376,7 +372,7 @@ const scenarios = [
 	.field {
 		display: grid;
 		gap: 0.4rem;
-		align-content: end;
+		align-content: start;
 	}
 	label {
 		font-weight: 600;
@@ -404,7 +400,7 @@ const scenarios = [
 		border-color: var(--accent);
 	}
 	.calc-form .field {
-		align-content: end;
+		align-content: start;
 	}
 	.calc .fine {
 		margin: 0 0 1.5rem;
