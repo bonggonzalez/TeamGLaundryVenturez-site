@@ -53,7 +53,7 @@ const audiences = [
 					sizes="(min-width: 960px) 40vw, 90vw"
 					loading="eager"
 				/>
-				<figcaption><a href="#showroom">See it in person at our Alfonso, Cavite showroom<span aria-hidden="true"> &rarr;</span></a></figcaption>
+				<figcaption><a href="#showroom">See it in person at our Alfonso, Cavite <span class="nw">showroom<span aria-hidden="true"> &rarr;</span></span></a></figcaption>
 			</figure>
 		</div>
 	</section>
@@ -63,15 +63,24 @@ const audiences = [
 			<div class="visit-grid">
 				<h2 id="show-title">Visit our Samsung showroom in Alfonso, Cavite</h2>
 				<div>
-					<p>
-						See the machines in person and talk to us about your plan. {site.showroomName}, {site.addressDisplay}. Showroom hours are {site.showroomHours}. Message us first so someone is ready to meet you. We stock genuine Samsung spare parts here, and we serve:
-					</p>
-					<ul class="provinces" aria-label="Provinces we serve">
-						{provinces.map((p) => <li>{p}</li>)}
-					</ul>
+					<p class="visit-lead">See the machines in person and talk to us about your plan.</p>
+					<dl class="facts">
+						<div><dt>Address</dt><dd>{site.showroomName}, {site.addressDisplay}</dd></div>
+						<div><dt>Hours</dt><dd>{site.showroomHours}</dd></div>
+						<div><dt>Visiting</dt><dd>Message us first so someone is ready to meet you.</dd></div>
+						<div><dt>In stock</dt><dd>Genuine Samsung spare parts</dd></div>
+						<div>
+							<dt>We serve</dt>
+							<dd>
+								<ul class="provinces" aria-label="Provinces we serve">
+									{provinces.map((p) => <li>{p}</li>)}
+								</ul>
+							</dd>
+						</div>
+					</dl>
 					<p class="map"><MapLink /></p>
 					<a class="go" href={`${contact}?for=showroom`} data-track="quote">
-						Request a showroom demo
+						Message us before you visit
 						<span aria-hidden="true"> &rarr;</span>
 					</a>
 				</div>
@@ -149,7 +158,7 @@ const audiences = [
 			<h2 id="close-title">Let’s plan your laundry together</h2>
 			<p class="close-text">We supply the machines and stay with you after they are installed. The site visit is free, with no obligation.</p>
 			<div class="close-actions">
-				<a class="btn on-dark" href={contact}>Get a quote</a>
+				<a class="btn on-dark" href={contact}>Book a free site visit</a>
 				<a class="close-call" href={`tel:${site.phoneIntl}`}>Or call {site.phoneDisplay}</a>
 			</div>
 		</div>
@@ -307,6 +316,16 @@ const audiences = [
 		color: var(--muted);
 		margin-top: 0.5rem;
 	}
+	@media (max-width: 959px) {
+		.hero-grid {
+			gap: 1.75rem;
+		}
+		.machines img {
+			aspect-ratio: 16 / 10;
+			object-fit: cover;
+			object-position: center 35%;
+		}
+	}
 	@media (min-width: 960px) {
 		.hero-grid {
 			grid-template-columns: 1.15fr 1fr;
@@ -377,12 +396,16 @@ const audiences = [
 	.how-list h3::before {
 		content: counter(step);
 		display: inline-block;
-		min-width: 1.5rem;
-		font-family: 'Hanken Grotesk', system-ui, sans-serif;
-		font-size: var(--fs-label);
-		font-weight: 600;
-		letter-spacing: 0;
+		min-width: 2.25rem;
+		font-family: var(--display);
+		font-size: var(--fs-title-lg);
+		font-weight: 800;
+		letter-spacing: -0.02em;
 		color: var(--muted);
+	}
+	/* Step 2, the free site visit, is the way in. */
+	.how-list li:nth-child(2) h3::before {
+		color: var(--accent-strong);
 	}
 	.how-list p {
 		margin: 0;
@@ -499,6 +522,42 @@ const audiences = [
 	}
 	.showroom :global(.maplink) {
 		min-height: 2.75rem;
+	}
+	.visit-lead {
+		margin: 0 0 0.5rem;
+	}
+	.facts {
+		margin: 0 0 0.75rem;
+	}
+	.facts > div {
+		display: grid;
+		gap: 0.1rem 1.5rem;
+		padding-block: 0.7rem;
+		border-top: 1px solid var(--border);
+	}
+	.facts > div:last-child {
+		border-bottom: 1px solid var(--border);
+	}
+	.facts dt {
+		font-size: var(--fs-label);
+		font-weight: 700;
+		color: var(--text);
+	}
+	.facts dd {
+		margin: 0;
+		color: var(--muted);
+	}
+	@media (min-width: 560px) {
+		.facts > div {
+			grid-template-columns: 7rem 1fr;
+		}
+	}
+	.facts .provinces {
+		font-size: var(--fs-label);
+		gap: 0.15rem 0.85rem;
+	}
+	.nw {
+		white-space: nowrap;
 	}
 	.shots {
 		display: grid;
