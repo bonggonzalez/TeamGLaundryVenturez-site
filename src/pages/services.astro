@@ -97,7 +97,7 @@ const excluded = [
 						<h3>{s.title}</h3>
 						<div>
 							<p>{s.text}</p>
-							<a href={`${contact}?interest=${s.key}`} data-track="quote">
+							<a href={`${contact}?interest=${s.key}`} data-ga-event="quote_cta_click" data-ga-label={s.key} data-ga-location="before_opening">
 								{s.cta}
 								<span aria-hidden="true"> &rarr;</span>
 							</a>
@@ -117,7 +117,7 @@ const excluded = [
 						<h3>{s.title}</h3>
 						<div>
 							<p>{s.text}</p>
-							<a href={`${contact}?interest=${s.key}`} data-track="quote">
+							<a href={`${contact}?interest=${s.key}`} data-ga-event="quote_cta_click" data-ga-label={s.key} data-ga-location="after_opening">
 								{s.cta}
 								<span aria-hidden="true"> &rarr;</span>
 							</a>

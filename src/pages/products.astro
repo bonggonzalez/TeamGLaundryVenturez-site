@@ -140,7 +140,7 @@ const machines = [
 		<p class="note">
 			*Based on Samsung internal testing using a Normal cycle. Individual results may vary with actual load contents. Payment systems and coin exchangers are sold separately. Product images are for illustration. Message us to confirm the current models, availability and pricing. See the <a href={`${base}/faq`}>FAQ</a> for more answers.
 		</p>
-		<a class="btn" href={`${contact}?interest=equipment`} data-track="quote">Ask about models and availability</a>
+		<a class="btn" href={`${contact}?interest=equipment`} data-ga-event="quote_cta_click" data-ga-label="equipment" data-ga-location="models">Ask about models and availability</a>
 	</section>
 
 	<section class="band" aria-labelledby="lpg">
@@ -185,7 +185,7 @@ const machines = [
 			<p>
 				Washers and dryers can be installed side by side or stacked. Stacking saves floor space, which helps in a shop, hotel or BnB. It needs Samsung’s top installation kit (SKK-BC) and display kit (SKK-CC1); we confirm both in your plan and quote.
 			</p>
-			<a class="btn" href={`${contact}?interest=design`} data-track="quote">Plan your layout with us</a>
+			<a class="btn" href={`${contact}?interest=design`} data-ga-event="quote_cta_click" data-ga-label="design" data-ga-location="layout">Plan your layout with us</a>
 		</div>
 		<figure class="photo">
 			<Image
@@ -202,7 +202,7 @@ const machines = [
 		<section class="closing" aria-labelledby="prod-close">
 			<div class="container">
 				<h2 id="prod-close">Not sure which machines fit your space and volume?</h2>
-				<ClosingActions href={`${contact}?interest=equipment`} track />
+				<ClosingActions href={`${contact}?interest=equipment`} />
 			</div>
 		</section>
 	</Fragment>

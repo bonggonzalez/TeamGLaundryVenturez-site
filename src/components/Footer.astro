@@ -7,6 +7,7 @@ import { navLinks, serviceLinks } from './nav-links';
 import ContactIcons from './ContactIcons.astro';
 import { site } from '../config/site';
 const year = new Date().getFullYear();
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
@@ -22,23 +23,23 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		<nav aria-label="Quick links">
 			<h2>Quick links</h2>
 			<ul>
-				{navLinks.map((l) => <li><a href={`${base}${l.href}`}>{l.label}</a></li>)}
+				{navLinks.map((l) => <li><a href={`${base}${l.href}`} data-ga-event="select_content" data-ga-label={`nav/${l.href === '/' ? 'home' : l.href.slice(1)}`} data-ga-location="footer">{l.label}</a></li>)}
 			</ul>
 		</nav>
 		<div>
 			<h2>What we do</h2>
 			<ul>
-				{serviceLinks.map((s) => <li><a href={`${base}/services`}>{s}</a></li>)}
+				{serviceLinks.map((s) => <li><a href={`${base}/services`} data-ga-event="select_content" data-ga-label={`service/${slug(s)}`} data-ga-location="footer">{s}</a></li>)}
 			</ul>
 		</div>
 		<div>
 			<h2>Contact</h2>
-			<ContactIcons size="sm" />
+			<ContactIcons size="sm" location="footer" />
 			<p>Visit our showroom at {site.showroomName}: {site.addressDisplay}. Open {site.showroomHours}.</p>
-			<p><MapLink /></p>
+			<p><MapLink location="footer" /></p>
 			<p>Serving Cavite, Laguna, Batangas, Rizal and Quezon.</p>
-			<p class="quote"><a href={`${base}/contact`}>Get a quote</a></p>
-			<p class="quote"><a href={`${base}/contact?for=service`}>Request service</a> if you are already our customer</p>
+			<p class="quote"><a href={`${base}/contact`} data-ga-event="quote_cta_click" data-ga-label="get_quote" data-ga-location="footer">Get a quote</a></p>
+			<p class="quote"><a href={`${base}/contact?for=service`} data-ga-event="quote_cta_click" data-ga-label="service" data-ga-location="footer">Request service</a> if you are already our customer</p>
 		</div>
 	</div>
 	<div class="container">

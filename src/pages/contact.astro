@@ -54,7 +54,9 @@ const channels = [
 					<li>
 						<a
 							href={c.href}
-							data-track={c.key}
+							data-ga-event="contact_click"
+							data-ga-label={c.key}
+							data-ga-location="contact_page"
 							rel={c.external ? 'noopener' : undefined}
 							target={c.external ? '_blank' : undefined}
 						>
@@ -65,7 +67,7 @@ const channels = [
 			}
 		</ul>
 		<p class="area">Visit our showroom at {site.showroomName}, {site.addressDisplay}. Showroom hours are {site.showroomHours}. We serve {provinces.join(', ')}.</p>
-		<p class="map"><MapLink /></p>
+		<p class="map"><MapLink location="contact_page" /></p>
 	</section>
 
 	<section class="band" aria-labelledby="inquiry">
@@ -377,6 +379,32 @@ const channels = [
 	const formError = document.getElementById('form-error');
 	const sent = document.getElementById('sent');
 
+	// Analytics: only fixed option ids are sent, never anything the visitor typed.
+	const INTEREST_IDS = {
+		'Samsung equipment': 'equipment',
+		'Design and construction': 'design_construction',
+		Installation: 'installation',
+		Maintenance: 'maintenance',
+		'Point-of-sale systems': 'pos',
+		'Business and marketing consultation': 'consultation',
+		'Not sure yet': 'not_sure',
+	};
+	const leadParams = (method) => {
+		const f = form.elements;
+		const p = { method, location: 'quote_form' };
+		if (/^[a-z_]+$/.test(f.role.value)) p.role = f.role.value;
+		if (Object.hasOwn(INTEREST_IDS, f.interest.value)) p.interest = INTEREST_IDS[f.interest.value];
+		if (pkg && /^[2-5]$/.test(pkg)) p.package = `${pkg}_set`;
+		return p;
+	};
+	form.addEventListener(
+		'focusin',
+		() => {
+			if (window.tgTrack) window.tgTrack('form_start', { location: 'quote_form' });
+		},
+		{ once: true }
+	);
+
 	// Mobile: a Philippine mobile number (0917..., 63917... or +63917...) or any international number starting with +.
 	const rules = {
 		first_name: { message: 'Add your first name.', ok: (v) => v.length > 0 },
@@ -455,7 +483,7 @@ const channels = [
 			];
 			const href = `mailto:${email}?subject=${encodeURIComponent('Quote request')}&body=${encodeURIComponent(lines.join('\n'))}`;
 			showFormError(`Opening your email app. You can also email ${email} or call or text ${phone}.`);
-			if (window.tgTrack) window.tgTrack('generate_lead', { method: 'email_fallback' });
+			if (window.tgTrack) window.tgTrack('generate_lead', leadParams('email_fallback'));
 			location.href = href;
 			return;
 		}
@@ -476,7 +504,7 @@ const channels = [
 			const data = await res.json().catch(() => null);
 			// Only a clear success counts; anything else keeps the form so the visitor can retry.
 			if (!res.ok || !data || (data.success !== true && data.success !== 'true')) throw new Error('not accepted');
-			if (window.tgTrack) window.tgTrack('generate_lead', { method: 'form' });
+			if (window.tgTrack) window.tgTrack('generate_lead', leadParams('form'));
 			form.reset();
 			form.hidden = true;
 			sent.hidden = false;

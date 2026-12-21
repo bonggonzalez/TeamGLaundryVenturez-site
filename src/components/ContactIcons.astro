@@ -6,8 +6,10 @@ import { site, chatChannels } from '../config/site';
 interface Props {
 	size?: 'sm' | 'md' | 'lg';
 	class?: string;
+	// Stable placement id sent as the GA4 `location` parameter.
+	location?: string;
 }
-const { size = 'md', class: className = '' } = Astro.props;
+const { size = 'md', class: className = '', location = 'page' } = Astro.props;
 
 const items = [
 	{ key: 'call', label: `Call or text ${site.phoneDisplay}`, href: `tel:${site.phoneIntl}` },
@@ -26,7 +28,9 @@ const items = [
 					href={i.href}
 					aria-label={i.label}
 					title={i.label}
-					data-track={i.key}
+					data-ga-event="contact_click"
+					data-ga-label={i.key}
+					data-ga-location={location}
 					rel={i.external ? 'noopener' : undefined}
 					target={i.external ? '_blank' : undefined}
 				>

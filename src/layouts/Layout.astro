@@ -84,9 +84,12 @@ const webSiteSchema = {
 		<script type="application/ld+json" set:html={JSON.stringify(webSiteSchema)} />
 		<slot name="head" />
 		<script is:inline>
+			// GA4 event helper. Ads and Meta conversions hang off generate_lead and contact_click.
 			window.tgTrack = function (name, params) {
 				try {
 					if (window.gtag) window.gtag('event', name, params || {});
+					// A visit to the Facebook page is not a contact attempt, so it never counts as an ad conversion.
+					if (params && params.method === 'facebook') return;
 					var ads = window.tgAds;
 					if (window.gtag && ads && ads.id && ads.labels[name]) window.gtag('event', 'conversion', { send_to: ads.id + '/' + ads.labels[name] });
 					if (window.fbq) {
@@ -95,19 +98,33 @@ const webSiteSchema = {
 					}
 				} catch (e) {}
 			};
+			// One delegated click listener for every marked element:
+			//   data-ga-event     GA4 event name
+			//   data-ga-label     stable id (never link text); becomes the parameter named in LABEL_PARAM
+			//   data-ga-location  where on the page the element sits, as a stable id
+			// It only reads attributes, never cancels or delays the click, and drops any value that is not a plain id.
+			var LABEL_PARAM = { contact_click: 'method', quote_cta_click: 'label', calculator_cta_click: 'tool', faq_open: 'item_id' };
+			var ID = /^[a-z0-9_-]{1,50}$/;
 			document.addEventListener('click', function (e) {
-				var a = e.target && e.target.closest ? e.target.closest('a') : null;
-				if (!a) return;
-				var h = a.getAttribute('href') || '';
-				var t = a.getAttribute('data-track') || '';
-				var method =
-					t ||
-					(h.indexOf('tel:') === 0 ? 'call' : h.indexOf('mailto:') === 0 ? 'email' : h.indexOf('viber:') === 0 ? 'viber' : h.indexOf('wa.me') > -1 ? 'whatsapp' : h.indexOf('m.me') > -1 ? 'messenger' : '');
-				if (method && method !== 'quote') {
-					window.tgTrack('contact_click', { method: method, page: location.pathname });
-				} else if (method === 'quote' || a.classList.contains('btn') || a.classList.contains('cta')) {
-					window.tgTrack('cta_click', { label: (a.textContent || '').trim(), page: location.pathname });
+				var el = e.target && e.target.closest ? e.target.closest('[data-ga-event]') : null;
+				if (!el) return;
+				// A click on an open FAQ summary closes it, which is not an "open".
+				if (el.tagName === 'SUMMARY' && el.parentNode && el.parentNode.open) return;
+				var name = el.getAttribute('data-ga-event');
+				var label = el.getAttribute('data-ga-label') || '';
+				var loc = el.getAttribute('data-ga-location') || '';
+				var params = {};
+				if (ID.test(loc)) params.location = loc;
+				if (name === 'select_content') {
+					var parts = label.split('/');
+					if (parts.length === 2 && ID.test(parts[0]) && ID.test(parts[1])) {
+						params.content_type = parts[0];
+						params.item_id = parts[1];
+					}
+				} else if (LABEL_PARAM[name] && ID.test(label)) {
+					params[LABEL_PARAM[name]] = label;
 				}
+				window.tgTrack(name, params);
 			});
 		</script>
 		{gaId && <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} is:inline />}

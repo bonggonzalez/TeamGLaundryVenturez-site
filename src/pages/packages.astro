@@ -55,7 +55,7 @@ const hospitality = {
 		</p>
 		<p class="lede">
 			{`Buying one set? It is ${peso(perSet)}: ${oneSet.wall} of equipment width, and in a 12-hour day ${oneSet.wash} wash and ${oneSet.dry} dry cycles, up to ${oneSet.kg} kg dry.`}{' '}
-			<a data-track="quote" href={`${contact}?for=start&package=1`}>Ask about 1 set</a>.
+			<a data-ga-event="quote_cta_click" data-ga-label="package_1" data-ga-location="packages" href={`${contact}?for=start&package=1`}>Ask about 1 set</a>.
 		</p>
 		<figure class="machines">
 			<Image
@@ -191,7 +191,7 @@ const hospitality = {
 				How we work this out: one finished load counts as one dry cycle, because the dryer is the slower step. We show a quarter, half and three quarters of a package's daily dry cycles. These are sales, not profit: LPG, water, electricity, rent, staff, detergent and permits come out of them, and your real results depend on your customers and site.
 			</p>
 			<p class="more">
-				<a id="calc-cta" data-track="quote" data-base={`${contact}?for=start&package=`} href={`${contact}?for=start`}>
+				<a id="calc-cta" data-ga-event="calculator_cta_click" data-ga-label="sales" data-ga-location="calculator_result" data-base={`${contact}?for=start&package=`} href={`${contact}?for=start`}>
 					Message us and we will walk you through your numbers
 				</a>
 			</p>
@@ -269,7 +269,7 @@ const hospitality = {
 				How we work this out: your daily laundry is rooms × busy-night occupancy × kg per room, and we count each dry load as a full 14 kg. Loads that are not full need more cycles, so real use will run higher than these shares. Your site visit confirms the number of sets, the layout and the utilities.
 			</p>
 		</div>
-		<p class="more"><a data-track="quote" href={`${contact}?for=hotel`}>Plan my in-house laundry</a></p>
+		<p class="more"><a data-ga-event="calculator_cta_click" data-ga-label="hotel" data-ga-location="calculator_result" href={`${contact}?for=hotel`}>Plan my in-house laundry</a></p>
 	</section>
 
 	<section class="band" aria-labelledby="sup">
@@ -277,7 +277,7 @@ const hospitality = {
 		<p class="lede">
 			Your equipment comes with a 2-year warranty and free preventive maintenance, and we stock genuine Samsung spare parts at our showroom. Warranty claims, repairs and service visits all go through us, not several companies. Call, text or message us, or use the form.
 		</p>
-		<p class="more"><a data-track="quote" href={`${contact}?for=service`}>Request service</a></p>
+		<p class="more"><a data-ga-event="quote_cta_click" data-ga-label="service" data-ga-location="support" href={`${contact}?for=service`}>Request service</a></p>
 	</section>
 
 	<section class="band" aria-labelledby="upg">
@@ -286,7 +286,7 @@ const hospitality = {
 			We can add machines, review your layout and take care of installation and ongoing maintenance for the laundry
 			you already run.
 		</p>
-		<p class="more"><a data-track="quote" href={`${contact}?for=upgrade`}>Plan my upgrade</a></p>
+		<p class="more"><a data-ga-event="quote_cta_click" data-ga-label="upgrade" data-ga-location="upgrade" href={`${contact}?for=upgrade`}>Plan my upgrade</a></p>
 	</section>
 
 	<Fragment slot="after">
@@ -579,7 +579,7 @@ const hospitality = {
 			});
 			if (!tracked) {
 				tracked = true;
-				(window as any).tgTrack?.('sales_tool_used', { sets: sets.value, page: location.pathname });
+				(window as any).tgTrack?.('calculator_use', { tool: 'sales', sets: sets.value, location: 'calculator' });
 			}
 		};
 
@@ -628,7 +628,7 @@ const hospitality = {
 			});
 			if (!hTracked) {
 				hTracked = true;
-				(window as any).tgTrack?.('hotel_sizing_used', { page: location.pathname });
+				(window as any).tgTrack?.('calculator_use', { tool: 'hotel', location: 'calculator' });
 			}
 		};
 

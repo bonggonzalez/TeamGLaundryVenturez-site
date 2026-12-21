@@ -215,12 +215,17 @@ const faqSchema = {
 						<div class="faq">
 							{g.items.map((f, i) => (
 								<details open={gi === 0 && i === 0}>
-									<summary>{f.q}</summary>
+									<summary data-ga-event="faq_open" data-ga-label={`${g.id}-${i + 1}`} data-ga-location="faq">{f.q}</summary>
 									<p>{f.a}</p>
 									{f.links && (
 										<div class="more">
 											{f.links.map((l) => (
-												<a href={l.href} data-track={l.track ? 'quote' : undefined}>
+												<a
+													href={l.href}
+													data-ga-event={l.track ? 'quote_cta_click' : undefined}
+													data-ga-label={l.track ? `faq_${g.id}` : undefined}
+													data-ga-location={l.track ? 'faq' : undefined}
+												>
 													{l.t}
 												</a>
 											))}
