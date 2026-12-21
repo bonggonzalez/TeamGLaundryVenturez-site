@@ -1,0 +1,80 @@
+---
+// Everything a search engine or link preview reads from <head>: title, description,
+// canonical, Open Graph, Twitter card, theme colour and JSON-LD. The origin comes from
+// the `site` setting in astro.config.mjs, so there is no second copy of it here.
+import { site } from '../config/site';
+
+interface Props {
+	title: string;
+	description: string;
+	// Path under the site root, such as /og-default.png.
+	image?: string;
+	imageAlt?: string;
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const {
+	title,
+	description,
+	image = '/og-default.png',
+	imageAlt = 'TeamG Venturez, authorized Samsung laundry equipment dealer in Calabarzon',
+} = Astro.props;
+
+const origin = Astro.site!;
+const canonical = new URL(Astro.url.pathname, origin).href;
+const ogImage = new URL(`${base}${image}`, origin).href;
+
+const organization = {
+	'@context': 'https://schema.org',
+	'@type': 'Organization',
+	name: site.name,
+	url: origin.href,
+	logo: new URL(`${base}/icon-512.png`, origin).href,
+	email: site.email,
+	telephone: site.phoneIntl,
+	description:
+		'Authorized Samsung Professional Laundry dealer in Calabarzon. Design, construction, installation, maintenance and point-of-sale for laundry businesses.',
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: site.address.street,
+		addressLocality: site.address.locality,
+		addressRegion: site.address.region,
+		postalCode: site.address.postalCode,
+		addressCountry: site.address.country,
+	},
+	areaServed: site.provinces.map((p) => ({ '@type': 'AdministrativeArea', name: `${p}, Philippines` })),
+	...(site.facebook ? { sameAs: [site.facebook] } : {}),
+};
+const webSite = {
+	'@context': 'https://schema.org',
+	'@type': 'WebSite',
+	name: site.name,
+	url: origin.href,
+	inLanguage: 'en-PH',
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="theme-color" content="#1d4ed8" />
+<link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content="en_PH" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<script type="application/ld+json" set:html={JSON.stringify(organization)} />
+<script type="application/ld+json" set:html={JSON.stringify(webSite)} />
