@@ -1,0 +1,2 @@
+# Permanent redirect from the old hand-written sitemap URL
+/sitemap.xml /sitemap-index.xml 301
