@@ -22,7 +22,7 @@ const groups = [
 			},
 			{
 				q: 'Do I have to take the optional utility additions?',
-				a: 'No. Basic utility additions are optional and start from about ₱200,000. They cover basic electrical, plumbing and ducting work needed to commission the equipment. The final price depends on your site and is confirmed in your signed scope of work after the site visit.',
+				a: 'No. They are optional, from about ₱200,000, for the basic electrical, plumbing and ducting work needed to commission the equipment. We confirm your price in your signed scope of work after the site visit.',
 				links: [{ t: 'See what installation covers', href: `${services}#inst` }],
 			},
 			{
@@ -32,7 +32,7 @@ const groups = [
 			},
 			{
 				q: 'How does payment work?',
-				a: 'You pay in full before delivery, and we deliver once full payment is received. We do not ask for a reservation fee or a down payment. Your quotation shows the exact amount, and bank financing is available if you prefer it, subject to bank approval.',
+				a: 'You pay in full before delivery, with no reservation fee or down payment. Your quotation shows the exact amount. Bank financing is available if you prefer it, subject to bank approval.',
 			},
 		],
 	},
@@ -65,7 +65,7 @@ const groups = [
 			},
 			{
 				q: 'How many loads can a package handle in a day?',
-				a: 'Over a 12-hour day, 1 set gives a theoretical 20 wash and 16 dry cycles, 2 sets give 40 and 32, 3 sets 60 and 48, 4 sets 80 and 64, and 5 sets 100 and 80. These are theoretical machine cycles with no gaps between loads, so the loads you finish depend on load size and handling time.',
+				a: 'Each set gives a theoretical 20 wash and 16 dry cycles in a 12-hour day, so 2 sets give 40 and 32, and 5 sets give 100 and 80. Real loads depend on load size and handling time. The packages page lists every size.',
 				links: [{ t: 'See the packages', href: packages }],
 			},
 			{
@@ -89,7 +89,7 @@ const groups = [
 		items: [
 			{
 				q: 'What does basic installation cover?',
-				a: 'Water supply, drainage, electrical connections, gas dryer connection and leak testing, dryer exhaust and ducting (the vent pipe that carries hot air outside), testing, commissioning (final setup and checks) and basic training. It does not include civil works (such as masonry and concrete work), major electrical upgrades, permits, the LPG tank, supply and regulator, or structural changes.',
+				a: 'Included: water supply, drainage, electrical connections, the gas dryer connection and leak test, dryer exhaust and ducting (the vent pipe that carries hot air outside), commissioning (final setup and checks) and basic training. Not included: civil works such as masonry and concrete, major electrical upgrades, permits, the LPG tank, supply and regulator, and structural changes.',
 				links: [{ t: 'See what installation covers', href: `${services}#inst` }],
 			},
 			{
@@ -171,7 +171,7 @@ const groups = [
 			},
 			{
 				q: 'How long does a project take?',
-				a: 'Here is the timeline we plan around: inquiry on day 1, site visit and layout assessment in days 2 to 5, quotation and contract in days 5 to 7, site preparation in weeks 2 to 3, delivery, installation and testing in 3 to 5 days, then training and handover in 1 to 2 days. Optional utility additions can add 1 to 3 weeks. Timelines depend on site readiness, permits and stock, so we confirm yours after the site visit.',
+				a: 'Typical timeline: inquiry on day 1, site visit and layout assessment in days 2 to 5, quotation and contract in days 5 to 7, site preparation in weeks 2 to 3, delivery, installation and testing in 3 to 5 days, then training and handover in 1 to 2 days. Optional utility additions can add 1 to 3 weeks. We confirm your timeline after the site visit, because it depends on site readiness, permits and stock.',
 				links: [{ t: 'See how an inquiry works', href: `${services}#how` }],
 			},
 		],
@@ -197,7 +197,7 @@ const faqSchema = {
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 	<header class="page-head">
 		<h1>Questions, answered.</h1>
-		<p>Straight answers to what people usually ask us. If an answer depends on your plan, we will tell you and help you work it out.</p>
+		<p>Straight answers to what people usually ask. If it depends on your plan, we will help you work it out.</p>
 	</header>
 
 	<div class="layout">

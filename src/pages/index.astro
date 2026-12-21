@@ -19,7 +19,7 @@ const steps = [
 ];
 const audiences = [
 	{ key: 'start', cta: 'Compare startup packages', href: `${base}/packages`, title: 'Starting a laundry business', text: 'Turn your idea into a laundry negosyo. Start with one set from ₱240,000, then add more as you grow.' },
-	{ key: 'upgrade', cta: 'Plan my upgrade', href: `${contact}?for=upgrade`, title: 'Upgrading your laundry', text: 'Replace or add equipment, and make the rest of your operation run more smoothly.', track: true },
+	{ key: 'upgrade', cta: 'Plan my upgrade', href: `${contact}?for=upgrade`, title: 'Upgrading your laundry', text: 'Replace or add machines, and improve how the rest of your laundry runs.', track: true },
 	{ key: 'hotel', cta: 'Plan an in-house laundry', href: `${contact}?for=hotel`, title: 'Hotel or BnB laundry', text: 'Run your own laundry inside your hotel, BnB or inn. Enter your rooms to see how much of each package your laundry would use.', track: true },
 ];
 ---
@@ -95,7 +95,7 @@ const audiences = [
 				<h3>Already our customer?</h3>
 				<div>
 					<p>
-						Warranty claims, repairs and service go through us. Your washer and dryer sets come with a 2-year warranty, including free preventive maintenance during the warranty period, under Samsung’s standard terms.
+						Warranty claims, repairs and service go through us. Your sets come with a 2-year warranty and free preventive maintenance, under Samsung’s standard terms.
 					</p>
 					<a class="go" href={`${contact}?for=service`} data-track="quote">
 						Request service
@@ -137,7 +137,7 @@ const audiences = [
 				<h2 id="show-title">Visit our Samsung showroom in Alfonso, Cavite.</h2>
 				<div>
 					<p>
-						Our showroom opened on 21 November 2026 at {site.showroomName}, {site.addressDisplay}. Showroom hours are {site.showroomHours}. See Samsung professional machines in person and talk to us about your plan. Message us first so we can make sure someone is ready to meet you.
+						See the machines in person and talk to us about your plan. {site.showroomName}, {site.addressDisplay}. Showroom hours are {site.showroomHours}. Message us first so someone is ready to meet you.
 					</p>
 					<p class="map"><MapLink /></p>
 					<a class="go" href={`${contact}?for=showroom`} data-track="quote">

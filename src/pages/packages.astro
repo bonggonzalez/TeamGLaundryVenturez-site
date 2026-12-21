@@ -42,8 +42,7 @@ const hospitality = {
 	<header class="page-head">
 		<h1>Choose a package that fits your space.</h1>
 		<p>
-			Samsung professional laundry packages from an authorized dealer in Calabarzon. Start small with a single set and
-			expand later as your business grows. Your site visit and layout assessment are free, with no obligation.
+			Start with one set and add more as your business grows. The site visit and layout assessment are free, with no obligation.
 		</p>
 	</header>
 
@@ -54,7 +53,7 @@ const hospitality = {
 			work, if your site needs it, is extra: from about {peso(utility)}.
 		</p>
 		<p class="lede">
-			{`Buying just one set? It is ${peso(perSet)}, with ${oneSet.wall} of equipment width and, in a 12-hour day, ${oneSet.wash} wash and ${oneSet.dry} dry cycles, up to ${oneSet.kg} kg dry.`}{' '}
+			{`Buying one set? It is ${peso(perSet)}: ${oneSet.wall} of equipment width, and in a 12-hour day ${oneSet.wash} wash and ${oneSet.dry} dry cycles, up to ${oneSet.kg} kg dry.`}{' '}
 			<a data-track="quote" href={`${contact}?for=start&package=1`}>Ask about 1 set</a>.
 		</p>
 		<figure class="machines">
@@ -115,10 +114,7 @@ const hospitality = {
 		<details class="fine">
 			<summary>How we count capacity</summary>
 			<p>
-				Wash and dry cycles are theoretical machine cycles, based on a 12-hour day with no gaps between loads. The
-				number of completed wash-and-dry loads you get depends on load size, handling time and dryer capacity. The
-				equipment width is the equipment only. Allow extra space for installation and service access, and we confirm
-				clearances at your site visit.
+				Cycles are theoretical, based on a 12-hour day with no gaps between loads. The loads you finish depend on load size and handling time. Width is the equipment only: allow extra space for installation and service access, and we confirm clearances at your site visit.
 			</p>
 		</details>
 	</section>
@@ -126,8 +122,7 @@ const hospitality = {
 	<section class="band" aria-labelledby="calc-title" id="sales">
 		<h2 id="calc-title">See what your sales could look like.</h2>
 		<p class="lede">
-			Tell us what you plan to charge per load and we will show the sales your machines could bring in. The figures
-			come from your own price, so please use what you expect to charge in your area.
+			Enter the price per load you expect to charge in your area, and we will show the sales each package could bring in.
 		</p>
 		<noscript>
 			<p class="note">
@@ -192,10 +187,7 @@ const hospitality = {
 				</div>
 			</div>
 			<p class="note">
-				How we work this out: one finished load is counted as one dry cycle, because the dryer is the slower step, and
-				we show a quarter, half and three quarters of the dry cycles your package can run in a 12-hour day. Your real
-				results depend on your customers, load sizes and handling time. These are sales, not profit: LPG, water,
-				electricity, rent, staff, detergent and permits come out of your sales, and they differ from site to site.
+				How we work this out: one finished load counts as one dry cycle, because the dryer is the slower step. We show a quarter, half and three quarters of a package's daily dry cycles. These are sales, not profit: LPG, water, electricity, rent, staff, detergent and permits come out of them, and your real results depend on your customers and site.
 			</p>
 			<p class="more">
 				<a id="calc-cta" data-track="quote" data-base={`${contact}?for=start&package=`} href={`${contact}?for=start`}>
@@ -214,8 +206,7 @@ const hospitality = {
 
 		<h3 class="sub" id="hotel-size-title">Size your laundry by rooms</h3>
 		<p class="lede">
-			Tell us how many rooms you have and how much laundry each one produces, and we will show how much of each
-			package your laundry would use.
+			Enter your rooms, busy-night occupancy and kg of laundry per room, and we will show how much of each package your laundry would use.
 		</p>
 		<noscript>
 			<p class="note">
@@ -241,8 +232,7 @@ const hospitality = {
 			<details class="fine">
 				<summary>Not sure of your kg per room?</summary>
 				<p>
-					Weigh the dry sheets, pillowcases and towels from one typical occupied room on a bathroom or luggage scale,
-					and use that number. If you would like help, message us and we will walk you through it.
+					Weigh the dry sheets, pillowcases and towels from one typical occupied room on a bathroom or luggage scale. Need help? Message us and we will walk you through it.
 				</p>
 			</details>
 			<div aria-live="polite">
@@ -275,10 +265,7 @@ const hospitality = {
 				</div>
 			</div>
 			<p class="note">
-				How we work this out: your daily laundry is rooms × busy-night occupancy × kg per room, and we count a dry load
-				as a full 14 kg. Capacity figures are theoretical machine cycles in a 12-hour day with no gaps between loads,
-				and loads that are not full need more cycles, so your real use will run higher than these shares. Your site
-				visit confirms the number of sets, the layout and the utilities.
+				How we work this out: your daily laundry is rooms × busy-night occupancy × kg per room, and we count each dry load as a full 14 kg. Loads that are not full need more cycles, so real use will run higher than these shares. Your site visit confirms the number of sets, the layout and the utilities.
 			</p>
 		</div>
 		<p class="more"><a data-track="quote" href={`${contact}?for=hotel`}>Plan my in-house laundry</a></p>
@@ -287,9 +274,7 @@ const hospitality = {
 	<section class="band" aria-labelledby="sup">
 		<h2 id="sup">After-sales support</h2>
 		<p class="lede">
-			Your equipment comes with a 2-year warranty and free preventive maintenance, and we stock genuine Samsung spare parts at our showroom. For warranty claims, repairs and
-			service visits, you deal with us, not with several companies. To request service, call, text or message us, or
-			use the form.
+			Your equipment comes with a 2-year warranty and free preventive maintenance, and we stock genuine Samsung spare parts at our showroom. Warranty claims, repairs and service visits all go through us, not several companies. Call, text or message us, or use the form.
 		</p>
 		<p class="more"><a data-track="quote" href={`${contact}?for=service`}>Request service</a></p>
 	</section>
