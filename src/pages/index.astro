@@ -11,13 +11,11 @@ import BannerCarousel from '../components/BannerCarousel.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const contact = `${base}/contact`;
 const provinces = ['Cavite', 'Laguna', 'Batangas', 'Rizal', 'Quezon'];
-const scope = [
-	{ title: 'Design', text: 'A layout planned around your space, your volume and your customers.' },
-	{ title: 'Construction', text: 'The build-out of your space, planned together with the equipment.' },
-	{ title: 'Installation', text: 'Samsung professional equipment, installed by our own team.' },
-	{ title: 'Maintenance', text: 'Ongoing service, so your laundry keeps running well after opening day.' },
-	{ title: 'Point-of-sale systems', text: 'Payment and sales tracking, set up for how your laundry works.' },
-	{ title: 'Business and marketing consultation', text: 'Practical advice on running and promoting your business.' },
+const steps = [
+	{ title: 'Tell us your plan', text: 'Send the form, or call, text or message us. Share your space, your plan and your target opening date.' },
+	{ title: 'Free site visit', text: 'We visit your site, assess your layout and check whether you need utility work. There is no obligation.' },
+	{ title: 'Written quote', text: 'After the visit you receive a written quote with the final figures.' },
+	{ title: 'Contract and build', text: 'Once you are ready, we sign a contract and your scope of work, and we move on to building and installing.' },
 ];
 const audiences = [
 	{ key: 'start', cta: 'Compare startup packages', href: `${base}/packages`, title: 'Starting a laundry business', text: 'Turn your idea into a laundry negosyo with one partner for the plan, the build and the machines.' },
@@ -67,7 +65,7 @@ const audiences = [
 			<div>
 				<Image class="sam" src={samsung} alt="Samsung Professional Laundry" height={80} />
 				<p>
-					As an authorized Samsung dealer, we sell you the machines, install them and keep them running, so you always have one team to call.
+					Samsung professional machines are built for daily loads: main parts are tested to 30,000 cycles, with an inverter direct-drive motor and a stainless steel drum.
 				</p>
 				<ul class="provinces" aria-label="Provinces covered">
 					{provinces.map((p) => <li>{p}</li>)}
@@ -110,42 +108,26 @@ const audiences = [
 
 	<BannerCarousel />
 
-	<section class="scope" id="scope" aria-labelledby="scope-title">
-		<div class="container scope-grid">
-			<div class="scope-head">
-				<h2 id="scope-title">Everything you need to open and run your laundry, from one team.</h2>
-				<p>We do more than deliver machines. We help you build the whole laundry around them.</p>
+	<section class="how" id="how" aria-labelledby="how-title">
+		<div class="container how-grid">
+			<div class="how-head">
+				<h2 id="how-title">How it works</h2>
+				<p>Design, construction, installation, maintenance, point-of-sale systems and business consultation, all from one team.</p>
+				<a class="go" href={`${base}/services`}>
+					See all services
+					<span aria-hidden="true"> &rarr;</span>
+				</a>
 			</div>
-			<ol class="scope-list">
+			<ol class="how-list">
 				{
-					scope.map((s) => (
+					steps.map((st) => (
 						<li>
-							<h3>{s.title}</h3>
-							<p>{s.text}</p>
+							<h3>{st.title}</h3>
+							<p>{st.text}</p>
 						</li>
 					))
 				}
 			</ol>
-		</div>
-	</section>
-
-	<section class="audiences" aria-labelledby="why-title">
-		<div class="container">
-			<h2 id="why-title">Why Samsung Professional Laundry</h2>
-			<ul class="aud-list">
-				<li>
-					<h3>Built for daily loads</h3>
-					<p>Main parts are tested to 30,000 cycles.</p>
-				</li>
-				<li>
-					<h3>Made to last</h3>
-					<p>An inverter direct-drive motor and a stainless steel drum.</p>
-				</li>
-				<li>
-					<h3>Supported by us</h3>
-					<p>We handle your site visit, layout, installation, training and after-sales service, and we stock genuine Samsung spare parts.</p>
-				</li>
-			</ul>
 		</div>
 	</section>
 
@@ -389,60 +371,74 @@ const audiences = [
 			align-items: start;
 		}
 	}
-	/* Scope */
-	.scope {
-		border-top: 1px solid var(--border);
+	/* How it works */
+	.how {
+		background: var(--tint);
 	}
-	.scope-grid {
+	.how-grid {
 		display: grid;
 		gap: 2.5rem;
 	}
-	.scope-head h2 {
+	.how-head h2 {
 		font-size: var(--fs-headline);
 		line-height: 1.05;
 		font-weight: 800;
 		margin-bottom: 1rem;
 	}
-	.scope-head p {
+	.how-head p {
 		color: var(--muted);
 		max-width: 28rem;
 		margin: 0;
 	}
-	.scope-list {
+	.how-list {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
-	.scope-list li {
+	.how-list {
+		counter-reset: step;
+	}
+	.how-list li {
+		counter-increment: step;
 		display: grid;
 		gap: 0.25rem 2rem;
 		padding-block: 1.4rem;
 		border-top: 1px solid var(--border);
 	}
-	.scope-list li:last-child {
+	.how-list li:last-child {
 		border-bottom: 1px solid var(--border);
 	}
-	.scope-list h3 {
+	.how-list h3 {
 		font-size: var(--fs-title);
 		font-weight: 700;
 	}
-	.scope-list p {
+	.how-list h3::before {
+		content: counter(step);
+		display: inline-block;
+		min-width: 1.5rem;
+		font-family: 'Hanken Grotesk', system-ui, sans-serif;
+		font-size: var(--fs-label);
+		font-weight: 600;
+		letter-spacing: 0;
+		color: var(--muted);
+	}
+	.how-list p {
 		margin: 0;
 		color: var(--muted);
 		max-width: 38rem;
 	}
 	@media (min-width: 768px) {
-		.scope-list li {
+		.how-list li {
 			grid-template-columns: 15rem 1fr;
 			align-items: baseline;
 		}
 	}
 	@media (min-width: 1024px) {
-		.scope-grid {
+		.how-grid {
 			grid-template-columns: 22rem 1fr;
 			gap: 4rem;
 		}
-		.scope-head {
+		.how-head {
 			position: sticky;
 			top: 6rem;
 			align-self: start;
