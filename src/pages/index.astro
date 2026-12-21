@@ -173,8 +173,12 @@ const audiences = [
 
 	<section class="close" aria-labelledby="close-title">
 		<div class="container close-inner">
-			<h2 id="close-title">Let’s plan your laundry together. We supply the machines and stay with you after they are installed.</h2>
-			<a class="btn on-dark" href={contact}>Get a quote</a>
+			<h2 id="close-title">Let’s plan your laundry together</h2>
+			<p class="close-text">We supply the machines and stay with you after they are installed. The site visit is free, with no obligation.</p>
+			<div class="close-actions">
+				<a class="btn on-dark" href={contact}>Get a quote</a>
+				<a class="close-call" href={`tel:${site.phoneIntl}`}>Or call {site.phoneDisplay}</a>
+			</div>
 		</div>
 	</section>
 </Layout>
@@ -593,6 +597,34 @@ const audiences = [
 		line-height: 1.04;
 		font-weight: 800;
 		max-width: 50rem;
+	}
+	.close-text {
+		margin: 0;
+		max-width: 34rem;
+		font-size: var(--fs-lede);
+		opacity: 0.88;
+	}
+	.close-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 1.75rem;
+	}
+	.close-call {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		color: var(--on-accent);
+		font-weight: 600;
+		text-underline-offset: 0.25em;
+	}
+	.close-call:hover {
+		text-decoration-thickness: 2px;
+	}
+	.close-call:focus-visible {
+		outline: 2px solid var(--on-accent);
+		outline-offset: 3px;
+		border-radius: 0.5rem;
 	}
 	.claim :global(.sam) {
 		display: block;
