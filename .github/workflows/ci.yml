@@ -31,3 +31,5 @@ jobs:
         run: npm run check:meta
       - name: Check structured data
         run: npm run check:structured-data
+      - name: Check image alt text
+        run: npm run check:alt-text
