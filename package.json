@@ -12,6 +12,8 @@
     "check:meta": "node scripts/check-meta.mjs",
     "check:structured-data": "node scripts/check-structured-data.mjs",
     "check:alt-text": "node scripts/check-alt-text.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:headings": "node scripts/check-headings.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

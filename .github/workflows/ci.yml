@@ -33,3 +33,7 @@ jobs:
         run: npm run check:structured-data
       - name: Check image alt text
         run: npm run check:alt-text
+      - name: Check links
+        run: npm run check:links
+      - name: Check headings
+        run: npm run check:headings
